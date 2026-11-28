@@ -86,6 +86,7 @@ Declare a table, run the matching `ldw.py` command, then judge. Shapes are in [b
 | Counter table for intransitive sets: uncountered threats, dominant and dead options | `ldw.py counters TABLE` | options with cost, threats with hp and each option's damage per second |
 | Bank or go deeper: break-even survival per step, best stop | `ldw.py ladder TABLE` | rewards per step, share kept on a bust, survival curve |
 | XP budget: landing level per player case against the curve (rule 40) | `ldw.py xp-budget TABLE` | level curve (steps or formula), faucets with count, XP and rate per case, target band |
+| Invented names against a denylist: exact, one letter off, reused | `ldw.py names TABLE` | proposed names by kind, denied names, allowed words |
 
 Procedure for an economy review:
 
