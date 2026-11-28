@@ -148,4 +148,9 @@ It prints undefined, unreachable, dead (no rule applies under the facts) and rec
 <!-- harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28 -->
 `speed` (player units per second), optional `reaction` (seconds, default 0.25, an assumption to state), `attacks` (`name`, `lead` seconds from mark to damage, `r` for a circle or `w` for a lane width, optional `start`, the distance from the centre or centre line, default 0) and optional `multipliers` (groups such as rank or difficulty, each label with `lead` and `reach` factors; every combination is checked). Need is reaction plus exit distance over speed; slack is lead minus need. Flags per row: `NO_WINDOW` (slack under 0), `TIGHT` (under 0.15 s), `LOOSE` (lead over 3 times the need). A `NO_WINDOW` from the centre can be fair when an earlier pose warns and the player cannot stand there: rerun with `start`.
 
+## xp-budget: XP faucets against the level curve
+
+<!-- harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28 -->
+`steps` (XP from each level to the next) or `formula` (cumulative XP to reach level `L`, with `max_level`), `faucets` (`name`, `count`, `xp` as a number or per case, `rate` as a share or per case, default 1) and optional `target_levels` `[lo, hi]`. Cases are `best`, `typical` and `weak`. Per case it prints the total XP, the landing level, XP over that level and XP to the next; then the spread in levels. Flags: `OFF-BAND@case` (outside the target band, exit 1), `AT-CAP@case` (XP past the top level is wasted).
+
 Related: builds on [balance-and-economy.md](balance-and-economy.md); see also [uncertainty.md](uncertainty.md), [systems-and-loops.md](systems-and-loops.md), [review-rubric.md](review-rubric.md)
