@@ -148,4 +148,9 @@ It prints undefined, unreachable, dead (no rule applies under the facts) and rec
 <!-- harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28 -->
 `speed` (player units per second), optional `reaction` (seconds, default 0.25, an assumption to state), `attacks` (`name`, `lead` seconds from mark to damage, `r` for a circle or `w` for a lane width, optional `start`, the distance from the centre or centre line, default 0) and optional `multipliers` (groups such as rank or difficulty, each label with `lead` and `reach` factors; every combination is checked). Need is reaction plus exit distance over speed; slack is lead minus need. Flags per row: `NO_WINDOW` (slack under 0), `TIGHT` (under 0.15 s), `LOOSE` (lead over 3 times the need). A `NO_WINDOW` from the centre can be fair when an earlier pose warns and the player cannot stand there: rerun with `start`.
 
+## beatmap: first-hour beat table
+
+<!-- harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28 -->
+`rows` (`minutes` as "a to b", `beat` in one line, `ids` the content that delivers it, optional `new` naming the new element) and optional `content` (known ids; or pass `--content FILE`, a JSON list or one id per line). Flags: `GAP@m` (minutes no row covers), `OVERLAP@m`, `NO-IDS@n`, `UNKNOWN-ID x`, `LONG@n` (over `--long` minutes, default 10, with no new element), `OVER-HOUR` (ends past `--hour`, default 60). Exit 1 on a gap or an unknown id. Minutes are estimates until a recorded first session calibrates them.
+
 Related: builds on [balance-and-economy.md](balance-and-economy.md); see also [uncertainty.md](uncertainty.md), [systems-and-loops.md](systems-and-loops.md), [review-rubric.md](review-rubric.md)

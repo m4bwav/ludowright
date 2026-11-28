@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261128-3 · 2026-11-28 · First-hour beat map: `beatmap` command, id-bound beat chart (0.1.74)
+- because: harvest hour-of-play-beat-map (a shipped plain-text design file read with the developer's permission, shape only, no data reused)
+- files: scripts/ldw.py (new `beatmap` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/levels-and-space.md (How to apply step 1)
+- The beat chart had expected minutes but no check. `beatmap` reads rows of minute range, beat and content ids and flags uncovered minutes, overlaps, rows with no content, unknown ids, long stretches with no new element and a first session past the hour; a gap or unknown id exits 1. Tests: a three-row table with a two-minute hole and a bad id gives `GAP@7` and `UNKNOWN-ID`. Triggers unchanged, so evals were not re-run.
+
 ### C-20261128-1 · 2026-11-28 · Technique harvest: counter table, bank-or-go-deeper ladder and dodge-window checks; self-play onboarding, wave budgets, R-87 (0.1.72)
 - because: harvest: three MIT open-source games by kevintngo read on 2026-11-28, methods only, written fresh: Cinderwatch (https://github.com/kevintngo/cinderwatch), Lumenwake (https://github.com/kevintngo/lumenwake), Brushwild (https://github.com/kevintngo/procedural-rpg)
 - files: scripts/ldw.py (new `counters`, `ladder`, `telegraph` commands), tests/test_ldw.py, kb/balance-tables.md (three table shapes), kb/balance-and-economy.md (tool table), kb/game-ai-for-designers.md (Principles 40-41, How to apply step 5), kb/ux-and-the-brain.md (30), kb/levels-and-space.md (55-56), kb/review-rubric-more.md (R-78 tool, new R-87), kb/INDEX.md and kb/review-rubric.md (range)

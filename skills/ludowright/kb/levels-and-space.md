@@ -63,7 +63,7 @@ Answers: is this level, map or encounter plan well shaped, paced and teaching wh
 
 ## How to apply
 
-1. Fill a beat chart: a column per level, rows for goal, new element, enemies, hazards, pickups, expected minutes, intensity, light and music. Read across for clumping (too many new things), sameness, repeated colour or music, and late unlocks of the best tool.
+1. Fill a beat chart: a column per level, rows for goal, new element, enemies, hazards, pickups, expected minutes, intensity, light and music. Read across for clumping (too many new things), sameness, repeated colour or music, and late unlocks of the best tool. For the first session, bind each beat row to a minute range and the content ids that deliver it, keep the rows contiguous, and run `ldw.py beatmap` to catch uncovered minutes, rows with no content and stretches over ten minutes with no new element.
 2. Score each level's beats 0 to 10 in a pacing graph (`ldw.py curve` can check a curve if the numbers are in a table). Flag any run of three beats above 7 and any level whose top beat is not near the end.
 3. Run the choice test on each fork: real problem, findable options, known consequences, meaningful outcome, right difficulty. A fork with no cue and nothing different behind each branch is arbitrary.
 4. For every room list entry points, advantage points, cover, spawn points, items and expected time. Check a first-appearance beat exists for every new enemy and hazard.
