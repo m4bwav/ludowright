@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261128-5 · 2026-11-28 · procgen worked example: Delaunay plus MST dungeon (0.1.76)
+- because: technique harvest (mm-dungeon-delaunay-mst, blender-game-skills, MIT, note verdict)
+- files: kb/procgen.md (How to apply, worked example), plugin.json, .claude-plugin/plugin.json, scripts/ldw.py and SKILL.md (version)
+- One worked example: loops only under 2.2x the mean spanning-tree edge, at least 3 dead ends, difficulty and room roles by depth fraction. Triggers unchanged, so evals were not re-run.
+
 ### C-20261128-4 · 2026-11-28 · Invented-name denylist check: `ldw.py names`, procgen 28 (0.1.75)
 - because: technique harvest (local:design/*.json, one game's design data, ideas only)
 - files: scripts/ldw.py (new `names` command), tests/test_ldw.py (NamesTest), kb/balance-tables.md (names), kb/balance-and-economy.md (tool table), kb/procgen.md (Principles 28), plugin.json, .claude-plugin/plugin.json, SKILL.md (version)
