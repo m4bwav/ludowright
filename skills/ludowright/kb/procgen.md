@@ -31,6 +31,7 @@ Answers: whether a game should generate content, how much authorial control to k
 25. Guarantee each early need by quantity inside a distance ring around the start, and push harder content to outer rings. Presence-only guarantees (one tile somewhere in reach) still starved about a quarter of starts in a test. Check the 10th percentile amount over a seed batch, not the mean. [harvest: a colony sim, 2026-11-22]
 26. A generator needs a filter dimension: tag each output (place, mood, size, tier) so the designer or the game can ask for the slice it needs. A pile of unfiltered results is hard to use. [650 City p. 2]
 27. Classic table-driven dungeon generation, still a sound pattern: fix the map bounds before the first roll, reroll or shrink any result that would break them or run into already-mapped space, and keep placed monsters, treasure and traps in a separate record from the map itself, so the layout and its contents can be checked apart. [Gygax, AD&D Dungeon Masters Guide 1e, Appendix A p. 169-170]
+28. Check every invented name, generated or hand-written, against a denylist of names from other worlds and your own dropped picks: an exact word match, or one letter off for words of five letters or more, reads as a borrowed name. Keep the list as data beside the names and run the check on every change; `ldw.py names` does it ([balance-tables.md](balance-tables.md)). [design data of a shipped indie RPG, read 2026-11-28, one game] <!-- harvestwright: name-denylist-edit-distance local:design/*.json tier B 2026-11-28 -->
 
 ## How to apply
 

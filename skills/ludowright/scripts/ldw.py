@@ -23,6 +23,7 @@
   telegraph TABLE               dodge window: lead time against reaction plus exit distance over speed; NO_WINDOW, TIGHT, LOOSE
   xp-budget TABLE               XP faucets against the level curve: landing level per case, spread; OFF-BAND, AT-CAP
   beatmap TABLE [--content F]   first-hour beat table: GAP@m, OVERLAP@m, NO-IDS, UNKNOWN-ID, LONG, OVER-HOUR
+  names TABLE                   invented names against a denylist: exact match, one edit off, reused within the set; EXACT, NEAR, DUPLICATE
 
 Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library only; Python 3.9+.
 """
@@ -43,7 +44,7 @@ import re
 import statistics
 import sys
 
-VERSION = "0.1.74"
+VERSION = "0.1.75"
 FORMAT = "ludowright-findings"
 FORMAT_VERSION = "1.1"
 SEVERITIES = ("critical", "major", "minor", "note")
@@ -1636,6 +1637,77 @@ def cmd_beatmap(a):
     return 1 if any(f.startswith(("GAP", "UNKNOWN-ID")) for f in r["flags"]) else 0
 
 
+def one_edit(a, b):
+    """True when a and b are equal or one insertion, deletion or substitution apart."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[i:] == b[i + 1:]
+
+
+def name_words(text):
+    return [w for w in re.split(r"[^a-z]+", text.lower().replace("'", "")) if w]
+
+
+def names_check(t, near_min=None, min_len=None):
+    near_min = int(near_min if near_min is not None else t.get("near_min", 5))
+    min_len = int(min_len if min_len is not None else t.get("min_len", 4))
+    deny = set()
+    for line in t.get("deny", []):
+        deny.update(name_words(line))
+    allow = {w for line in t.get("allow", []) for w in name_words(line)}
+    long_deny = sorted(d for d in deny if len(d) >= near_min)
+    raw = t.get("names", [])
+    proposed = [(n, k) for k, lst in raw.items() for n in lst] if isinstance(raw, dict) else [(n, "") for n in raw]
+    rows, seen, counts = [], {}, {"EXACT": 0, "NEAR": 0, "DUPLICATE": 0}
+    for n, kind in proposed:
+        key = " ".join(name_words(n))
+        if key in seen:
+            rows.append({"name": n, "kind": kind, "word": key, "hit": seen[key], "flag": "DUPLICATE"})
+            counts["DUPLICATE"] += 1
+        seen.setdefault(key, n)
+        for w in name_words(n):
+            if len(w) < min_len or w in allow:
+                continue
+            if w in deny:
+                hit, flag = w, "EXACT"
+            elif len(w) >= near_min:
+                hit = next((d for d in long_deny if one_edit(w, d)), None)
+                flag = "NEAR"
+            else:
+                hit = None
+            if hit:
+                rows.append({"name": n, "kind": kind, "word": w, "hit": hit, "flag": flag})
+                counts[flag] += 1
+    flags = [f"{k} x{v}" for k, v in counts.items() if v]
+    return {"checked": len(proposed), "deny": len(deny), "near_min": near_min, "min_len": min_len,
+            "rows": rows, "flags": flags or ["CLEAN"]}
+
+
+def cmd_names(a):
+    t = load_json(a.table)
+    if a.deny:
+        with open(a.deny, encoding="utf-8") as fh:
+            t.setdefault("deny", []).extend(x for x in fh.read().splitlines() if x.strip() and not x.lstrip().startswith("#"))
+    r = names_check(t, a.near_min, a.min_len)
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        print(f"{r['checked']} names against {r['deny']} denied words · one edit off from {r['near_min']} letters  {' '.join(r['flags'])}")
+        for x in r["rows"]:
+            kind = f" ({x['kind']})" if x["kind"] else ""
+            print(f"  {x['flag']}: '{x['name']}'{kind}: '{x['word']}' against '{x['hit']}'")
+    return 1 if r["rows"] else 0
+
+
 def main(argv=None):
     for s in (sys.stdout, sys.stderr):
         try:
@@ -1702,6 +1774,10 @@ def main(argv=None):
     bm.add_argument("table"); bm.add_argument("--content", help="known content ids: JSON list, or text with one id per line")
     bm.add_argument("--long", type=float, default=10.0); bm.add_argument("--hour", type=float, default=60.0)
     bm.add_argument("--json", action="store_true"); bm.set_defaults(fn=cmd_beatmap)
+    nm = sp.add_parser("names", help="invented names against a denylist: exact, one edit off, duplicates")
+    nm.add_argument("table"); nm.add_argument("--deny", help="text file of denied names, one or more per line, # comments")
+    nm.add_argument("--near-min", type=int); nm.add_argument("--min-len", type=int)
+    nm.add_argument("--json", action="store_true"); nm.set_defaults(fn=cmd_names)
     a = p.parse_args(argv)
     if a.cmd == "findings" and a.action != "new" and not a.file:
         fail("findings validate and md need a FILE")

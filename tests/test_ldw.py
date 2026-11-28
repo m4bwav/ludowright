@@ -737,3 +737,29 @@ class BeatmapTest(unittest.TestCase):
         self.assertEqual(r["flags"], ["OVERLAP@25", "NO-IDS@2", "OVER-HOUR"])
         code, _ = run_cli(["beatmap"], {"rows": rows})
         self.assertEqual(code, 0)
+class NamesTest(unittest.TestCase):
+    # harvestwright: name-denylist-edit-distance local:design/*.json tier B 2026-11-28
+    def test_one_edit(self):
+        self.assertTrue(ldw.one_edit("brandor", "brandon"))
+        self.assertFalse(ldw.one_edit("tarvel", "travel"))
+        self.assertTrue(ldw.one_edit("mirela", "mirella"))
+        self.assertFalse(ldw.one_edit("kestra", "kestrela"))
+
+    def test_flags(self):
+        t = {"deny": ["Gondrel Vashti", "Orm"], "allow": ["vashty"],
+             "names": {"npc": ["Gondrell the Smith", "Vashty", "Orm Tide", "Ormo", "Pell Ash"], "place": ["pell ash"]}}
+        r = ldw.names_check(t)
+        got = sorted((x["word"], x["hit"], x["flag"]) for x in r["rows"])
+        self.assertEqual(got, [("gondrell", "gondrel", "NEAR"), ("pell ash", "Pell Ash", "DUPLICATE")])
+        self.assertEqual(r["flags"], ["NEAR x1", "DUPLICATE x1"])
+        self.assertEqual(ldw.names_check(t, min_len=3)["flags"], ["EXACT x1", "NEAR x1", "DUPLICATE x1"])
+
+    def test_cli_exit(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "n.json"); open(f, "w").write(json.dumps({"names": ["Quillon"]}))
+            g = os.path.join(d, "deny.txt"); open(g, "w").write("# denied\nquillan other\n")
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(ldw.main(["names", f, "--deny", g]), 1)
+            self.assertIn("NEAR", out.getvalue())
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(ldw.main(["names", f]), 0)

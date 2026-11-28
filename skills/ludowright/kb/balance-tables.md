@@ -156,5 +156,9 @@ It prints undefined, unreachable, dead (no rule applies under the facts) and rec
 
 <!-- harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28 -->
 `rows` (`minutes` as "a to b", `beat` in one line, `ids` the content that delivers it, optional `new` naming the new element) and optional `content` (known ids; or pass `--content FILE`, a JSON list or one id per line). Flags: `GAP@m` (minutes no row covers), `OVERLAP@m`, `NO-IDS@n`, `UNKNOWN-ID x`, `LONG@n` (over `--long` minutes, default 10, with no new element), `OVER-HOUR` (ends past `--hour`, default 60). Exit 1 on a gap or an unknown id. Minutes are estimates until a recorded first session calibrates them.
+## names: invented names against a denylist
+
+<!-- harvestwright: name-denylist-edit-distance local:design/*.json tier B 2026-11-28 -->
+`names` (a list, or kinds such as `npc`, `place`, `item` each with a list), `deny` (lines of names that must not be used: other worlds, trademarks, names dropped earlier; `--deny FILE` adds a text file, one or more per line, `#` comments), optional `allow` (plain words looked at by hand and kept). Every word of every name is compared: `EXACT` for a word on the list (words of `--min-len`, 4, letters or more), `NEAR` for a word one insertion, deletion or swap of a letter from a listed word of `--near-min`, 5, letters or more, and `DUPLICATE` for a whole name used twice across kinds. Exit 1 on any row. Short words match exactly only, since one letter off a four-letter word hits half the dictionary. Kept proper nouns of your own world go in `allow`.
 
 Related: builds on [balance-and-economy.md](balance-and-economy.md); see also [uncertainty.md](uncertainty.md), [systems-and-loops.md](systems-and-loops.md), [review-rubric.md](review-rubric.md)

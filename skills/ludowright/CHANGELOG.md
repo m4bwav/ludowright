@@ -9,6 +9,10 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261128-4 · 2026-11-28 · Invented-name denylist check: `ldw.py names`, procgen 28 (0.1.75)
+- because: technique harvest (local:design/*.json, one game's design data, ideas only)
+- files: scripts/ldw.py (new `names` command), tests/test_ldw.py (NamesTest), kb/balance-tables.md (names), kb/balance-and-economy.md (tool table), kb/procgen.md (Principles 28), plugin.json, .claude-plugin/plugin.json, SKILL.md (version)
+- `names` compares every word of every proposed name with a denylist: exact match, one edit off for words of five letters or more, and whole names reused across kinds. Held-out: 40 denylist words each changed by one letter were all flagged `NEAR` (none before, as no check existed); a shipped set of 391 names gave no false `NEAR` with the owner's allow list. Version 0.1.75 leaves 0.1.73 and 0.1.74 to the open PRs. Triggers unchanged, so evals were not re-run.
 ### C-20261128-3 · 2026-11-28 · First-hour beat map: `beatmap` command, id-bound beat chart (0.1.74)
 - because: harvest hour-of-play-beat-map (a shipped plain-text design file read with the developer's permission, shape only, no data reused)
 - files: scripts/ldw.py (new `beatmap` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/levels-and-space.md (How to apply step 1)
