@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261128-2 · 2026-11-28 · XP budget closure: `xp-budget` command and balance rule 40 (0.1.73)
+- because: harvest xp-budget-closure (a shipped plain-text design file read with the developer's permission, ideas only, no data reused)
+- files: scripts/ldw.py (new `xp-budget` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/balance-and-economy.md (rule 40, tool table)
+- Rule 22 totalled points per level but nothing closed total XP against the curve. `xp-budget` sums faucets for best, typical and weak players, gives the landing level, XP over it and to the next, and the spread; `OFF-BAND` exits 1. Tests: a ten-level list curve with 2,670 XP lands at L9 with 170 over; a quadratic curve reproduces L12, L11 and L10 for three player cases. Triggers unchanged, so evals were not re-run.
+
 ### C-20261128-1 · 2026-11-28 · Technique harvest: counter table, bank-or-go-deeper ladder and dodge-window checks; self-play onboarding, wave budgets, R-87 (0.1.72)
 - because: harvest: three MIT open-source games by kevintngo read on 2026-11-28, methods only, written fresh: Cinderwatch (https://github.com/kevintngo/cinderwatch), Lumenwake (https://github.com/kevintngo/lumenwake), Brushwild (https://github.com/kevintngo/procedural-rpg)
 - files: scripts/ldw.py (new `counters`, `ladder`, `telegraph` commands), tests/test_ldw.py, kb/balance-tables.md (three table shapes), kb/balance-and-economy.md (tool table), kb/game-ai-for-designers.md (Principles 40-41, How to apply step 5), kb/ux-and-the-brain.md (30), kb/levels-and-space.md (55-56), kb/review-rubric-more.md (R-78 tool, new R-87), kb/INDEX.md and kb/review-rubric.md (range)
