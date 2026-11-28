@@ -13,6 +13,10 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - because: harvest hour-of-play-beat-map (a shipped plain-text design file read with the developer's permission, shape only, no data reused)
 - files: scripts/ldw.py (new `beatmap` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/levels-and-space.md (How to apply step 1)
 - The beat chart had expected minutes but no check. `beatmap` reads rows of minute range, beat and content ids and flags uncovered minutes, overlaps, rows with no content, unknown ids, long stretches with no new element and a first session past the hour; a gap or unknown id exits 1. Tests: a three-row table with a two-minute hole and a bad id gives `GAP@7` and `UNKNOWN-ID`. Triggers unchanged, so evals were not re-run.
+### C-20261128-2 · 2026-11-28 · XP budget closure: `xp-budget` command and balance rule 40 (0.1.73)
+- because: harvest xp-budget-closure (a shipped plain-text design file read with the developer's permission, ideas only, no data reused)
+- files: scripts/ldw.py (new `xp-budget` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/balance-and-economy.md (rule 40, tool table)
+- Rule 22 totalled points per level but nothing closed total XP against the curve. `xp-budget` sums faucets for best, typical and weak players, gives the landing level, XP over it and to the next, and the spread; `OFF-BAND` exits 1. Tests: a ten-level list curve with 2,670 XP lands at L9 with 170 over; a quadratic curve reproduces L12, L11 and L10 for three player cases. Triggers unchanged, so evals were not re-run.
 
 ### C-20261128-1 · 2026-11-28 · Technique harvest: counter table, bank-or-go-deeper ladder and dodge-window checks; self-play onboarding, wave budgets, R-87 (0.1.72)
 - because: harvest: three MIT open-source games by kevintngo read on 2026-11-28, methods only, written fresh: Cinderwatch (https://github.com/kevintngo/cinderwatch), Lumenwake (https://github.com/kevintngo/lumenwake), Brushwild (https://github.com/kevintngo/procedural-rpg)

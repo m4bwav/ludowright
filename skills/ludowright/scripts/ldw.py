@@ -21,6 +21,7 @@
   counters TABLE                threat-versus-answer table: UNCOUNTERED, SINGLE-ANSWER, DOMINANT, DEAD-OPTION, MIXED
   ladder TABLE                  bank-or-go-deeper ladder: break-even survival per step, best stop; NEVER-STOP, FIRST-IS-BEST, NO-STAKE, CLIFF, TENSE
   telegraph TABLE               dodge window: lead time against reaction plus exit distance over speed; NO_WINDOW, TIGHT, LOOSE
+  xp-budget TABLE               XP faucets against the level curve: landing level per case, spread; OFF-BAND, AT-CAP
   beatmap TABLE [--content F]   first-hour beat table: GAP@m, OVERLAP@m, NO-IDS, UNKNOWN-ID, LONG, OVER-HOUR
 
 Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library only; Python 3.9+.
@@ -28,6 +29,7 @@ Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library onl
 # harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28
 # harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
 # harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
+# harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28
 # harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28
 from __future__ import annotations
 
@@ -1518,6 +1520,64 @@ def cmd_telegraph(a):
     return 0
 
 
+XP_CASES = ("best", "typical", "weak")
+
+
+def _xp_curve(t):
+    """Cumulative XP needed to reach each level, index 0 = level 1. From `steps` (XP from level n to n+1) or
+    `formula` (cumulative XP to reach level L, in L) with `max_level`."""
+    if "steps" in t:
+        cum = [0.0]
+        for x in t["steps"]:
+            cum.append(cum[-1] + float(x))
+        return cum
+    f = str(t.get("formula", ""))
+    if not f or not re.fullmatch(r"[\sL0-9.+\-*/()]+", f):
+        fail("xp-budget: give `steps` (XP per level) or `formula` in L (cumulative XP), digits and + - * / ( ) only")
+    top = int(t.get("max_level", 100))
+    return [float(eval(f, {"__builtins__": {}}, {"L": L})) - float(eval(f, {"__builtins__": {}}, {"L": 1}))
+            for L in range(1, top + 1)]
+
+
+def xp_budget(t):
+    """Close the XP budget: every faucet (count x xp x rate per case) against the cumulative curve. Faucets:
+    [{name, count, xp (number or {case: xp}), rate (number or {case: share}, default 1)}]. Optional target_levels
+    [lo, hi]. Returns totals, landing level, XP over that level and to the next, spread and flags."""
+    cum = _xp_curve(t)
+    cases = {}
+    for c in XP_CASES:
+        total = 0.0
+        for f in t.get("faucets", []):
+            xp, rate = f.get("xp", 0), f.get("rate", 1)
+            xp = float(xp.get(c, 0)) if isinstance(xp, dict) else float(xp)
+            rate = float(rate.get(c, 0)) if isinstance(rate, dict) else float(rate)
+            total += float(f.get("count", 1)) * xp * rate
+        lvl = max(i + 1 for i, need in enumerate(cum) if need <= total)
+        cases[c] = {"total": total, "level": lvl, "over": total - cum[lvl - 1],
+                    "to_next": cum[lvl] - total if lvl < len(cum) else None}
+    flags, band = [], t.get("target_levels")
+    for c, r in cases.items():
+        if band and not (band[0] <= r["level"] <= band[1]):
+            flags.append(f"OFF-BAND@{c}")
+        if r["to_next"] is None and r["over"] > 0:
+            flags.append(f"AT-CAP@{c}")
+    levels = [r["level"] for r in cases.values()]
+    return {"max_level": len(cum), "cases": cases, "spread": max(levels) - min(levels), "target_levels": band, "flags": flags}
+
+
+def cmd_xp_budget(a):
+    r = xp_budget(load_json(a.table))
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        band = f" · target L{r['target_levels'][0]}-L{r['target_levels'][1]}" if r["target_levels"] else ""
+        print(f"max level {r['max_level']} · spread {r['spread']} levels{band}  {' '.join(r['flags'])}".rstrip())
+        for c, x in r["cases"].items():
+            nxt = "at cap" if x["to_next"] is None else f"{x['to_next']:.0f} to next"
+            print(f"  {c}: {x['total']:.0f} XP -> L{x['level']} (+{x['over']:.0f}, {nxt})")
+    return 1 if any(f.startswith("OFF-BAND") for f in r["flags"]) else 0
+
+
 def _minutes(x):
     m = re.fullmatch(r"\s*([0-9.]+)\s*(?:to|-)\s*([0-9.]+)\s*", str(x))
     if not m or float(m.group(2)) <= float(m.group(1)):
@@ -1636,6 +1696,8 @@ def main(argv=None):
     tg = sp.add_parser("telegraph", help="dodge window: lead time against reaction plus exit distance over speed")
     tg.add_argument("table"); tg.add_argument("--speed", type=float); tg.add_argument("--reaction", type=float)
     tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
+    xb = sp.add_parser("xp-budget", help="XP faucets against the level curve: landing level per case and spread")
+    xb.add_argument("table"); xb.add_argument("--json", action="store_true"); xb.set_defaults(fn=cmd_xp_budget)
     bm = sp.add_parser("beatmap", help="first-hour beat table: gaps, overlaps, rows without content, unknown ids, long stretches")
     bm.add_argument("table"); bm.add_argument("--content", help="known content ids: JSON list, or text with one id per line")
     bm.add_argument("--long", type=float, default=10.0); bm.add_argument("--hour", type=float, default=60.0)
