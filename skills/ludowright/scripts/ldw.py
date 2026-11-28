@@ -22,6 +22,7 @@
   ladder TABLE                  bank-or-go-deeper ladder: break-even survival per step, best stop; NEVER-STOP, FIRST-IS-BEST, NO-STAKE, CLIFF, TENSE
   telegraph TABLE               dodge window: lead time against reaction plus exit distance over speed; NO_WINDOW, TIGHT, LOOSE
   xp-budget TABLE               XP faucets against the level curve: landing level per case, spread; OFF-BAND, AT-CAP
+  beatmap TABLE [--content F]   first-hour beat table: GAP@m, OVERLAP@m, NO-IDS, UNKNOWN-ID, LONG, OVER-HOUR
 
 Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library only; Python 3.9+.
 """
@@ -29,6 +30,7 @@ Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library onl
 # harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
 # harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
 # harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28
+# harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28
 from __future__ import annotations
 
 import argparse
@@ -41,7 +43,7 @@ import re
 import statistics
 import sys
 
-VERSION = "0.1.73"
+VERSION = "0.1.74"
 FORMAT = "ludowright-findings"
 FORMAT_VERSION = "1.1"
 SEVERITIES = ("critical", "major", "minor", "note")
@@ -1576,6 +1578,64 @@ def cmd_xp_budget(a):
     return 1 if any(f.startswith("OFF-BAND") for f in r["flags"]) else 0
 
 
+def _minutes(x):
+    m = re.fullmatch(r"\s*([0-9.]+)\s*(?:to|-)\s*([0-9.]+)\s*", str(x))
+    if not m or float(m.group(2)) <= float(m.group(1)):
+        fail(f"beatmap: minutes must read 'a to b' with b after a, got {x!r}")
+    return float(m.group(1)), float(m.group(2))
+
+
+def beatmap(t, known=None, long=10.0, hour=60.0):
+    """First-session beat table. t: rows [{minutes "a to b", beat, ids [content ids], new (the new element, if
+    any)}], optional content [known ids]. Flags GAP@m (uncovered minutes), OVERLAP@m, NO-IDS@n, UNKNOWN-ID x,
+    LONG@n (over `long` minutes without a new element), OVER-HOUR (ends past `hour`)."""
+    rows = t["rows"] if isinstance(t, dict) else t
+    if known is None and isinstance(t, dict) and "content" in t:
+        known = t["content"]
+    known = None if known is None else {str(k) for k in known}
+    out, flags, end = [], [], 0.0
+    for n, r in enumerate(sorted(rows, key=lambda r: _minutes(r["minutes"])[0]), 1):
+        a, b = _minutes(r["minutes"])
+        ids = [str(i) for i in r.get("ids") or []]
+        f = []
+        if a > end:
+            flags.append(f"GAP@{end:g}")
+        elif a < end:
+            flags.append(f"OVERLAP@{a:g}")
+        if not ids:
+            f.append("NO-IDS")
+        for i in ids:
+            if known is not None and i not in known:
+                f.append(f"UNKNOWN-ID {i}")
+        if b - a > long and not r.get("new"):
+            f.append("LONG")
+        flags += [x if x.startswith("UNKNOWN") else f"{x}@{n}" for x in f]
+        out.append({"row": n, "start": a, "end": b, "beat": r.get("beat", ""), "ids": ids, "flags": f})
+        end = max(end, b)
+    if end > hour:
+        flags.append("OVER-HOUR")
+    return {"rows": out, "total": end, "flags": flags}
+
+
+def _load_ids(path):
+    if path.lower().endswith(".json"):
+        d = load_json(path)
+        return d.get("ids", list(d)) if isinstance(d, dict) else d
+    with open(path, encoding="utf-8") as f:
+        return [x.strip() for x in f if x.strip()]
+
+
+def cmd_beatmap(a):
+    r = beatmap(load_json(a.table), _load_ids(a.content) if a.content else None, a.long, a.hour)
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        print(f"{len(r['rows'])} beats · {r['total']:g} min  {' '.join(r['flags'])}".rstrip())
+        for x in r["rows"]:
+            print(f"  {x['start']:g}-{x['end']:g} {x['beat']} [{', '.join(x['ids'])}] {' '.join(x['flags'])}".rstrip())
+    return 1 if any(f.startswith(("GAP", "UNKNOWN-ID")) for f in r["flags"]) else 0
+
+
 def main(argv=None):
     for s in (sys.stdout, sys.stderr):
         try:
@@ -1638,6 +1698,10 @@ def main(argv=None):
     tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
     xb = sp.add_parser("xp-budget", help="XP faucets against the level curve: landing level per case and spread")
     xb.add_argument("table"); xb.add_argument("--json", action="store_true"); xb.set_defaults(fn=cmd_xp_budget)
+    bm = sp.add_parser("beatmap", help="first-hour beat table: gaps, overlaps, rows without content, unknown ids, long stretches")
+    bm.add_argument("table"); bm.add_argument("--content", help="known content ids: JSON list, or text with one id per line")
+    bm.add_argument("--long", type=float, default=10.0); bm.add_argument("--hour", type=float, default=60.0)
+    bm.add_argument("--json", action="store_true"); bm.set_defaults(fn=cmd_beatmap)
     a = p.parse_args(argv)
     if a.cmd == "findings" and a.action != "new" and not a.file:
         fail("findings validate and md need a FILE")
