@@ -9,6 +9,10 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261128-3 · 2026-11-28 · First-hour beat map: `beatmap` command, id-bound beat chart (0.1.74)
+- because: harvest hour-of-play-beat-map (a shipped plain-text design file read with the developer's permission, shape only, no data reused)
+- files: scripts/ldw.py (new `beatmap` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/levels-and-space.md (How to apply step 1)
+- The beat chart had expected minutes but no check. `beatmap` reads rows of minute range, beat and content ids and flags uncovered minutes, overlaps, rows with no content, unknown ids, long stretches with no new element and a first session past the hour; a gap or unknown id exits 1. Tests: a three-row table with a two-minute hole and a bad id gives `GAP@7` and `UNKNOWN-ID`. Triggers unchanged, so evals were not re-run.
 ### C-20261128-2 · 2026-11-28 · XP budget closure: `xp-budget` command and balance rule 40 (0.1.73)
 - because: harvest xp-budget-closure (a shipped plain-text design file read with the developer's permission, ideas only, no data reused)
 - files: scripts/ldw.py (new `xp-budget` command), tests/test_ldw.py, kb/balance-tables.md (table shape), kb/balance-and-economy.md (rule 40, tool table)

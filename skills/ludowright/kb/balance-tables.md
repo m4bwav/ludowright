@@ -152,5 +152,9 @@ It prints undefined, unreachable, dead (no rule applies under the facts) and rec
 
 <!-- harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28 -->
 `steps` (XP from each level to the next) or `formula` (cumulative XP to reach level `L`, with `max_level`), `faucets` (`name`, `count`, `xp` as a number or per case, `rate` as a share or per case, default 1) and optional `target_levels` `[lo, hi]`. Cases are `best`, `typical` and `weak`. Per case it prints the total XP, the landing level, XP over that level and XP to the next; then the spread in levels. Flags: `OFF-BAND@case` (outside the target band, exit 1), `AT-CAP@case` (XP past the top level is wasted).
+## beatmap: first-hour beat table
+
+<!-- harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28 -->
+`rows` (`minutes` as "a to b", `beat` in one line, `ids` the content that delivers it, optional `new` naming the new element) and optional `content` (known ids; or pass `--content FILE`, a JSON list or one id per line). Flags: `GAP@m` (minutes no row covers), `OVERLAP@m`, `NO-IDS@n`, `UNKNOWN-ID x`, `LONG@n` (over `--long` minutes, default 10, with no new element), `OVER-HOUR` (ends past `--hour`, default 60). Exit 1 on a gap or an unknown id. Minutes are estimates until a recorded first session calibrates them.
 
 Related: builds on [balance-and-economy.md](balance-and-economy.md); see also [uncertainty.md](uncertainty.md), [systems-and-loops.md](systems-and-loops.md), [review-rubric.md](review-rubric.md)

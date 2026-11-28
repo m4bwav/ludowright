@@ -716,3 +716,24 @@ class XpBudgetTest(unittest.TestCase):
         self.assertIn("typical: 6121 XP -> L11", out)
         r = ldw.xp_budget({"formula": "50*L*(L-1)", "faucets": [{"count": 10, "xp": 100, "rate": {"best": 1, "typical": 0.5, "weak": 0.2}}]})
         self.assertEqual([r["cases"][c]["total"] for c in ldw.XP_CASES], [1000, 500, 200])
+class BeatmapTest(unittest.TestCase):
+    # harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28
+    ROWS = [{"minutes": "0 to 5", "beat": "make a hero", "ids": ["intro"]},
+            {"minutes": "5 to 7", "beat": "first fight", "ids": ["q1"]},
+            {"minutes": "9 to 21", "beat": "long road", "ids": ["q2", "q9"]}]
+
+    def test_gap_unknown_and_long(self):
+        r = ldw.beatmap({"rows": self.ROWS, "content": ["intro", "q1", "q2"]})
+        self.assertEqual(r["flags"], ["GAP@7", "UNKNOWN-ID q9", "LONG@3"])
+        self.assertEqual(r["total"], 21)
+        code, out = run_cli(["beatmap"], {"rows": self.ROWS, "content": ["intro", "q1", "q2"]})
+        self.assertEqual(code, 1)
+        self.assertIn("9-21 long road [q2, q9] UNKNOWN-ID q9 LONG", out)
+
+    def test_overlap_no_ids_over_hour(self):
+        rows = [{"minutes": "0 to 30", "beat": "a", "ids": ["x"], "new": "mount"},
+                {"minutes": "25 to 65", "beat": "b", "new": "vista"}]
+        r = ldw.beatmap({"rows": rows})
+        self.assertEqual(r["flags"], ["OVERLAP@25", "NO-IDS@2", "OVER-HOUR"])
+        code, _ = run_cli(["beatmap"], {"rows": rows})
+        self.assertEqual(code, 0)
