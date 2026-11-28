@@ -1,4 +1,7 @@
 """Offline tests for scripts/ldw.py. Run: python -m unittest discover -s tests"""
+# harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28
+# harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
+# harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
 import contextlib
 import io
 import json
@@ -230,7 +233,7 @@ class KbSectionsTest(unittest.TestCase):
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         for rid in ("R-83 Round trip", "R-84 Rounding", "R-85 Shared resource", "R-86 Disasters"):
             self.assertIn("### " + rid, more)
-        self.assertIn("R-01 to R-86", (kb / "INDEX.md").read_text(encoding="utf-8"))
+        self.assertIn("R-01 to R-87", (kb / "INDEX.md").read_text(encoding="utf-8"))
 
     def test_explorer_and_campos_lines_present(self):
         import pathlib
@@ -248,12 +251,9 @@ class KbSectionsTest(unittest.TestCase):
         kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         last = max(int(n) for n in re.findall(r"^### R-([0-9]+)", more, re.M))
-        self.assertEqual(last, 86)
+        self.assertEqual(last, 87)
         for f in ("INDEX.md", "review-rubric.md"):
             self.assertIn(f"R-53 to R-{last}" if f != "INDEX.md" else f"R-01 to R-{last}", (kb / f).read_text(encoding="utf-8"))
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class DrawOdds(unittest.TestCase):
@@ -549,3 +549,145 @@ class QuotaTest(unittest.TestCase):
             with contextlib.redirect_stdout(buf):
                 ldw.main(["quota", p])
             self.assertIn("LOOSE", buf.getvalue())
+
+
+def run_cli(args, table):
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "t.json")
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(table, f)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = ldw.main([args[0], p] + args[1:])
+    return code, buf.getvalue()
+
+
+class CountersTest(unittest.TestCase):
+    # harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28
+    def table(self, own=10, other=6):
+        names = ["pike", "sling", "net"]
+        return {"options": [{"name": n, "cost": 100} for n in names],
+                "threats": [{"name": "t-" + n, "hp": 100, "values": {m: (own if m == n else other) for m in names}} for n in names]}
+
+    def test_each_option_cheapest_once_is_mixed(self):
+        r = ldw.counters(self.table())
+        self.assertEqual(r["flags"], ["MIXED"])
+        self.assertEqual([x["cheapest"] for x in r["threats"]], ["pike", "sling", "net"])
+        self.assertAlmostEqual(r["threats"][0]["seconds"]["sling"], 100 / 6)
+        self.assertAlmostEqual(r["options"][0]["cheapest_share"], 1 / 3)
+
+    def test_zeroed_row_is_uncountered_and_exits_1(self):
+        t = self.table()
+        t["threats"][1]["values"] = {"pike": 0, "sling": 0}
+        t["threats"][2]["values"] = {"net": 10}
+        r = ldw.counters(t)
+        self.assertIn("UNCOUNTERED: t-sling", r["flags"])
+        self.assertIn("SINGLE-ANSWER: t-net", r["flags"])
+        code, out = run_cli(["counters"], t)
+        self.assertEqual(code, 1)
+        self.assertIn("UNCOUNTERED", out)
+
+    def test_doubled_option_is_dominant_and_weights_count(self):
+        t = self.table()
+        for th in t["threats"]:
+            th["values"]["pike"] *= 2
+        r = ldw.counters(t)
+        self.assertEqual(r["flags"], ["DOMINANT: pike"])  # 12 against 10: the others stay within a quarter
+        self.assertAlmostEqual(r["options"][1]["near_share"], 1 / 3)
+        t["options"][2]["cost"] = 400  # four times the price for the same damage: never close
+        self.assertEqual(ldw.counters(t)["flags"], ["DOMINANT: pike", "DEAD-OPTION: net"])
+        code, out = run_cli(["counters"], t)
+        self.assertEqual(code, 0)
+        self.assertIn("benefit the columns miss", out)
+        t = self.table()
+        t["threats"][0]["weight"] = 8
+        self.assertEqual(ldw.counters(t)["flags"], ["DOMINANT: pike"])  # 8 of 10 by weight
+        self.assertEqual(ldw.counters(t, dominant=0.9)["flags"], ["MIXED"])
+
+
+class LadderTest(unittest.TestCase):
+    # harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
+    PAY = [49, 130, 213, 422, 603, 1026, 1317, 1642, 2001, 2394]  # our model of a ten-step descent, pay per step
+
+    def table(self, **kw):
+        t = {"rewards": self.PAY, "keep": 0.5, "safe_steps": 1, "survival": {"start": 0.9, "decay": 0.9}}
+        t.update(kw)
+        return t
+
+    def test_break_even_and_best_stop(self):
+        r = ldw.ladder(self.table())
+        be = {s["step"]: round(s["break_even"], 3) for s in r["steps"]}
+        self.assertEqual([be[k] for k in (1, 2, 3, 5, 7, 10)], [0.0, 0.159, 0.296, 0.403, 0.481, 0.607])
+        self.assertEqual(r["steps"][6]["haul_before"], 2443)
+        self.assertAlmostEqual(r["steps"][2]["survival"], 0.81)
+        self.assertEqual(r["best_stop"], 7)
+        self.assertEqual(r["flags"], ["TENSE@8"])
+        self.assertAlmostEqual(r["best_value"], max(s["stop_value"] for s in r["steps"]))
+        self.assertEqual(ldw.ladder(self.table(keep=0))["best_stop"], 6)
+
+    def test_flags(self):
+        self.assertEqual(ldw.ladder(self.table(keep=1))["flags"], ["NO-STAKE"])
+        r = ldw.ladder(self.table(survival={"start": 0.99, "decay": 1}))
+        self.assertEqual((r["flags"], r["best_stop"]), (["NEVER-STOP"], 10))
+        r = ldw.ladder(self.table(survival={"start": 0.1, "decay": 1}))
+        self.assertEqual((r["flags"], r["best_stop"]), (["FIRST-IS-BEST"], 1))
+        # A tiny fourth reward after a big haul: break-even leaps from 0.5 to 0.95.
+        r = ldw.ladder({"rewards": [10, 10, 20, 2], "keep": 0, "survival": [1, 0.9, 0.9, 0.9]})
+        self.assertEqual(r["flags"], ["CLIFF@4", "TENSE@4"])
+        self.assertEqual(r["best_stop"], 3)
+        r = ldw.ladder({"first": 5, "growth": 3, "steps": 3, "keep": 0.25})  # no survival: break-even only
+        self.assertEqual([s["reward"] for s in r["steps"]], [5, 15, 45])
+        self.assertAlmostEqual(r["steps"][1]["break_even"], 3.75 / 18.75)
+        self.assertIsNone(r["best_stop"])
+        code, out = run_cli(["ladder"], self.table())
+        self.assertEqual(code, 0)
+        self.assertIn("best stop after step 7", out)
+
+
+class TelegraphTest(unittest.TestCase):
+    # harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
+    def table(self):
+        return {"speed": 5.4, "attacks": [{"name": "leap", "lead": 1.02, "r": 1.3}, {"name": "slam", "lead": 1.1, "r": 3.3},
+                                          {"name": "snap", "lead": 0.55, "r": 2.3}]}
+
+    def test_windows(self):
+        r = ldw.telegraph(self.table())
+        rows = {x["attack"]: x for x in r["rows"]}
+        self.assertEqual(round(rows["leap"]["slack"], 2), 0.53)
+        self.assertEqual(round(rows["slam"]["slack"], 2), 0.24)
+        self.assertEqual(rows["slam"]["flags"], [])
+        self.assertEqual(round(rows["snap"]["slack"], 2), -0.13)
+        self.assertEqual(rows["snap"]["flags"], ["NO_WINDOW"])
+        self.assertEqual(r["flags"], ["NO_WINDOW x1"])
+        self.assertEqual(r["reaction"], 0.25)
+
+    def test_multipliers_start_lane_and_flags(self):
+        t = self.table()
+        t["multipliers"] = {"rank": {"normal": {}, "boss": {"reach": 1.4}}, "difficulty": {"normal": {}, "hard": {"lead": 0.9}}}
+        r = ldw.telegraph(t)
+        self.assertEqual(len(r["rows"]), 12)
+        row = next(x for x in r["rows"] if x["attack"] == "slam" and x["case"] == "boss hard")
+        self.assertEqual((round(row["slack"], 2), row["flags"]), (-0.12, ["NO_WINDOW"]))
+        # Standing 1.5 from the centre the snap leaves 0.8 to walk: 0.25 + 0.148 against 0.55.
+        t = {"speed": 5.4, "attacks": [{"name": "snap", "lead": 0.55, "r": 2.3, "start": 1.5},
+                                       {"name": "lane", "lead": 0.45, "w": 1.08}, {"name": "slow", "lead": 2, "r": 1}]}
+        r = ldw.telegraph(t)
+        self.assertAlmostEqual(r["rows"][0]["slack"], 0.55 - 0.25 - 0.8 / 5.4)
+        self.assertEqual([x["flags"] for x in r["rows"]], [[], ["TIGHT"], ["LOOSE"]])  # lane: half-width 0.54, slack 0.10
+        self.assertEqual(ldw.telegraph(t, reaction=0.6)["rows"][1]["flags"], ["NO_WINDOW"])
+        code, out = run_cli(["telegraph", "--speed", "10"], t)
+        self.assertEqual(code, 0)
+        self.assertIn("assumed", out)
+
+    def test_kb_lines_for_the_three_commands(self):
+        import pathlib
+        kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
+        tables = (kb / "balance-tables.md").read_text(encoding="utf-8")
+        for head in ("## counters: threats against answers", "## ladder: bank or go deeper", "## telegraph: dodge windows"):
+            self.assertIn(head, tables)
+        self.assertNotIn("no command yet", (kb / "balance-and-economy.md").read_text(encoding="utf-8"))
+        self.assertIn("### R-87 Upcoming threat does not name its counter", (kb / "review-rubric-more.md").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -34,6 +34,7 @@ Answers: will a player see, understand, remember and want to continue, and is an
 27. Report each resource's gross in and gross out per period, not only the net. The net cannot tell falling supply from rising demand and hides churn; in one test players named the cause 97% of the time from the split against 50% from the net. [harvest: a colony sim, 2026-11-22]
 28. Every system the player manages across the map gets a one-key map view: a gradient for continuous fields, categories for networks and states, and actions available from the view. In one test finding eight problem buildings among 150 took about 134 panel clicks and 9 with a lens. [harvest: a colony sim, 2026-11-22]
 29. A game played for hours should rest its music: schedule a song, then a few minutes of world sound, so a short soundtrack repeats less. In one test a 2-5 minute rest cut repeats of a looping track by 45% while music still filled over half the hour. [harvest: a colony sim, 2026-11-22]
+30. Self-play as onboarding: a rule-based player runs the game from the first frame, the first real input takes over at once with no prompt, and one key or plate hands control back. Mark the bot's actions as the bot's and brighten the affordances once the player is in charge. Limit seen: watching teaches the loop, not the counters, so those still need their own teaching. [Cinderwatch, open-source tower defence, observed 2026-11-28, one game] <!-- harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28 -->
 
 ## How to apply
 

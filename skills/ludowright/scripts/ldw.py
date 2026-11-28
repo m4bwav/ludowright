@@ -18,9 +18,15 @@
   quota TABLE                   rising payments against an income ramp: slack per payment; TIGHT, LOOSE, CLIFF
   craft TABLE                   crafting economy: uncapped stacking multipliers, gathering with no per-session cap, stock with no sink
   dot TABLE                     damage over time: expected ticks and damage, escape chance within a window, no-exit spirals
+  counters TABLE                threat-versus-answer table: UNCOUNTERED, SINGLE-ANSWER, DOMINANT, DEAD-OPTION, MIXED
+  ladder TABLE                  bank-or-go-deeper ladder: break-even survival per step, best stop; NEVER-STOP, FIRST-IS-BEST, NO-STAKE, CLIFF, TENSE
+  telegraph TABLE               dodge window: lead time against reaction plus exit distance over speed; NO_WINDOW, TIGHT, LOOSE
 
 Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library only; Python 3.9+.
 """
+# harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28
+# harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
+# harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
 from __future__ import annotations
 
 import argparse
@@ -33,7 +39,7 @@ import re
 import statistics
 import sys
 
-VERSION = "0.1.71"
+VERSION = "0.1.72"
 FORMAT = "ludowright-findings"
 FORMAT_VERSION = "1.1"
 SEVERITIES = ("critical", "major", "minor", "note")
@@ -1318,6 +1324,198 @@ def cmd_dot(a):
     return 0
 
 
+# ---------------------------------------------------------------- counter table
+# harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28
+
+def counters(t, dominant=0.7, near=0.25):
+    """Threat-versus-answer table. t: options [{name, cost}], threats [{name, hp, weight?, values: {option: damage
+    per second}}]; 0 or a missing value means the option cannot hit that threat. The caller applies armour, reach
+    and immunity before filling values; this only counts. An answer's price is cost x seconds to kill."""
+    opts = [(str(o["name"]), float(o["cost"])) for o in t["options"]]
+    if not opts or not t.get("threats"):
+        fail("counters: the table needs options and threats")
+    total = sum(float(th.get("weight", 1)) for th in t["threats"]) or 1.0
+    best_w = {n: 0.0 for n, _ in opts}
+    near_w = {n: 0.0 for n, _ in opts}
+    rows, flags = [], []
+    for th in t["threats"]:
+        hp, w, vals = float(th["hp"]), float(th.get("weight", 1)), th.get("values") or {}
+        secs = {n: hp / float(vals[n]) for n, _ in opts if float(vals.get(n) or 0) > 0}
+        price = {n: c * secs[n] for n, c in opts if n in secs}
+        row = {"threat": th.get("name"), "answers": len(secs), "seconds": secs, "cheapest": None, "flags": []}
+        if not secs:
+            row["flags"].append("UNCOUNTERED")
+        else:
+            low = min(price.values())
+            top = [n for n in price if price[n] <= low * (1 + 1e-9)]
+            row["cheapest"] = top[0] if len(top) == 1 else top
+            for n in top:
+                best_w[n] += w / len(top)
+            for n in price:
+                if price[n] <= low * (1 + near):
+                    near_w[n] += w
+            if len(secs) == 1:
+                row["flags"].append("SINGLE-ANSWER")
+        rows.append(row)
+    options = []
+    for n, c in opts:
+        f = []
+        if best_w[n] / total >= dominant:
+            f.append("DOMINANT")
+        if best_w[n] == 0 and near_w[n] == 0:
+            f.append("DEAD-OPTION")
+        options.append({"option": n, "cost": c, "cheapest_share": best_w[n] / total, "near_share": near_w[n] / total, "flags": f})
+    for kind, src, key in (("UNCOUNTERED", rows, "threat"), ("SINGLE-ANSWER", rows, "threat"),
+                           ("DOMINANT", options, "option"), ("DEAD-OPTION", options, "option")):
+        names = [str(r[key]) for r in src if kind in r["flags"]]
+        if names:
+            flags.append(f"{kind}: {', '.join(names)}")
+    return {"threats": rows, "options": options, "dominant": dominant, "near": near, "flags": flags or ["MIXED"]}
+
+
+def cmd_counters(a):
+    r = counters(load_json(a.table), a.dominant, a.near)
+    bad = any(f.startswith("UNCOUNTERED") for f in r["flags"])
+    if a.json:
+        print(json.dumps(r, indent=1))
+        return 1 if bad else 0
+    print(f"{len(r['options'])} options x {len(r['threats'])} threats  {' · '.join(r['flags'])}")
+    for o in r["options"]:
+        note = " (may carry a benefit the columns miss, such as splash or a slow)" if "DEAD-OPTION" in o["flags"] else ""
+        print(f"  {o['option']} ({fmt(o['cost'])}): cheapest for {o['cheapest_share']:.0%}, within {r['near']:.0%} of cheapest for"
+              f" {o['near_share']:.0%} {' '.join(o['flags'])}{note}".rstrip())
+    for x in r["threats"]:
+        best = x["cheapest"] if not isinstance(x["cheapest"], list) else "/".join(x["cheapest"])
+        secs = ", ".join(f"{n} {s:.3g}s" for n, s in x["seconds"].items())
+        print(f"  {x['threat']}: {x['answers']} answers · cheapest {best} · {secs} {' '.join(x['flags'])}".rstrip())
+    return 1 if bad else 0
+
+
+# ---------------------------------------------------------------- push-your-luck ladder
+# harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
+
+def ladder(t, cliff=0.2):
+    """Bank-or-go-deeper ladder. t: rewards (list per step, or first, growth, steps), keep (share of the haul kept
+    on a bust, default 0), safe_steps (opening steps that cannot bust, default 0), survival (chance to clear each
+    risky step: a list, or start and decay per step; optional). A bust at a step keeps `keep` of the haul so far."""
+    rw = t.get("rewards")
+    if isinstance(rw, dict) or rw is None:
+        src = rw or t
+        rw = [float(src["first"]) * float(src.get("growth", 1)) ** k for k in range(int(src["steps"]))]
+    rw = [float(x) for x in rw]
+    n, keep, safe = len(rw), float(t.get("keep", 0)), int(t.get("safe_steps", 0))
+    sv = t.get("survival")
+    if isinstance(sv, dict):
+        sv = [float(sv["start"]) * float(sv.get("decay", 1)) ** k for k in range(n - safe)]
+    surv = None
+    if sv is not None:
+        sv = [float(x) for x in sv]
+        sv = sv[safe:] if len(sv) == n else sv
+        if len(sv) < n - safe:
+            fail("ladder: survival needs one value per risky step")
+        surv = [1.0] * safe + [min(1.0, max(0.0, x)) for x in sv[:n - safe]]
+    hauls = [sum(rw[:k]) for k in range(n + 1)]
+    steps, flags = [], []
+    for k in range(n):
+        h, risky = hauls[k], k >= safe
+        lose = h * (1 - keep)
+        be = lose / (lose + rw[k]) if risky and lose + rw[k] > 0 else 0.0
+        steps.append({"step": k + 1, "reward": rw[k], "haul_before": h, "reward_over_haul": rw[k] / h if h else None,
+                      "break_even": be, "survival": surv[k] if surv else None, "risky": risky})
+    r = {"steps": steps, "keep": keep, "safe_steps": safe, "best_stop": None, "best_value": None, "flags": flags}
+    staked = [s for s in steps if s["risky"] and s["haul_before"] > 0]
+    for a, b in zip(staked, staked[1:]):
+        if b["break_even"] - a["break_even"] > cliff:
+            flags.append(f"CLIFF@{b['step']}")
+    if surv:
+        # value of standing after k cleared steps with the best play from there (backward induction, exact)
+        val = [0.0] * (n + 1)
+        val[n] = hauls[n]
+        for k in range(n - 1, -1, -1):
+            val[k] = max(hauls[k], surv[k] * val[k + 1] + (1 - surv[k]) * keep * hauls[k])
+        reach, bust = 1.0, 0.0
+        for k in range(n):  # expected value of the fixed plan "bank after this step"
+            bust += reach * (1 - surv[k]) * keep * hauls[k]
+            reach *= surv[k]
+            steps[k]["stop_value"] = bust + reach * hauls[k + 1]
+        r["best_stop"] = next((k for k in range(1, n) if hauls[k] >= val[k] - 1e-12), n)
+        r["best_value"] = val[0]
+    if keep >= 1:
+        flags.insert(0, "NO-STAKE")
+    elif surv and staked:
+        cross = next((s["step"] for s in staked if s["survival"] < s["break_even"]), None)
+        if cross is None:
+            flags.insert(0, "NEVER-STOP")
+        elif cross == staked[0]["step"]:
+            flags.insert(0, "FIRST-IS-BEST")
+        else:
+            flags.append(f"TENSE@{cross}")
+    return r
+
+
+def cmd_ladder(a):
+    r = ladder(load_json(a.table))
+    if a.json:
+        print(json.dumps(r, indent=1))
+        return 0
+    head = f"{len(r['steps'])} steps · keep {r['keep']:.3g} on a bust"
+    if r["best_stop"] is not None:
+        head += f" · best stop after step {r['best_stop']} (value {r['best_value']:.4g})"
+    print(f"{head}  {' '.join(r['flags'])}".rstrip())
+    for s in r["steps"]:
+        line = f"  {s['step']}: reward {fmt(s['reward'])} · haul before {fmt(s['haul_before'])} · break-even {s['break_even']:.3f}"
+        if s["survival"] is not None:
+            line += f" · survival {s['survival']:.3f} · bank here {s['stop_value']:.4g}"
+        print(line + ("" if s["risky"] else " (safe)"))
+    return 0
+
+
+# ---------------------------------------------------------------- telegraph dodge window
+# harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
+
+def telegraph(t, speed=None, reaction=None, tight=0.15, loose=3.0):
+    """Dodge-window check. t: speed (player units per second), reaction (seconds, default 0.25, an assumption),
+    attacks [{name, lead (seconds from mark to damage), r (circle radius) or w (lane width), start (distance from
+    the centre or centre line, default 0)}], optional multipliers {group: {label: {lead: x, reach: y}}}; every
+    combination of one label per group is checked. Need = reaction + exit distance / speed; slack = lead - need."""
+    speed = float(speed if speed is not None else t.get("speed", 0))
+    reaction = float(reaction if reaction is not None else t.get("reaction", 0.25))
+    if speed <= 0:
+        fail("telegraph: give the player speed in the table or with --speed")
+    combos = [("", 1.0, 1.0)]
+    for group in (t.get("multipliers") or {}).values():
+        combos = [((lab + " " + k).strip(), lm * float(v.get("lead", 1)), rm * float(v.get("reach", 1)))
+                  for lab, lm, rm in combos for k, v in group.items()]
+    rows, counts = [], {"NO_WINDOW": 0, "TIGHT": 0, "LOOSE": 0}
+    for atk in t.get("attacks", []):
+        half = float(atk["r"]) if "r" in atk else float(atk["w"]) / 2
+        for lab, lm, rm in combos:
+            lead = float(atk["lead"]) * lm
+            dist = max(0.0, half * rm - float(atk.get("start", 0)))
+            need = reaction + dist / speed
+            slack = lead - need
+            flag = "NO_WINDOW" if slack < 0 else ("TIGHT" if slack < tight else ("LOOSE" if lead > loose * need else ""))
+            if flag:
+                counts[flag] += 1
+            rows.append({"attack": atk.get("name"), "case": lab, "lead": lead, "exit_distance": dist, "need": need,
+                         "slack": slack, "flags": [flag] if flag else []})
+    return {"speed": speed, "reaction": reaction, "rows": rows,
+            "flags": [f"{k} x{v}" for k, v in counts.items() if v] or ["FAIR"]}
+
+
+def cmd_telegraph(a):
+    r = telegraph(load_json(a.table), a.speed, a.reaction)
+    if a.json:
+        print(json.dumps(r, indent=1))
+        return 0
+    print(f"{len(r['rows'])} windows · speed {r['speed']:.3g} · reaction {r['reaction']:.3g} s (assumed)  {' '.join(r['flags'])}")
+    for x in r["rows"]:
+        name = f"{x['attack']} [{x['case']}]" if x["case"] else str(x["attack"])
+        print(f"  {name}: lead {x['lead']:.3g} s · exit {x['exit_distance']:.3g} · need {x['need']:.3g} s · slack {x['slack']:+.2f} s"
+              f" {' '.join(x['flags'])}".rstrip())
+    return 0
+
+
 def main(argv=None):
     for s in (sys.stdout, sys.stderr):
         try:
@@ -1370,6 +1568,14 @@ def main(argv=None):
     cr.add_argument("table"); cr.add_argument("--json", action="store_true"); cr.set_defaults(fn=cmd_craft)
     dt = sp.add_parser("dot", help="damage over time: expected ticks and damage, escape chance, no-exit spirals")
     dt.add_argument("table"); dt.add_argument("--json", action="store_true"); dt.set_defaults(fn=cmd_dot)
+    ct = sp.add_parser("counters", help="threat-versus-answer table: uncountered threats, dominant and dead options")
+    ct.add_argument("table"); ct.add_argument("--dominant", type=float, default=0.7); ct.add_argument("--near", type=float, default=0.25)
+    ct.add_argument("--json", action="store_true"); ct.set_defaults(fn=cmd_counters)
+    ld = sp.add_parser("ladder", help="bank-or-go-deeper ladder: break-even survival per step and the best stop")
+    ld.add_argument("table"); ld.add_argument("--json", action="store_true"); ld.set_defaults(fn=cmd_ladder)
+    tg = sp.add_parser("telegraph", help="dodge window: lead time against reaction plus exit distance over speed")
+    tg.add_argument("table"); tg.add_argument("--speed", type=float); tg.add_argument("--reaction", type=float)
+    tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
     a = p.parse_args(argv)
     if a.cmd == "findings" and a.action != "new" and not a.file:
         fail("findings validate and md need a FILE")
