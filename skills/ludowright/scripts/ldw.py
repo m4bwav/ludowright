@@ -21,6 +21,8 @@
   counters TABLE                threat-versus-answer table: UNCOUNTERED, SINGLE-ANSWER, DOMINANT, DEAD-OPTION, MIXED
   ladder TABLE                  bank-or-go-deeper ladder: break-even survival per step, best stop; NEVER-STOP, FIRST-IS-BEST, NO-STAKE, CLIFF, TENSE
   telegraph TABLE               dodge window: lead time against reaction plus exit distance over speed; NO_WINDOW, TIGHT, LOOSE
+  xp-budget TABLE               XP faucets against the level curve: landing level per case, spread; OFF-BAND, AT-CAP
+  beatmap TABLE [--content F]   first-hour beat table: GAP@m, OVERLAP@m, NO-IDS, UNKNOWN-ID, LONG, OVER-HOUR
   names TABLE                   invented names against a denylist: exact match, one edit off, reused within the set; EXACT, NEAR, DUPLICATE
 
 Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library only; Python 3.9+.
@@ -28,6 +30,8 @@ Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library onl
 # harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28
 # harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28
 # harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
+# harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28
+# harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28
 from __future__ import annotations
 
 import argparse
@@ -1517,6 +1521,122 @@ def cmd_telegraph(a):
     return 0
 
 
+XP_CASES = ("best", "typical", "weak")
+
+
+def _xp_curve(t):
+    """Cumulative XP needed to reach each level, index 0 = level 1. From `steps` (XP from level n to n+1) or
+    `formula` (cumulative XP to reach level L, in L) with `max_level`."""
+    if "steps" in t:
+        cum = [0.0]
+        for x in t["steps"]:
+            cum.append(cum[-1] + float(x))
+        return cum
+    f = str(t.get("formula", ""))
+    if not f or not re.fullmatch(r"[\sL0-9.+\-*/()]+", f):
+        fail("xp-budget: give `steps` (XP per level) or `formula` in L (cumulative XP), digits and + - * / ( ) only")
+    top = int(t.get("max_level", 100))
+    return [float(eval(f, {"__builtins__": {}}, {"L": L})) - float(eval(f, {"__builtins__": {}}, {"L": 1}))
+            for L in range(1, top + 1)]
+
+
+def xp_budget(t):
+    """Close the XP budget: every faucet (count x xp x rate per case) against the cumulative curve. Faucets:
+    [{name, count, xp (number or {case: xp}), rate (number or {case: share}, default 1)}]. Optional target_levels
+    [lo, hi]. Returns totals, landing level, XP over that level and to the next, spread and flags."""
+    cum = _xp_curve(t)
+    cases = {}
+    for c in XP_CASES:
+        total = 0.0
+        for f in t.get("faucets", []):
+            xp, rate = f.get("xp", 0), f.get("rate", 1)
+            xp = float(xp.get(c, 0)) if isinstance(xp, dict) else float(xp)
+            rate = float(rate.get(c, 0)) if isinstance(rate, dict) else float(rate)
+            total += float(f.get("count", 1)) * xp * rate
+        lvl = max(i + 1 for i, need in enumerate(cum) if need <= total)
+        cases[c] = {"total": total, "level": lvl, "over": total - cum[lvl - 1],
+                    "to_next": cum[lvl] - total if lvl < len(cum) else None}
+    flags, band = [], t.get("target_levels")
+    for c, r in cases.items():
+        if band and not (band[0] <= r["level"] <= band[1]):
+            flags.append(f"OFF-BAND@{c}")
+        if r["to_next"] is None and r["over"] > 0:
+            flags.append(f"AT-CAP@{c}")
+    levels = [r["level"] for r in cases.values()]
+    return {"max_level": len(cum), "cases": cases, "spread": max(levels) - min(levels), "target_levels": band, "flags": flags}
+
+
+def cmd_xp_budget(a):
+    r = xp_budget(load_json(a.table))
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        band = f" · target L{r['target_levels'][0]}-L{r['target_levels'][1]}" if r["target_levels"] else ""
+        print(f"max level {r['max_level']} · spread {r['spread']} levels{band}  {' '.join(r['flags'])}".rstrip())
+        for c, x in r["cases"].items():
+            nxt = "at cap" if x["to_next"] is None else f"{x['to_next']:.0f} to next"
+            print(f"  {c}: {x['total']:.0f} XP -> L{x['level']} (+{x['over']:.0f}, {nxt})")
+    return 1 if any(f.startswith("OFF-BAND") for f in r["flags"]) else 0
+
+
+def _minutes(x):
+    m = re.fullmatch(r"\s*([0-9.]+)\s*(?:to|-)\s*([0-9.]+)\s*", str(x))
+    if not m or float(m.group(2)) <= float(m.group(1)):
+        fail(f"beatmap: minutes must read 'a to b' with b after a, got {x!r}")
+    return float(m.group(1)), float(m.group(2))
+
+
+def beatmap(t, known=None, long=10.0, hour=60.0):
+    """First-session beat table. t: rows [{minutes "a to b", beat, ids [content ids], new (the new element, if
+    any)}], optional content [known ids]. Flags GAP@m (uncovered minutes), OVERLAP@m, NO-IDS@n, UNKNOWN-ID x,
+    LONG@n (over `long` minutes without a new element), OVER-HOUR (ends past `hour`)."""
+    rows = t["rows"] if isinstance(t, dict) else t
+    if known is None and isinstance(t, dict) and "content" in t:
+        known = t["content"]
+    known = None if known is None else {str(k) for k in known}
+    out, flags, end = [], [], 0.0
+    for n, r in enumerate(sorted(rows, key=lambda r: _minutes(r["minutes"])[0]), 1):
+        a, b = _minutes(r["minutes"])
+        ids = [str(i) for i in r.get("ids") or []]
+        f = []
+        if a > end:
+            flags.append(f"GAP@{end:g}")
+        elif a < end:
+            flags.append(f"OVERLAP@{a:g}")
+        if not ids:
+            f.append("NO-IDS")
+        for i in ids:
+            if known is not None and i not in known:
+                f.append(f"UNKNOWN-ID {i}")
+        if b - a > long and not r.get("new"):
+            f.append("LONG")
+        flags += [x if x.startswith("UNKNOWN") else f"{x}@{n}" for x in f]
+        out.append({"row": n, "start": a, "end": b, "beat": r.get("beat", ""), "ids": ids, "flags": f})
+        end = max(end, b)
+    if end > hour:
+        flags.append("OVER-HOUR")
+    return {"rows": out, "total": end, "flags": flags}
+
+
+def _load_ids(path):
+    if path.lower().endswith(".json"):
+        d = load_json(path)
+        return d.get("ids", list(d)) if isinstance(d, dict) else d
+    with open(path, encoding="utf-8") as f:
+        return [x.strip() for x in f if x.strip()]
+
+
+def cmd_beatmap(a):
+    r = beatmap(load_json(a.table), _load_ids(a.content) if a.content else None, a.long, a.hour)
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        print(f"{len(r['rows'])} beats · {r['total']:g} min  {' '.join(r['flags'])}".rstrip())
+        for x in r["rows"]:
+            print(f"  {x['start']:g}-{x['end']:g} {x['beat']} [{', '.join(x['ids'])}] {' '.join(x['flags'])}".rstrip())
+    return 1 if any(f.startswith(("GAP", "UNKNOWN-ID")) for f in r["flags"]) else 0
+
+
 def one_edit(a, b):
     """True when a and b are equal or one insertion, deletion or substitution apart."""
     if a == b:
@@ -1648,6 +1768,12 @@ def main(argv=None):
     tg = sp.add_parser("telegraph", help="dodge window: lead time against reaction plus exit distance over speed")
     tg.add_argument("table"); tg.add_argument("--speed", type=float); tg.add_argument("--reaction", type=float)
     tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
+    xb = sp.add_parser("xp-budget", help="XP faucets against the level curve: landing level per case and spread")
+    xb.add_argument("table"); xb.add_argument("--json", action="store_true"); xb.set_defaults(fn=cmd_xp_budget)
+    bm = sp.add_parser("beatmap", help="first-hour beat table: gaps, overlaps, rows without content, unknown ids, long stretches")
+    bm.add_argument("table"); bm.add_argument("--content", help="known content ids: JSON list, or text with one id per line")
+    bm.add_argument("--long", type=float, default=10.0); bm.add_argument("--hour", type=float, default=60.0)
+    bm.add_argument("--json", action="store_true"); bm.set_defaults(fn=cmd_beatmap)
     nm = sp.add_parser("names", help="invented names against a denylist: exact, one edit off, duplicates")
     nm.add_argument("table"); nm.add_argument("--deny", help="text file of denied names, one or more per line, # comments")
     nm.add_argument("--near-min", type=int); nm.add_argument("--min-len", type=int)

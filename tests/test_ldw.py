@@ -693,6 +693,50 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class XpBudgetTest(unittest.TestCase):
+    # harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28
+    STEPS = [100, 200, 250, 300, 350, 400, 400, 500, 700]  # our ten-level curve, 3,200 in all
+
+    def test_list_curve_lands_with_spare(self):
+        r = ldw.xp_budget({"steps": self.STEPS, "faucets": [{"name": "quests", "count": 1, "xp": 2670}], "target_levels": [9, 10]})
+        b = r["cases"]["typical"]
+        self.assertEqual((b["level"], b["over"], b["to_next"]), (9, 170, 530))
+        self.assertEqual((r["max_level"], r["spread"], r["flags"]), (10, 0, []))
+        r = ldw.xp_budget({"steps": self.STEPS, "faucets": [{"count": 1, "xp": 3300}]})
+        self.assertEqual(r["flags"], ["AT-CAP@best", "AT-CAP@typical", "AT-CAP@weak"])
+
+    def test_formula_cases_and_band(self):
+        t = {"formula": "50*L*(L-1)", "max_level": 30, "target_levels": [10, 11],
+             "faucets": [{"name": "answers", "count": 1, "xp": {"best": 7547, "typical": 6121, "weak": 4694}}]}
+        r = ldw.xp_budget(t)
+        self.assertEqual([r["cases"][c]["level"] for c in ldw.XP_CASES], [12, 11, 10])
+        self.assertEqual((r["spread"], r["flags"]), (2, ["OFF-BAND@best"]))
+        code, out = run_cli(["xp-budget"], t)
+        self.assertEqual(code, 1)
+        self.assertIn("typical: 6121 XP -> L11", out)
+        r = ldw.xp_budget({"formula": "50*L*(L-1)", "faucets": [{"count": 10, "xp": 100, "rate": {"best": 1, "typical": 0.5, "weak": 0.2}}]})
+        self.assertEqual([r["cases"][c]["total"] for c in ldw.XP_CASES], [1000, 500, 200])
+class BeatmapTest(unittest.TestCase):
+    # harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28
+    ROWS = [{"minutes": "0 to 5", "beat": "make a hero", "ids": ["intro"]},
+            {"minutes": "5 to 7", "beat": "first fight", "ids": ["q1"]},
+            {"minutes": "9 to 21", "beat": "long road", "ids": ["q2", "q9"]}]
+
+    def test_gap_unknown_and_long(self):
+        r = ldw.beatmap({"rows": self.ROWS, "content": ["intro", "q1", "q2"]})
+        self.assertEqual(r["flags"], ["GAP@7", "UNKNOWN-ID q9", "LONG@3"])
+        self.assertEqual(r["total"], 21)
+        code, out = run_cli(["beatmap"], {"rows": self.ROWS, "content": ["intro", "q1", "q2"]})
+        self.assertEqual(code, 1)
+        self.assertIn("9-21 long road [q2, q9] UNKNOWN-ID q9 LONG", out)
+
+    def test_overlap_no_ids_over_hour(self):
+        rows = [{"minutes": "0 to 30", "beat": "a", "ids": ["x"], "new": "mount"},
+                {"minutes": "25 to 65", "beat": "b", "new": "vista"}]
+        r = ldw.beatmap({"rows": rows})
+        self.assertEqual(r["flags"], ["OVERLAP@25", "NO-IDS@2", "OVER-HOUR"])
+        code, _ = run_cli(["beatmap"], {"rows": rows})
+        self.assertEqual(code, 0)
 class NamesTest(unittest.TestCase):
     # harvestwright: name-denylist-edit-distance local:design/*.json tier B 2026-11-28
     def test_one_edit(self):
