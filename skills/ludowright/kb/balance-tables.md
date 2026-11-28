@@ -133,4 +133,19 @@ It prints undefined, unreachable, dead (no rule applies under the facts) and rec
 
 `payments` (`amount`, `periods`, optional `name`; a realistic ladder roughly doubles then grows by half while the window stretches a period or so, e.g. 20/5, 45/5, 90/6, 140/6, 210/7, not tripling each time) and `income`, a ramp row as in `ramp` (base with factor or add, or `values`). Per payment it prints the required income per period, the expected income over its window and slack (expected over amount). Flags: `TIGHT` (slack under 1), `LOOSE` (over 2 for three payments in a row), `CLIFF` (required rate more than doubles), else `PACED`.
 
+## counters: threats against answers
+
+<!-- harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28 -->
+`options` (`name`, `cost`) and `threats` (`name`, `hp`, optional `weight` for how common it is, and `values`: effective damage per second from each option, 0 or missing when it cannot hit). Fill `values` after armour, reach and immunity windows; the script only counts. Per threat it prints the number of answers, seconds to kill per option and the cheapest answer by cost times seconds; per option the weighted share of threats where it is cheapest and where it is within `--near` (0.25) of the cheapest. Flags: `UNCOUNTERED` (nothing hits a threat; exit 1), `SINGLE-ANSWER`, `DOMINANT` (cheapest for `--dominant`, 0.7, of weighted threats), `DEAD-OPTION` (never cheapest, never near; it may carry a benefit the columns miss, such as splash or a slow, so check before cutting), else `MIXED`.
+
+## ladder: bank or go deeper
+
+<!-- harvestwright: kevintngo-lumenwake https://github.com/kevintngo/lumenwake tier - 2026-11-28 -->
+`rewards` (a list per step, or `first`, `growth`, `steps`), `keep` (share of the haul kept on a bust, default 0), `safe_steps` (opening steps that cannot bust), optional `survival` (chance to clear each risky step: a list, or `start` and `decay`). Per step it prints the haul so far, the break-even survival (haul x (1 - keep) over that plus the next reward) and the value of banking there; then the best stop, exact by backward induction. Flags: `NEVER-STOP` (survival stays above break-even to the end), `FIRST-IS-BEST` (below it at the first risky step), `NO-STAKE` (keep is 1), `CLIFF@n` (break-even jumps over 0.2 in one step), else `TENSE@n`, the step where the curves cross. A mild penalty moves the tension to the difficulty ramp: say which of the two is meant to stop the player.
+
+## telegraph: dodge windows
+
+<!-- harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28 -->
+`speed` (player units per second), optional `reaction` (seconds, default 0.25, an assumption to state), `attacks` (`name`, `lead` seconds from mark to damage, `r` for a circle or `w` for a lane width, optional `start`, the distance from the centre or centre line, default 0) and optional `multipliers` (groups such as rank or difficulty, each label with `lead` and `reach` factors; every combination is checked). Need is reaction plus exit distance over speed; slack is lead minus need. Flags per row: `NO_WINDOW` (slack under 0), `TIGHT` (under 0.15 s), `LOOSE` (lead over 3 times the need). A `NO_WINDOW` from the centre can be fair when an earlier pose warns and the player cannot stand there: rerun with `start`.
+
 Related: builds on [balance-and-economy.md](balance-and-economy.md); see also [uncertainty.md](uncertainty.md), [systems-and-loops.md](systems-and-loops.md), [review-rubric.md](review-rubric.md)
