@@ -1,6 +1,6 @@
 # Review rubric, part 2
 
-Items R-53 to R-86 of [review-rubric.md](review-rubric.md), split out for size. Same use, same rules, same category slugs: walk every item after R-52. Item IDs are stable: never renumber, only append here.
+Items R-53 to R-87 of [review-rubric.md](review-rubric.md), split out for size. Same use, same rules, same category slugs: walk every item after R-52. Item IDs are stable: never renumber, only append here.
 
 ### R-53 Authored, not built
 - Look for: Cards, rewards, win paths or systems that the design doc or data tables define but no code applies (grep the code for each data id or effect key). Settle the stage first: in a prototype this is the to-do list, in a shipped game it is a broken promise.
@@ -181,7 +181,7 @@ Items R-53 to R-86 of [review-rubric.md](review-rubric.md), split out for size. 
 - Look for: A loss or death the player had no chance to see or react to. Change the rule before, never the roll after.
 - Breaks: Consequences that follow choices
 - Severity hint: major. Category: uncertainty
-- Tool: by hand
+- Tool: `ldw.py telegraph` for timed attacks with a ground mark, else by hand
 - Sources: uncertainty.md; Macris, Arbiter of Worlds, ch. 2 sec. 14
 
 ### R-79 Expendable-piece AI
@@ -240,3 +240,10 @@ Items R-53 to R-86 of [review-rubric.md](review-rubric.md), split out for size. 
 - Tool: `ldw.py sim`
 - Sources: uncertainty.md; OSRS Wiki, random events (paraphrased, harvest 2026-11-20)
 
+### R-87 Upcoming threat does not name its counter
+<!-- harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28 -->
+- Look for: a new or upcoming enemy, wave or hazard whose weakness the player can only learn by losing to it: no trait on hover, no forecast line, or first-sighting tips that queue up and drop.
+- Breaks: New threats arrive paired with their answer
+- Severity hint: minor; major when several kinds unlock at once. Fix: traits on hover and one line naming the next wave's counter. Category: onboarding-gap
+- Tool: by hand; `ldw.py counters` shows which threats have few answers
+- Sources: levels-and-space.md 10, 56; Cinderwatch (observed 2026-11-28, one game)

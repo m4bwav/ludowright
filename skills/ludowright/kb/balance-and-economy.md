@@ -82,7 +82,8 @@ Declare a table, run the matching `ldw.py` command, then judge. Shapes are in [b
 | Growth ratio, pack price monotonicity, dead damage step | `curve` or by hand | cost or threshold per level or tier |
 | Dominated option | `curve` residuals plus a manual column comparison | all columns of the like objects |
 | Crafting economy: uncapped stacking, gather cadence, stock with no sink | `ldw.py craft TABLE` | multipliers (factor, max_stacks), gather (per_session), stock (sinks) |
-| Payoff matrix for intransitive sets | by hand (no command yet) | matrix of outcomes; say it is unchecked by script |
+| Counter table for intransitive sets: uncountered threats, dominant and dead options | `ldw.py counters TABLE` | options with cost, threats with hp and each option's damage per second |
+| Bank or go deeper: break-even survival per step, best stop | `ldw.py ladder TABLE` | rewards per step, share kept on a bust, survival curve |
 
 Procedure for an economy review:
 
