@@ -46,6 +46,8 @@ Answers: whether a game should generate content, how much authorial control to k
 
 A cheap generator that hides its seams: a small grid of rooms, a guaranteed path drawn first, each room filled from a template typed by its openings, some random cells and small chunk pools inside the template, then a second pass that places entities from the tiles around them. Write the generator's rules (entrance, exit, path with no items needed, no softlocks) before the code. [Yu Part I]
 
+Worked example, a seeded room-graph dungeon: scatter rooms, push overlaps apart, triangulate the room centres (Delaunay) and keep the minimum spanning tree; add back a non-tree edge as a loop only when it is shorter than 2.2x the mean tree edge, and with 20 or more rooms prune loops until at least 3 dead ends remain. Run BFS depth from the start and place by depth fraction: difficulty 0.15 + 0.85 x depth / max depth, shrines at 0.3-0.85 off the critical path, elites at 0.55-0.85. One seeded random stream through every stage rebuilds the level from its seed. [blender-game-skills dungeon demo by Majid Manzarpour, MIT, read 2026-11-28; one implementation, unmeasured] <!-- harvestwright: mm-dungeon-delaunay-mst -->
+
 Abduction pass: when a generated result is odd, ask what would make it ordinary and keep that as a world fact; never silently reroll. Put named characters on random tables and read each roll against the player's recent acts. [Macris ch. 9, ch. 17]
 
 ## Failure patterns
