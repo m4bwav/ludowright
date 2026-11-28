@@ -84,6 +84,7 @@ Declare a table, run the matching `ldw.py` command, then judge. Shapes are in [b
 | Crafting economy: uncapped stacking, gather cadence, stock with no sink | `ldw.py craft TABLE` | multipliers (factor, max_stacks), gather (per_session), stock (sinks) |
 | Counter table for intransitive sets: uncountered threats, dominant and dead options | `ldw.py counters TABLE` | options with cost, threats with hp and each option's damage per second |
 | Bank or go deeper: break-even survival per step, best stop | `ldw.py ladder TABLE` | rewards per step, share kept on a bust, survival curve |
+| Invented names against a denylist: exact, one letter off, reused | `ldw.py names TABLE` | proposed names by kind, denied names, allowed words |
 
 Procedure for an economy review:
 

@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261128-4 · 2026-11-28 · Invented-name denylist check: `ldw.py names`, procgen 28 (0.1.75)
+- because: technique harvest (local:design/*.json, one game's design data, ideas only)
+- files: scripts/ldw.py (new `names` command), tests/test_ldw.py (NamesTest), kb/balance-tables.md (names), kb/balance-and-economy.md (tool table), kb/procgen.md (Principles 28), plugin.json, .claude-plugin/plugin.json, SKILL.md (version)
+- `names` compares every word of every proposed name with a denylist: exact match, one edit off for words of five letters or more, and whole names reused across kinds. Held-out: 40 denylist words each changed by one letter were all flagged `NEAR` (none before, as no check existed); a shipped set of 391 names gave no false `NEAR` with the owner's allow list. Version 0.1.75 leaves 0.1.73 and 0.1.74 to the open PRs. Triggers unchanged, so evals were not re-run.
+
 ### C-20261128-1 · 2026-11-28 · Technique harvest: counter table, bank-or-go-deeper ladder and dodge-window checks; self-play onboarding, wave budgets, R-87 (0.1.72)
 - because: harvest: three MIT open-source games by kevintngo read on 2026-11-28, methods only, written fresh: Cinderwatch (https://github.com/kevintngo/cinderwatch), Lumenwake (https://github.com/kevintngo/lumenwake), Brushwild (https://github.com/kevintngo/procedural-rpg)
 - files: scripts/ldw.py (new `counters`, `ladder`, `telegraph` commands), tests/test_ldw.py, kb/balance-tables.md (three table shapes), kb/balance-and-economy.md (tool table), kb/game-ai-for-designers.md (Principles 40-41, How to apply step 5), kb/ux-and-the-brain.md (30), kb/levels-and-space.md (55-56), kb/review-rubric-more.md (R-78 tool, new R-87), kb/INDEX.md and kb/review-rubric.md (range)
