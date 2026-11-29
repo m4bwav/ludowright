@@ -1,4 +1,5 @@
 # AI as a design tool
+<!-- harvestwright: post-1y8ftyn https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/what_ive_learned_making_games_with_ai_coding/ tier - 2026-11-29 (Directing an AI builder) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -27,7 +28,6 @@ Answers: where AI (procedural generation, player models, simulated playtests, au
 21. A generative world model (a learned simulator or interactive video model, such as Google DeepMind's Genie line) can stand in as a quick prototype or playtest world. Agents and players will find exploits of the model's hallucinated dream that the real game does not have, so verify every finding in the real build. Access is perishable: as of 2026-01-30 Genie 3 was open only as Project Genie, a Google Labs prototype for US AI Ultra subscribers with 60-second sessions (Google DeepMind launch coverage, techbriefly.com, 2026-01-30). [Foster ch. 12]
 
 ## Directing an AI builder
-<!-- harvestwright: post-1y8ftyn https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/ tier - 2026-11-29 -->
 When an agent writes the game and the designer only plays it, the design risks change. A designer's account of years of such projects (r/ClaudeGameDev post 1y8ftyn, 2026-11) gives these rules; field report, unverified.
 
 1. Adding is cheap now, so the risk flips from "can we build it" to many shallow systems. Deepen before adding: a new system waits until the current loop is deep enough to play for its own sake. Flag a design with more systems than playtested loops.
