@@ -26,6 +26,19 @@ Answers: where AI (procedural generation, player models, simulated playtests, au
 20. Player modelling for adaptation or monetisation raises consent and data-ownership issues. Flag them; do not design them without a privacy note. [Yannakakis ch. 15]
 21. A generative world model (a learned simulator or interactive video model, such as Google DeepMind's Genie line) can stand in as a quick prototype or playtest world. Agents and players will find exploits of the model's hallucinated dream that the real game does not have, so verify every finding in the real build. Access is perishable: as of 2026-01-30 Genie 3 was open only as Project Genie, a Google Labs prototype for US AI Ultra subscribers with 60-second sessions (Google DeepMind launch coverage, techbriefly.com, 2026-01-30). [Foster ch. 12]
 
+## Directing an AI builder
+<!-- harvestwright: post-1y8ftyn https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/ tier - 2026-11-29 -->
+When an agent writes the game and the designer only plays it, the design risks change. A designer's account of years of such projects (r/ClaudeGameDev post 1y8ftyn, 2026-11) gives these rules; field report, unverified.
+
+1. Adding is cheap now, so the risk flips from "can we build it" to many shallow systems. Deepen before adding: a new system waits until the current loop is deep enough to play for its own sake. Flag a design with more systems than playtested loops.
+2. Each pillar names what it rules out ("every upgrade is found, never bought" rules out shops and currencies for upgrades). A pillar that kills no proposal is decoration.
+3. Keep a decision log with rejections: the idea, the date, the designer's own words and why. The agent checks it before proposing anything; new ideas go to an ideas list for the designer to pick from, never straight into the build.
+4. A deliberately hard section is written down as design, or the agent keeps reporting it as a balance problem and softening it.
+5. Every phase has an exit test the designer runs by playing (three ten-minute sessions on each input device, say "the flying is fun"), a measured number, and an out-of-scope list (no menus, story or final art in phase 0). Some stages are stop-and-play points: nothing after them starts until the designer has played.
+6. Turn genre complaints from reviews and forums into rules no stage may break ("loot depends on the place, never the player's level"; "every survival meter can be switched off").
+7. Name early which "only one" will not stay one (one level, one player, one currency); code written for the single case keeps assuming it.
+8. State the priority order (features, looks, performance, balance) so tuning does not burn stages before numbers settle.
+
 ## When reinforcement learning is worth it
 
 Principle 10 still holds: try scripted bots and search first. If RL is chosen, these apply. Sources: Lapan, Deep RL Hands-On 3rd ed.; Graesser and Keng, Foundations of Deep Reinforcement Learning; Morales, Grokking Deep Reinforcement Learning.

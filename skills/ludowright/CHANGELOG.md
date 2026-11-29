@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261129-1 · 2026-11-29 · ai-as-design-tool: directing an AI builder (0.1.77)
+- because: harvest of r/ClaudeGameDev post 1y8ftyn (a designer directing coding agents across several games)
+- files: kb/ai-as-design-tool.md (new section Directing an AI builder)
+- Eight rules for designing when an agent builds: deepen before adding, pillars that rule things out, a rejection log in the designer's words, hard sections recorded as design, designer-run phase exit tests with out-of-scope lists, genre complaints as stage rules, naming the "only one" that will multiply, a stated priority order. Paraphrased; field report, unverified. Triggers unchanged, evals not re-run.
+
 ### C-20261128-5 · 2026-11-28 · procgen worked example: Delaunay plus MST dungeon (0.1.76)
 - because: technique harvest (mm-dungeon-delaunay-mst, blender-game-skills, MIT, note verdict)
 - files: kb/procgen.md (How to apply, worked example), plugin.json, .claude-plugin/plugin.json, scripts/ldw.py and SKILL.md (version)
