@@ -247,3 +247,11 @@ Items R-53 to R-87 of [review-rubric.md](review-rubric.md), split out for size. 
 - Severity hint: minor; major when several kinds unlock at once. Fix: traits on hover and one line naming the next wave's counter. Category: onboarding-gap
 - Tool: by hand; `ldw.py counters` shows which threats have few answers
 - Sources: levels-and-space.md 10, 56; Cinderwatch (observed 2026-11-28, one game)
+
+### R-88 Unreadable rate or absurd outcome
+<!-- harvestwright: rimworld-source-things/world local study - 2026-12-02 -->
+- Look for: a rate the player cannot break down into its factors; a generated event or hazard with no floor, cap or counterplay; randomness not seeded per object; traits that gate orders but not automatic behaviour.
+- Breaks: The player can read and answer the system
+- Severity hint: minor; major when the event can end a run. Fix: show the factor breakdown; give each event a precondition, budget, shape, floor, cap and counterplay. Category: clarity
+- Tool: by hand
+- Sources: balance-and-economy.md, systems-and-loops.md, game-ai-for-designers.md (RimWorld source study, 2026-12-02)
