@@ -20,6 +20,7 @@
   dot TABLE                     damage over time: expected ticks and damage, escape chance within a window, no-exit spirals
   counters TABLE                threat-versus-answer table: UNCOUNTERED, SINGLE-ANSWER, DOMINANT, DEAD-OPTION, MIXED
   ladder TABLE                  bank-or-go-deeper ladder: break-even survival per step, best stop; NEVER-STOP, FIRST-IS-BEST, NO-STAKE, CLIFF, TENSE
+  timers TABLE                  countdowns shown and changeable: HIDDEN, UNSTATED, NO-LEVER, ONLY-HASTEN
   telegraph TABLE               dodge window: lead time against reaction plus exit distance over speed; NO_WINDOW, TIGHT, LOOSE
   xp-budget TABLE               XP faucets against the level curve: landing level per case, spread; OFF-BAND, AT-CAP
   beatmap TABLE [--content F]   first-hour beat table: GAP@m, OVERLAP@m, NO-IDS, UNKNOWN-ID, LONG, OVER-HOUR
@@ -44,7 +45,7 @@ import re
 import statistics
 import sys
 
-VERSION = "0.1.81"
+VERSION = "0.1.82"
 FORMAT = "ludowright-findings"
 FORMAT_VERSION = "1.1"
 SEVERITIES = ("critical", "major", "minor", "note")
@@ -1638,6 +1639,49 @@ def cmd_runlength(a):
     return 1 if "OVER-CAP" in r["flags"] else 0
 
 
+# ---------------------------------------------------------------- countdown readability
+# harvestwright: lo-ldw-timers ai-docs/sources/local/wildfrost.md (harvest-local; Wildfrost counters, 2026-11)
+
+def timers(t):
+    """Timed threats against the plays that change them. t: timers [{name, turns, shown (true/false)}], levers
+    [{name, targets ['*' or timer names], delta (turns added, negative hastens)?, pause (ticks frozen)?, cancel?}].
+    Per timer: HIDDEN (shown false), UNSTATED (shown not given; the docs never say the count is on screen),
+    NO-LEVER (nothing delays, pauses or cancels it), ONLY-HASTEN (levers only shorten it)."""
+    tms = t.get("timers") or []
+    if not tms:
+        fail("timers: give `timers`, each with name and turns")
+    levers = t.get("levers") or []
+    rows, flags = [], []
+    for x in tms:
+        name = str(x.get("name", "?"))
+        hits = [l for l in levers if "*" in (l.get("targets") or ["*"]) or name in (l.get("targets") or [])]
+        delay = [str(l.get("name")) for l in hits
+                 if float(l.get("delta", 0)) > 0 or float(l.get("pause", 0)) > 0 or _truthy(l.get("cancel", False))]
+        hasten = [str(l.get("name")) for l in hits if float(l.get("delta", 0)) < 0]
+        f = []
+        if "shown" not in x:
+            f.append("UNSTATED")
+        elif not _truthy(x["shown"]):
+            f.append("HIDDEN")
+        if not delay:
+            f.append("ONLY-HASTEN" if hasten else "NO-LEVER")
+        flags += [f"{k}:{name}" for k in f]
+        rows.append({"name": name, "turns": x.get("turns"), "shown": x.get("shown"), "delay": delay, "hasten": hasten, "flags": f})
+    return {"rows": rows, "levers": len(levers), "flags": flags}
+
+
+def cmd_timers(a):
+    r = timers(load_json(a.table))
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        print(f"{len(r['rows'])} timers · {r['levers']} levers  {'OK' if not r['flags'] else ''}".rstrip())
+        for x in r["rows"]:
+            lv = ", ".join(x["delay"]) or "none"
+            print(f"  {x['name']}: {fmt(x['turns'])} turns · delayed by {lv} {' '.join(x['flags'])}".rstrip())
+    return 1 if r["flags"] else 0
+
+
 INHERIT_META = ("id", "parent", "abstract")
 
 
@@ -1954,6 +1998,8 @@ def main(argv=None):
     tg = sp.add_parser("telegraph", help="dodge window: lead time against reaction plus exit distance over speed")
     tg.add_argument("table"); tg.add_argument("--speed", type=float); tg.add_argument("--reaction", type=float)
     tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
+    tm = sp.add_parser("timers", help="countdowns: shown to the player, and plays that delay, pause or cancel them")
+    tm.add_argument("table"); tm.add_argument("--json", action="store_true"); tm.set_defaults(fn=cmd_timers)
     rl = sp.add_parser("runlength", help="run length: in-game time per action against a run cap, real minutes, end warning")
     rl.add_argument("table"); rl.add_argument("--json", action="store_true"); rl.set_defaults(fn=cmd_runlength)
     ih = sp.add_parser("inherit", help="parent and child tuning rows: resolve, missing parent, cycle, abstract used, same-as-parent")

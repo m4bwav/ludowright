@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261202-5 · 2026-12-02 · ldw.py timers, the countdown readability lint (0.1.82)
+- because: harvest leftover (wildfrost, "a later ldw.py lint that flags timed events lacking a shown countdown"); kb rule 44
+- files: scripts/ldw.py (timers), kb/balance-tables.md (timers), tests/test_ldw.py (TimersTest)
+- `ldw.py timers TABLE` lists each timed threat with the plays that delay, pause or cancel it and flags HIDDEN, UNSTATED, NO-LEVER, ONLY-HASTEN. The timer field the leftover waited for is the table itself, not a card-doc column. Held-out SpaceDeckBuilder2 event_deck_v10 timed crises: 9 UNSTATED; with only the printed cancels, Debris Strike and Dust Storm Season are NO-LEVER.
+
 ### C-20261202-4 · 2026-12-02 · mood, grammar and director get their deferred halves (0.1.81)
 - because: harvest leftover lo-rimworld-halves (the three RimWorld tools shipped in 0.1.49 without these parts)
 - files: scripts/ldw.py (mood, grammar, director), tests/test_ldw.py, kb/balance-and-economy.md 35, kb/levels-and-space.md 24, kb/procgen.md 24
