@@ -1,8 +1,8 @@
 # Book inventory, 2026-10-29
 
-Searched `D:\RawStorage\BigDownloads\Unorganized` and `Books and Texts\{Games,Computer}`. Readability from `rw.py info` (all have a text layer). Paths are local to the owner's machine and stay out of anything published from this repo except this private inventory; nothing from the books is quoted.
+Searched `<books folder>\Unorganized` and `Books and Texts\{Games,Computer}`. Readability from `rw.py info` (all have a text layer). Paths are local to the owner's machine and stay out of anything published from this repo except this private inventory; nothing from the books is quoted.
 
-U = `D:\RawStorage\BigDownloads\Unorganized`, G = `...\Books and Texts\Games`, C = `...\Books and Texts\Computer`.
+U = `<books folder>\Unorganized`, G = `...\Books and Texts\Games`, C = `...\Books and Texts\Computer`.
 
 ## Design canon (Mark's list)
 
