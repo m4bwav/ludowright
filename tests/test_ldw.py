@@ -644,6 +644,27 @@ class LadderTest(unittest.TestCase):
         self.assertIn("best stop after step 7", out)
 
 
+class InheritTest(unittest.TestCase):
+    def test_silver_gold_variants(self):
+        t = {"rows": [{"id": "SwordBase", "abstract": True, "damage": 10, "cost": 5, "speed": 1.0},
+                      {"id": "SwordSilver", "parent": "SwordBase", "damage": 14},
+                      {"id": "SwordGold", "parent": "SwordSilver", "damage": 18, "cost": 9}],
+             "used": ["SwordSilver", "SwordGold"]}
+        r = ldw.inherit(t)
+        gold = [x for x in r["rows"] if x["id"] == "SwordGold"][0]["fields"]
+        self.assertEqual(gold, {"damage": 18, "cost": 9, "speed": 1.0})
+        self.assertEqual(r["flags"], [])
+
+    def test_all_flags(self):
+        t = {"rows": [{"id": "A", "abstract": "true", "hp": 5},
+                      {"id": "B", "parent": "A", "hp": 5},
+                      {"id": "C", "parent": "Nope"},
+                      {"id": "D", "parent": "E"}, {"id": "E", "parent": "D"}],
+             "used": ["A", "B"]}
+        kinds = sorted({f.split(":")[0] for f in ldw.inherit(t)["flags"]})
+        self.assertEqual(kinds, ["ABSTRACT-USED", "CYCLE", "MISSING-PARENT", "OVERRIDE-SAME-AS-PARENT"])
+
+
 class RunlengthTest(unittest.TestCase):
     def test_25_year_cap(self):
         t = {"cap": 25, "unit": "years", "end_warning": 3, "actions": [

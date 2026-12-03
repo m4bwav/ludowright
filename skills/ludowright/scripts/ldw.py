@@ -1563,6 +1563,74 @@ def cmd_runlength(a):
     return 1 if "OVER-CAP" in r["flags"] else 0
 
 
+INHERIT_META = ("id", "parent", "abstract")
+
+
+def _truthy(v):
+    return v is True or (isinstance(v, (int, float)) and v != 0) or str(v).strip().lower() in ("true", "yes", "y")
+
+
+def inherit(t):
+    """Resolve parent and child tuning rows: each row has `id`, optional `parent` (an id) and `abstract` (true for a
+    row that only holds shared fields). A child gets its parent's fields and overrides only what it lists. `used`
+    (optional) lists the ids the game spawns or references. Flags MISSING-PARENT, CYCLE, ABSTRACT-USED and
+    OVERRIDE-SAME-AS-PARENT (a child field equal to what it would inherit, so the row hides no difference)."""
+    rows = {}
+    for r in t.get("rows", []):
+        rows[str(r.get("id", r.get("name")))] = r
+    flags, out = [], {}
+
+    def resolve(rid, seen):
+        if rid in out:
+            return out[rid]
+        r = rows[rid]
+        par = r.get("parent")
+        base = {}
+        if par not in (None, ""):
+            par = str(par)
+            if par in seen:
+                flags.append(f"CYCLE:{' > '.join(seen + [par])}")
+            elif par not in rows:
+                flags.append(f"MISSING-PARENT:{rid}>{par}")
+            else:
+                base = resolve(par, seen + [par])
+        own = {k: v for k, v in r.items() if k not in INHERIT_META and v not in (None, "")}
+        for k, v in own.items():
+            if k in base and base[k] == v:
+                flags.append(f"OVERRIDE-SAME-AS-PARENT:{rid}.{k}")
+        res = {**base, **own}
+        out[rid] = res
+        return res
+
+    for rid in rows:
+        resolve(rid, [rid])
+    for u in t.get("used", []):
+        u = str(u)
+        if u not in rows:
+            flags.append(f"UNKNOWN-USED:{u}")
+        elif _truthy(rows[u].get("abstract")):
+            flags.append(f"ABSTRACT-USED:{u}")
+    flags = list(dict.fromkeys(flags))
+    resolved = [{"id": rid, "parent": rows[rid].get("parent"), "abstract": _truthy(rows[rid].get("abstract")),
+                 "fields": out[rid]} for rid in rows]
+    return {"rows": resolved, "flags": flags}
+
+
+def cmd_inherit(a):
+    r = inherit(load_table(a.table))
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        for x in r["rows"]:
+            if x["abstract"]:
+                continue
+            fields = ", ".join(f"{k}={fmt(v)}" for k, v in x["fields"].items())
+            print(f"{x['id']}" + (f" ({x['parent']})" if x["parent"] not in (None, "") else "") + f": {fields}")
+        for f in r["flags"]:
+            print(f"  {f}")
+    return 1 if any(f.split(":")[0] in ("MISSING-PARENT", "CYCLE", "ABSTRACT-USED", "UNKNOWN-USED") for f in r["flags"]) else 0
+
+
 XP_CASES = ("best", "typical", "weak")
 
 
@@ -1812,6 +1880,8 @@ def main(argv=None):
     tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
     rl = sp.add_parser("runlength", help="run length: in-game time per action against a run cap, real minutes, end warning")
     rl.add_argument("table"); rl.add_argument("--json", action="store_true"); rl.set_defaults(fn=cmd_runlength)
+    ih = sp.add_parser("inherit", help="parent and child tuning rows: resolve, missing parent, cycle, abstract used, same-as-parent")
+    ih.add_argument("table"); ih.add_argument("--json", action="store_true"); ih.set_defaults(fn=cmd_inherit)
     xb = sp.add_parser("xp-budget", help="XP faucets against the level curve: landing level per case and spread")
     xb.add_argument("table"); xb.add_argument("--json", action="store_true"); xb.set_defaults(fn=cmd_xp_budget)
     bm = sp.add_parser("beatmap", help="first-hour beat table: gaps, overlaps, rows without content, unknown ids, long stretches")
