@@ -20,7 +20,7 @@ Topic: game design craft: core loops, systems, balance and economy, levels, UX a
 - modl.ai's current product and Dominion-style simulators: no primary source yet.
 - Is there a convention for declared balance tables (TSV, YAML, JSON) worth adopting over ldw.py's own?
 - RL exploit-finding papers 2024-2026 not yet searched.
-- Books not on disk: Carillo, Gupta, Baldwin, Steele, Game AI Pro 1, 2 and 4; Totten 2nd ed.
+- Books not yet available to read: Carillo, Gupta, Baldwin, Steele, Game AI Pro 1, 2 and 4; Totten 2nd ed.
 
 ## Search plan
 

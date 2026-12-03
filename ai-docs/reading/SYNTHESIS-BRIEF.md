@@ -1,8 +1,8 @@
 # Synthesis brief: chain step 4, notes into kb/
 
-Inputs: every `*.md` in `D:/m4bwa/Claude/Projects/Ai/books/plugin-learnings/round3-game-design/` (except the READER-BRIEF), plus `D:/m4bwa/Claude/Projects/Ai/books/plugin-learnings/game-design-level-up.md`, plus the two research notes in `D:/m4bwa/Claude/Projects/Ai/ludowright/ai-docs/research/`. Read each notes file's Distillation, Review checks, and Disagreements sections first; dip into Section notes only for your topics.
+Inputs: every `*.md` in `round3-game-design/` in the book-notes folder Mark names for this session (ask, or read the git-ignored local file ai-docs/books/local-paths.md if present) (except the READER-BRIEF), plus `game-design-level-up.md` from the same folder, plus the two research notes in `ai-docs/research/`. Read each notes file's Distillation, Review checks, and Disagreements sections first; dip into Section notes only for your topics.
 
-Output: the kb files named in your prompt, in `D:/m4bwa/Claude/Projects/Ai/ludowright/kb/`. Write nothing else, anywhere. No git, no Unity Editor, no saves. Use your own scratch subfolder if you need one (not a shared filename).
+Output: the kb files named in your prompt, in `kb/` of this repo. Write nothing else, anywhere. No git, no Unity Editor, no saves. Use your own scratch subfolder if you need one (not a shared filename).
 
 Each kb file is loaded on demand by a skill, so it must be short and dense: 80 to 160 lines, plain markdown, no em dashes, absolute dates.
 
