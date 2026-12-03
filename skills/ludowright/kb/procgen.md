@@ -48,6 +48,8 @@ A cheap generator that hides its seams: a small grid of rooms, a guaranteed path
 
 Worked example, a seeded room-graph dungeon: scatter rooms, push overlaps apart, triangulate the room centres (Delaunay) and keep the minimum spanning tree; add back a non-tree edge as a loop only when it is shorter than 2.2x the mean tree edge, and with 20 or more rooms prune loops until at least 3 dead ends remain. Run BFS depth from the start and place by depth fraction: difficulty 0.15 + 0.85 x depth / max depth, shrines at 0.3-0.85 off the critical path, elites at 0.55-0.85. One seeded random stream through every stage rebuilds the level from its seed. [blender-game-skills dungeon demo by Majid Manzarpour, MIT, read 2026-11-28; one implementation, unmeasured] <!-- harvestwright: mm-dungeon-delaunay-mst -->
 
+Declare generation as data. A map type is an ordered list of named steps with integer orders and wide gaps (10, 20, 200...), so a variant adds a step between two others by name without editing the list; scatter is a rule per feature, not code: a count range per 10,000 cells, a minimum spacing, an edge margin, a clear-space size and validators (buildable within a radius, no structure nearby, avoid used rectangles and named terrain). A recipe that echoes target and placed counts shows when a validator starved a feature. [harvest: RimWorld map generation, 2026-11-23; mapwright `gen battle --biome` is the worked version] <!-- harvestwright: lo-rimworld-text -->
+
 Abduction pass: when a generated result is odd, ask what would make it ordinary and keep that as a world fact; never silently reroll. Put named characters on random tables and read each roll against the player's recent acts. [Macris ch. 9, ch. 17]
 
 ## Failure patterns
