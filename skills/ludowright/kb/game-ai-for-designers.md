@@ -83,6 +83,21 @@ Answers: how should an opponent or NPC behave, how hard should it be, and which 
 - Missing alarm beat. Symptom: a designer-authored tree with no visible disposition change (alerted, panicked) between calm and attacking. [Millington ch. 5]
 - Scripted sequence with no fallback. Symptom: a set piece that stalls or breaks when the player blocks, kills or skips part of it. [Millington ch. 5]
 - Learners that fight each other. Symptom: several learning parts tested alone, each one task, never together. [Millington ch. 7]
+- Agents fighting over one resource. Symptom: several workers walk to the same item and all but one turn back. Fix: claims with capacity, checked before start, released on end. [RimWorld source study]
+- Traits gate the menus only. Symptom: a trait blocks an order but the agent still does the same thing on its own. Fix: traits gate automatic behaviour too. [RimWorld source study]
+
+## Colony and worker AI (many agents, one map)
+
+Pattern from RimWorld 1.6 decompiled source, studied for ideas only (harvest 2026-11-2x).
+
+- Decide, commit, perform. One pass picks a job (decide), the job claims what it needs (commit), then a short list of steps runs it (perform). Steps may jump back locally (fetch more, retry the walk) without re-deciding.
+- Claims, not races. Before a job starts it claims each target with a capacity (one worker per bed, a stack count per pile); the claim is checked before starting and released when the job ends for any reason. Without claims many agents walk to one resource and all but one fail.
+- Cheap, visible failure. Each job declares its end conditions (target gone, claim lost, forbidden), scoped to the phase they apply to. A failed job ends quietly and the agent picks fresh next tick; nothing tries to repair a broken plan.
+- Store progress in the world object. Half-built walls and half-cooked meals hold their own progress, so any interruption loses nothing. Guard the exploit this opens: a skill-gain cap per work unit so cancel-and-restart does not farm experience.
+- One veto flag beats direct control. Give the player a forbid/allow flag on objects and zones rather than orders to individual agents; autonomy stays, the player steers.
+- Every job writes a one-line report ("hauling steel to stockpile") and every long step shows progress, effect and sound from the same step.
+
+Interruption checklist, per activity: who may interrupt it (player order, a casual job, sleep, damage); can it resume; minimum commitment before an override (RimWorld: about 3,000 ticks, then a re-check every 1,000); how often it re-checks for something better.
 
 ## Level-AI handoff checklist
 

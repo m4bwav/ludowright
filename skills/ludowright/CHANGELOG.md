@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261202-1 · 2026-12-02 · RimWorld kb pass: colony worker AI, hazards, event contracts, factor model, object-borne story, R-88 (0.1.78)
+- because: technique harvest leftovers (rimworld-source-ai, -things, -world local studies; ideas only, kept in notes for a kb pass that never ran)
+- files: kb/game-ai-for-designers.md (Colony and worker AI section, two failure patterns), kb/systems-and-loops.md (Worked example: object variety and hazards), kb/balance-and-economy.md (Multiplicative factors and budgets), kb/narrative-design.md (Object-borne story), kb/review-rubric-more.md (R-88), kb/INDEX.md, tests/test_ldw.py (range)
+- Decide/commit/perform with claims, cheap visible failure, progress stored in the world object, an interruption checklist, the hazard checklist, the six-part event contract, budgets buying units with a knee, and grading alerts by outcome. Triggers unchanged, so evals were not re-run.
+
 ### C-20261129-1 · 2026-11-29 · ai-as-design-tool: directing an AI builder (0.1.77)
 - because: harvest of r/ClaudeGameDev post 1y8ftyn (a designer directing coding agents across several games)
 - files: kb/ai-as-design-tool.md (new section Directing an AI builder)

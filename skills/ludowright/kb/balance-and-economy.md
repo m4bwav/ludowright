@@ -107,6 +107,16 @@ Procedure for a random table: run `ev`, compare the mean to the intended payoff,
 
 Sim reporting: show p05, p50 and p95, the fixed seed, steps and runs, and the policy. A single mean from one policy is not a balance claim.
 
+## Multiplicative factors and budgets (RimWorld)
+
+From RimWorld 1.6 decompiled source, studied for ideas only (harvest 2026-11-2x).
+
+- Multiplicative factor model. A rate is base times each factor (light, temperature, skill, room quality); any factor at zero halts it. Show the player the breakdown line by line so they can read why the rate is what it is.
+- Decay by environment: one progress number per stack, advanced by a temperature curve; merging stacks takes the weighted average.
+- Budget buys units. A threat budget buys units at a cost each, one species per pack, at half rate above a knee (RimWorld's knee is 250 points), with a curve capping the biggest single unit by total budget. Floors and caps keep tiny and huge budgets sane.
+- A rolled morale-break range (40 to 70 percent losses) ends fights before a wipe, and the roll keeps it from being gamed.
+- Grade the alert by its outcome: pick notification severity after the event resolves, and always attach where-to-look targets.
+
 ## One tuning file, hot-reloaded
 
 Idea from GPU-Bandits by sloppysteaks69 (GitHub; no licence, idea only): put every balance number (costs, rates, health, timers) in one plain data file the running game re-reads when its modified time changes. A file that fails to parse is set aside (for example copied to `.bad`) and the last good values stay live, so a typo never crashes a test session. In networked play only the host's file counts. This turns balancing into edit, save, play with no rebuild, and the same file is the table `ldw.py` reads, so the maths and the game share one source. Review check: a balance number hard-coded outside the file is a finding, since tuning passes will miss it.
