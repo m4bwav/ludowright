@@ -644,6 +644,23 @@ class LadderTest(unittest.TestCase):
         self.assertIn("best stop after step 7", out)
 
 
+class RunlengthTest(unittest.TestCase):
+    def test_25_year_cap(self):
+        t = {"cap": 25, "unit": "years", "end_warning": 3, "actions": [
+            {"name": "colonize", "cost": 0.5, "count": 30, "seconds": 20},
+            {"name": "research", "cost": 1.0, "count": 6, "seconds": 10},
+            {"name": "council", "cost": 0.25, "count": 8, "seconds": 30}]}
+        r = ldw.runlength(t)
+        self.assertAlmostEqual(r["used"], 23.0)
+        self.assertAlmostEqual(r["real_minutes"], (600 + 60 + 240) / 60)
+        self.assertEqual(r["flags"], [])
+        self.assertEqual([x["flags"] for x in r["rows"]][0], ["HOG"])
+
+    def test_no_warning_and_over_cap(self):
+        r = ldw.runlength({"cap": 10, "actions": [{"name": "a", "cost": 4, "count": 3}]})
+        self.assertIn("OVER-CAP", r["flags"]); self.assertIn("NO-END-WARNING", r["flags"])
+
+
 class TelegraphTest(unittest.TestCase):
     # harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
     def table(self):
