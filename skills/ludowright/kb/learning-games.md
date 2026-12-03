@@ -34,6 +34,8 @@ Field rules from building a study RPG in 2026-11 (one child playtester; practice
 - Foes differ by numbers the player can read: own HP, about 3 named moves each, the foe card shows each move's damage and the next one coming. Show every hit as its sum (move + gear, move + elite bonus) so the player can see why a number is what it is.
 - Spread encounters out and hide them until near (a rustle within about 3 tiles); a crowded map turns walking into back-to-back tests.
 - Villagers give small fixed quests (bring 3 of a material, win 1-2 named fights) picked from the tile's hash, not a roll: the same place always offers the same task, which keeps rewards predictable for a child.
+- No refights: after a miss, the missed question moves to a different foe and the damage already dealt stays. Refighting the same creature from full health reads as "I can never beat it". Cycle a region's foe kinds through the whole list before any repeats. The item still returns, in new words.
+- Session budget: plan about 25 to 35 questions an hour and stop there. Count per calendar day across every deck, misses in, so switching decks does not reset it. At the budget a calm card says it is a good place to stop and that everything is saved; hold back only the first question of an encounter, never cut a fight in half. Only a grown-up extends it. Pairs with item 14.
 - Feedback hygiene on a busy screen: debounce bump messages (about 400 ms), cap the message strip at 3 and merge repeats, or messages bury the question.
 
 ## Named failures

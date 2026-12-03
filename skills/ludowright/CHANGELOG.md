@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261203-1 · 2026-12-03 · Study-game play-test lessons: no refights, session budget (0.1.83)
+- because: user request (harvest of the study RPG's 2026-12-02 play test, items sq-no-refights and sq-session-budget)
+- files: kb/learning-games.md (Question-driven play), SKILL.md metadata.version (was 0.1.76)
+- Two field rules: a missed question moves to a new foe that keeps the damage dealt, and a per-day question budget with a calm stop card.
+
 ### C-20261202-5 · 2026-12-02 · ldw.py timers, the countdown readability lint (0.1.82)
 - because: harvest leftover (wildfrost, "a later ldw.py lint that flags timed events lacking a shown countdown"); kb rule 44
 - files: scripts/ldw.py (timers), kb/balance-tables.md (timers), tests/test_ldw.py (TimersTest)
