@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261202-3 · 2026-12-02 · procgen: ordered gapped steps and declared scatter rules (0.1.80)
+- because: technique harvest leftovers (RimWorld local studies, ideas only; deferred as not edited in the first run)
+- files: kb/procgen.md (after the room-graph worked example)
+- One paragraph: generation as ordered named steps with gaps, scatter as per-feature rules (count per 10k cells, spacing, margin, validators), echo target against placed. Triggers unchanged, so evals were not re-run.
+
 ### C-20261202-2 · 2026-12-02 · `ldw.py inherit`: parent and child tuning rows (0.1.79)
 - because: technique harvest leftovers (kb line 39 landed in the RimWorld pass, the lint it names was never built)
 - files: scripts/ldw.py (inherit, cmd_inherit), tests/test_ldw.py (InheritTest), kb/balance-and-economy.md (line 39 names the command)
