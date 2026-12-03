@@ -46,6 +46,10 @@ Two patterns from open-source games (ideas only, written fresh here; sources: vo
 5. Review check: for each secret, name who knows it and how others can learn it. A secret with no route to discovery is dead weight; one every viewer sees is not a secret.
 
 
+## Object-borne story
+
+Crafted items can carry a real event from the run: a sculpture describes the raid it was made after, a weapon remembers its kills. The story is generated from the save's own history, so it costs no authoring per item and points the player back at moments they lived. [RimWorld source study, 2026-12-02; idea only]
+
 ## Failure patterns
 
 - Fake choice. Symptom: a choice node with no visible consequence anywhere downstream. [ch. 5]

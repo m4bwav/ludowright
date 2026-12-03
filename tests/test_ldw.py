@@ -233,7 +233,7 @@ class KbSectionsTest(unittest.TestCase):
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         for rid in ("R-83 Round trip", "R-84 Rounding", "R-85 Shared resource", "R-86 Disasters"):
             self.assertIn("### " + rid, more)
-        self.assertIn("R-01 to R-87", (kb / "INDEX.md").read_text(encoding="utf-8"))
+        self.assertIn("R-01 to R-88", (kb / "INDEX.md").read_text(encoding="utf-8"))
 
     def test_explorer_and_campos_lines_present(self):
         import pathlib
@@ -251,7 +251,7 @@ class KbSectionsTest(unittest.TestCase):
         kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         last = max(int(n) for n in re.findall(r"^### R-([0-9]+)", more, re.M))
-        self.assertEqual(last, 87)
+        self.assertEqual(last, 88)
         for f in ("INDEX.md", "review-rubric.md"):
             self.assertIn(f"R-53 to R-{last}" if f != "INDEX.md" else f"R-01 to R-{last}", (kb / f).read_text(encoding="utf-8"))
 
@@ -642,6 +642,23 @@ class LadderTest(unittest.TestCase):
         code, out = run_cli(["ladder"], self.table())
         self.assertEqual(code, 0)
         self.assertIn("best stop after step 7", out)
+
+
+class RunlengthTest(unittest.TestCase):
+    def test_25_year_cap(self):
+        t = {"cap": 25, "unit": "years", "end_warning": 3, "actions": [
+            {"name": "colonize", "cost": 0.5, "count": 30, "seconds": 20},
+            {"name": "research", "cost": 1.0, "count": 6, "seconds": 10},
+            {"name": "council", "cost": 0.25, "count": 8, "seconds": 30}]}
+        r = ldw.runlength(t)
+        self.assertAlmostEqual(r["used"], 23.0)
+        self.assertAlmostEqual(r["real_minutes"], (600 + 60 + 240) / 60)
+        self.assertEqual(r["flags"], [])
+        self.assertEqual([x["flags"] for x in r["rows"]][0], ["HOG"])
+
+    def test_no_warning_and_over_cap(self):
+        r = ldw.runlength({"cap": 10, "actions": [{"name": "a", "cost": 4, "count": 3}]})
+        self.assertIn("OVER-CAP", r["flags"]); self.assertIn("NO-END-WARNING", r["flags"])
 
 
 class TelegraphTest(unittest.TestCase):

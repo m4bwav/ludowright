@@ -78,6 +78,16 @@ Tools: `ldw.py sim` with a `walk` model turns a declared loop into turns-to-thre
 
 Machinations patterns to reuse when modelling: source into pool into drain; a converter between two pools with a floor source; a register that gates a loop when a stock crosses a threshold; a trigger that fires a negative loop once a lead is large. Report distributions over simulated players, not one average, and name the persona behind each run. Treat a model as a simplification whose numbers were chosen by feel.
 
+## Worked example: object variety and hazards (RimWorld)
+
+From RimWorld 1.6 decompiled source, studied for ideas only (harvest 2026-11-2x).
+
+- Definition plus components. A new noun earns a data row (a definition with components: burnable, rots, stackable); a new verb earns code. Design object variety in the table first.
+- Hazard checklist, from fire and explosives: growth against suppression, a size cap, a minimum spread interval, near versus far spread, the player's levers (firefighting, firebreaks, roofs), blame carried through cascades (who started the fire owns the explosion), and square-root scaling with pile size so a huge pile is dangerous but not world-ending.
+- Event contract. Every generated event has a world-state precondition, a budget, a shape (one point, an edge, an area), a floor and a cap, and a counterplay. Review each event against all six.
+- Weather and terrain as modifier bundles: a duration range, a favourability grade, a temperature window, multipliers on several systems, and a letter to the player only when severe.
+- Tick tiers: update each thing only as often as it must change (every tick, every 250, every 2,000).
+
 ## Failure patterns
 
 - Single-counter roster: every foe in a group falls to the same answer (one damage type, one tactic); pair foes so one covers another's weakness. [Webb, Book of Dirty Tricks, p. 56-57; tabletop advice, unverified for video games]

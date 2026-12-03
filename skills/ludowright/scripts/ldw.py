@@ -1521,6 +1521,48 @@ def cmd_telegraph(a):
     return 0
 
 
+def runlength(t):
+    """Run length against a hard cap (years, turns, days). Table: {cap, unit?, end_warning?, actions: [{name, cost
+    (in-game time per action), count (expected per run), seconds (real time per action)?}]}. Returns in-game time used
+    against the cap, real minutes per run, each action's share of the cap and flags: OVER-CAP, SHORT-RUN (under half
+    the cap used), HOG (one action over half the used time), NO-END-WARNING (no warning threshold declared)."""
+    cap = float(t.get("cap", 0))
+    if cap <= 0:
+        fail("runlength: give `cap` > 0 (the run's in-game time or turn limit)")
+    rows, used, real = [], 0.0, 0.0
+    for x in t.get("actions", []):
+        c = float(x.get("cost", 0)) * float(x.get("count", 0))
+        sec = float(x.get("seconds", 0)) * float(x.get("count", 0))
+        used += c; real += sec
+        rows.append({"name": x.get("name", "?"), "time": c, "share": c / cap, "real_minutes": sec / 60.0, "flags": []})
+    flags = []
+    if used > cap:
+        flags.append("OVER-CAP")
+    elif used < cap / 2:
+        flags.append("SHORT-RUN")
+    for r in rows:
+        if used and r["time"] / used > 0.5 and len(rows) > 1:
+            r["flags"].append("HOG")
+    warn = t.get("end_warning")
+    if warn is None:
+        flags.append("NO-END-WARNING")
+    return {"cap": cap, "unit": t.get("unit", ""), "used": used, "share": used / cap, "real_minutes": real / 60.0,
+            "end_warning": warn, "rows": rows, "flags": flags}
+
+
+def cmd_runlength(a):
+    r = runlength(load_json(a.table))
+    if a.json:
+        print(json.dumps(r, indent=1))
+    else:
+        u = f" {r['unit']}" if r["unit"] else ""
+        w = f" · end warning at {r['end_warning']}{u} left" if r["end_warning"] is not None else ""
+        print(f"used {r['used']:.4g}/{r['cap']:.4g}{u} ({r['share']:.0%}) · {r['real_minutes']:.1f} real min per run{w}  {' '.join(r['flags'])}".rstrip())
+        for x in sorted(r["rows"], key=lambda x: -x["time"]):
+            print(f"  {x['name']}: {x['time']:.4g}{u} ({x['share']:.0%} of cap) · {x['real_minutes']:.1f} min {' '.join(x['flags'])}".rstrip())
+    return 1 if "OVER-CAP" in r["flags"] else 0
+
+
 XP_CASES = ("best", "typical", "weak")
 
 
@@ -1768,6 +1810,8 @@ def main(argv=None):
     tg = sp.add_parser("telegraph", help="dodge window: lead time against reaction plus exit distance over speed")
     tg.add_argument("table"); tg.add_argument("--speed", type=float); tg.add_argument("--reaction", type=float)
     tg.add_argument("--json", action="store_true"); tg.set_defaults(fn=cmd_telegraph)
+    rl = sp.add_parser("runlength", help="run length: in-game time per action against a run cap, real minutes, end warning")
+    rl.add_argument("table"); rl.add_argument("--json", action="store_true"); rl.set_defaults(fn=cmd_runlength)
     xb = sp.add_parser("xp-budget", help="XP faucets against the level curve: landing level per case and spread")
     xb.add_argument("table"); xb.add_argument("--json", action="store_true"); xb.set_defaults(fn=cmd_xp_budget)
     bm = sp.add_parser("beatmap", help="first-hour beat table: gaps, overlaps, rows without content, unknown ids, long stretches")
