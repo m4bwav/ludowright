@@ -148,6 +148,11 @@ It prints undefined, unreachable, dead (no rule applies under the facts) and rec
 <!-- harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28 -->
 `speed` (player units per second), optional `reaction` (seconds, default 0.25, an assumption to state), `attacks` (`name`, `lead` seconds from mark to damage, `r` for a circle or `w` for a lane width, optional `start`, the distance from the centre or centre line, default 0) and optional `multipliers` (groups such as rank or difficulty, each label with `lead` and `reach` factors; every combination is checked). Need is reaction plus exit distance over speed; slack is lead minus need. Flags per row: `NO_WINDOW` (slack under 0), `TIGHT` (under 0.15 s), `LOOSE` (lead over 3 times the need). A `NO_WINDOW` from the centre can be fair when an earlier pose warns and the player cannot stand there: rerun with `start`.
 
+## timers: countdowns shown and changeable
+
+<!-- harvestwright: lo-ldw-timers ai-docs/sources/local/wildfrost.md (harvest-local) tier A 2026-12-02 -->
+`timers` (`name`, `turns`, `shown` true or false) and `levers` (`name`, `targets` a list of timer names or `*`, then `delta` turns added, negative to hasten, `pause` ticks frozen, or `cancel` true). Checks rule 44 in balance-and-economy.md: a threat the player can read and act on. Flags per timer: `HIDDEN` (`shown` false), `UNSTATED` (no `shown`: the docs never say the count is on screen; settle it in the UI spec), `NO-LEVER` (nothing delays, pauses or cancels it), `ONLY-HASTEN` (plays only shorten it). Exit 1 on any flag. A pause reads better than added turns; a cancel ends the clock, not the threat's cost.
+
 ## xp-budget: XP faucets against the level curve
 
 <!-- harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28 -->
