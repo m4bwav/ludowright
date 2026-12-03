@@ -44,7 +44,7 @@ import re
 import statistics
 import sys
 
-VERSION = "0.1.76"
+VERSION = "0.1.81"
 FORMAT = "ludowright-findings"
 FORMAT_VERSION = "1.1"
 SEVERITIES = ("critical", "major", "minor", "note")
@@ -793,10 +793,15 @@ def plin(points, x):
     return pts[-1][1]
 
 
-def director_run(t, days, rng):
-    """One run: a sorted list of (day, category) events from independent comps."""
-    ev = []
+def director_run(t, days, rng, pops=None):
+    """One run: a sorted list of (day, category) events from independent comps.
+    With a 'population', comps with 'joins' fire day by day at their MTB scaled by the intent curve (population
+    to want-more factor), faded in over fade_days after each change; each threat kills one with kill_chance.
+    pops gets the population per day."""
+    ev, pop = [], t.get("population")
     for c in t["comps"]:
+        if pop and c.get("joins"):
+            continue
         kind, start = c.get("kind", "mtb"), float(c.get("start_day", 0))
         cat, sp = c.get("category", "event"), float(c.get("min_spacing", 0))
         if kind == "once":
@@ -820,6 +825,24 @@ def director_run(t, days, rng):
                 ch = rng.choices([p["category"] for p in picks], [float(p.get("weight", 1)) for p in picks])[0] if picks else cat
                 ev.append((d, ch))
                 d += max(sp, rng.expovariate(1 / mtb))
+    ev.sort()
+    if not pop:
+        return ev
+    joiners, threats, base = [c for c in t["comps"] if c.get("joins")], set(t.get("threats") or []), list(ev)
+    n, changed, ti = float(pop.get("start", 3)), 0.0, 0
+    kill, fade = float(pop.get("kill_chance", 0)), float(pop.get("fade_days", 0))
+    for d in range(int(days) + 1):
+        while ti < len(base) and base[ti][0] < d + 1:
+            if base[ti][1] in threats and n > 0 and rng.random() < kill:
+                n, changed = n - 1, d
+            ti += 1
+        f = max(0.0, plin(pop["intent"], n)) * (min(1.0, (d - changed) / fade) if fade else 1.0)
+        for c in joiners:
+            if d >= float(c.get("start_day", 0)) and rng.random() < 1 - math.exp(-f / float(c["mtb_days"])):
+                ev.append((d + rng.random(), c.get("category", "joiner")))
+                n, changed = n + float(c["joins"]), d
+        if pops is not None:
+            pops.append(n)
     return sorted(ev)
 
 
@@ -841,8 +864,12 @@ def director(t, days=120, runs=2000, seed=1):
     counts, gaps, longest, clumps, firsts, early, spacing = {k: 0 for k in cats}, [], [], [], [], 0, []
     bud = {d: [] for d in marks}
     afac = (lambda v: plin(ad["curve"], v)) if ad and ad.get("curve") else (lambda v: 1.0)
+    pop_at = {d: [] for d in marks}
     for _ in range(runs):
-        ev = director_run(t, days, rng)
+        pops = [] if t.get("population") else None
+        ev = director_run(t, days, rng, pops)
+        for d in pop_at if pops else ():
+            pop_at[d].append(pops[min(d, len(pops) - 1)])
         for _, k in ev:
             counts[k] = counts.get(k, 0) + 1
         th = [d for d, k in ev if k in threats]
@@ -886,6 +913,10 @@ def director(t, days=120, runs=2000, seed=1):
         flags.append("EARLY-THREAT")
     if res["budget"][marks[-1]]["p50"] > 3 * start_b and not (ad and "max" in ad):
         flags.append("RUNAWAY")
+    if t.get("population"):
+        res["population"] = {d: {"p10": pctl(v, .1), "p50": pctl(v, .5), "p90": pctl(v, .9)} for d, v in pop_at.items()}
+        if all(float(y) > 0 for _, y in t["population"]["intent"]):
+            flags.append("POP-UNCAPPED")
     res["flags"] = flags or ["PACED"]
     return res
 
@@ -900,15 +931,21 @@ def cmd_director(a):
     print(f"  first threat: min {fmt(r['first_threat_min'])} · p50 {fmt(r['first_threat_p50'])} · closest pair {fmt(r['min_spacing_seen'])} days")
     print(f"  longest gap p50 {fmt(r['longest_gap_p50'])} days · longest threat-day run p50 {r['longest_threat_run_p50']} · clumps per run {fmt(r['clumps_per_run'])}")
     print("  budget: " + " · ".join(f"day {d} p10 {fmt(b['p10'])} p50 {fmt(b['p50'])} p90 {fmt(b['p90'])}" for d, b in r["budget"].items()))
+    if "population" in r:
+        print("  population: " + " · ".join(f"day {d} p10 {fmt(b['p10'])} p50 {fmt(b['p50'])} p90 {fmt(b['p90'])}" for d, b in r["population"].items()))
     return 0
 
 
 # ---------------------------------------------------------------- mood meter
 
-def mood(t, hours=720, runs=200, seed=1):
+def mood(t, hours=720, runs=200, seed=1, traits=None):
     """Mood seeks a target (base plus stacked event effects) at capped rise and fall rates per hour.
-    Copy k of an event counts effect * mult^(k-1), up to its stack limit."""
+    Copy k of an event counts effect * mult^(k-1), up to its stack limit. An event with 'sources' N draws each
+    copy from N sources and counts at most 'per_source_limit' copies per source. An event whose 'nullified_by'
+    names one of the traits (table 'traits' plus the traits argument) never applies."""
     rng = random.Random(seed)
+    traits = set(t.get("traits") or []) | set(traits or [])
+    nulled = [e.get("name", str(i)) for i, e in enumerate(t["events"]) if traits & set(e.get("nullified_by") or [])]
     base, rise, fall, th = float(t["base"]), float(t["rise_per_hour"]), float(t["fall_per_hour"]), float(t["threshold"])
     lo, hi = [float(x) for x in t.get("range", [0, 100])]
     bands = sorted(((float(v), k) for k, v in (t.get("bands") or {"break": 0}).items()), reverse=True)
@@ -921,12 +958,21 @@ def mood(t, hours=720, runs=200, seed=1):
         for h in range(hours):
             target = base
             for i, e in enumerate(events):
-                active[i] = [x for x in active[i] if x > h]
+                if names[i] in nulled:
+                    continue
+                active[i] = [x for x in active[i] if x[0] > h]
                 p = float(e.get("rate_per_day", 0)) / 24
                 n = int(p) + (rng.random() < p - int(p))
-                active[i] += [h + float(e.get("duration_h", 24))] * n
-                lim, mult = e.get("stack_limit"), float(e.get("stack_mult", 1))
-                k = len(active[i]) if lim is None else min(len(active[i]), int(lim))
+                src = int(e.get("sources", 1))
+                active[i] += [(h + float(e.get("duration_h", 24)), rng.randrange(src)) for _ in range(n)]
+                lim, mult, psl = e.get("stack_limit"), float(e.get("stack_mult", 1)), e.get("per_source_limit")
+                k = len(active[i])
+                if psl is not None:
+                    per = {}
+                    for _, sid in active[i]:
+                        per[sid] = per.get(sid, 0) + 1
+                    k = sum(min(v, int(psl)) for v in per.values())
+                k = k if lim is None else min(k, int(lim))
                 peak[names[i]] = max(peak[names[i]], len(active[i]))
                 target += float(e["effect"]) * (k if mult == 1 else (1 - mult ** k) / (1 - mult))
             m = min(m + rise, target) if target > m else max(m - fall, target)
@@ -945,11 +991,12 @@ def mood(t, hours=720, runs=200, seed=1):
     tot = hours * runs
     res = {"hours": hours, "runs": runs, "seed": seed, "p05": pctl(vals, .05), "p50": pctl(vals, .5), "p95": pctl(vals, .95),
            "share_below": below / tot, "share_by_band": {k: v / tot for k, v in band_h.items()},
-           "crossings_per_day": crosses / runs / (hours / 24), "peak_copies": peak}
+           "crossings_per_day": crosses / runs / (hours / 24), "peak_copies": peak, "nullified": nulled}
     flags = []
     if rise == fall and rise >= 0.25 * abs(hi - lo):
         flags.append("SPIKE")
-    if any(e.get("stack_limit") is None and peak[names[i]] > 5 for i, e in enumerate(events)):
+    if any(e.get("stack_limit") is None and e.get("per_source_limit") is None and peak[names[i]] > 5
+           for i, e in enumerate(events)):
         flags.append("UNCAPPED")
     if below == 0:
         flags.append("NEVER-BREAKS")
@@ -962,7 +1009,7 @@ def mood(t, hours=720, runs=200, seed=1):
 
 
 def cmd_mood(a):
-    r = mood(load_json(a.table), a.hours, a.runs, a.seed)
+    r = mood(load_json(a.table), a.hours, a.runs, a.seed, a.trait)
     if a.json:
         print(json.dumps(r, indent=1))
         return 0
@@ -970,6 +1017,8 @@ def cmd_mood(a):
     print(f"  mood p05 {fmt(r['p05'])} · p50 {fmt(r['p50'])} · p95 {fmt(r['p95'])} · below threshold {r['share_below']:.1%} of hours · crossings per day {fmt(r['crossings_per_day'])}")
     print("  bands: " + " · ".join(f"{k} {v:.1%}" for k, v in r["share_by_band"].items()))
     print("  peak copies: " + " · ".join(f"{k} {v}" for k, v in r["peak_copies"].items()))
+    if r["nullified"]:
+        print("  nullified: " + ", ".join(r["nullified"]))
     return 0
 
 
@@ -1001,18 +1050,37 @@ def cond_ok(expr, consts):
     return True
 
 
-def grammar(t, root="r_name", samples=500, seed=1, consts=None):
-    """Weighted rewrite grammar with conditions and priority tiers: structure checks, combination count, variety."""
-    consts, lists, rules = consts or {}, t.get("lists") or {}, {}
-    for r in t["rules"]:
+def grammar_pack(t, base, seen=None):
+    """Rules, lists and entities of a pack plus every pack it includes (paths relative to the including file)."""
+    seen, rules, lists, ents = seen if seen is not None else set(), [], {}, {}
+    for inc in t.get("include") or []:
+        path = os.path.normpath(os.path.join(base or ".", inc))
+        if path in seen:
+            continue
+        seen.add(path)
+        r2, l2, e2 = grammar_pack(load_json(path), os.path.dirname(path), seen)
+        rules, lists, ents = rules + r2, {**lists, **l2}, {**ents, **e2}
+    return rules + list(t.get("rules") or []), {**lists, **(t.get("lists") or {})}, {**ents, **(t.get("entities") or {})}
+
+
+def grammar(t, root="r_name", samples=500, seed=1, consts=None, base=None):
+    """Weighted rewrite grammar with conditions and priority tiers: structure checks, combination count, variety.
+    'include' pulls in other packs; 'entities' {PREFIX: [field, ...]} declares caller-injected symbols PREFIX_field,
+    which expand to the --const of that name (or <PREFIX_field>) and count as one combination."""
+    consts, rules = consts or {}, {}
+    allrules, lists, ents = grammar_pack(t, base)
+    for r in allrules:
         rules.setdefault(r["lhs"], []).append(r)
+    def entsym(s):
+        pre, _, field = s.partition("_")
+        return field in (ents.get(pre) or ())
     def live(sym):
         ok = [r for r in rules.get(sym, []) if cond_ok(r.get("if"), consts)]
         top = max((float(r.get("priority", 0)) for r in ok), default=0)
         return [r for r in ok if float(r.get("priority", 0)) == top]
     refs = lambda r: SYM_RE.findall(r["rhs"])
     used = {s for rs in rules.values() for r in rs for s in refs(r)}
-    undefined = sorted(s for s in used | {root} if s not in rules and s not in lists)
+    undefined = sorted(s for s in used | {root} if s not in rules and s not in lists and not entsym(s))
     dead = sorted(s for s in rules if s not in lists and not live(s))
     seen, stack = set(), [root]
     while stack:
@@ -1034,6 +1102,8 @@ def grammar(t, root="r_name", samples=500, seed=1, consts=None):
     recursive = sorted(s for s in rules if reaches(s, s))
     memo = {}
     def count(s):
+        if entsym(s):
+            return 1
         if s in lists:
             return len(lists[s])
         if s in recursive:
@@ -1045,6 +1115,8 @@ def grammar(t, root="r_name", samples=500, seed=1, consts=None):
     combos = count(root)
     rng = random.Random(seed)
     def expand(s, depth=0):
+        if entsym(s):
+            return str(consts.get(s, f"<{s}>")), None
         if s in lists and lists[s]:
             return rng.choice(lists[s]), None
         opts = live(s)
@@ -1064,7 +1136,8 @@ def grammar(t, root="r_name", samples=500, seed=1, consts=None):
     flags = [f for f, hit in (("UNDEFINED", undefined), ("UNREACHABLE", unreachable), ("DEAD-UNDER", dead),
                               ("RECURSIVE", recursive), ("LOW-VARIETY", uniq < 0.8)) if hit]
     return {"root": root, "samples": samples, "seed": seed, "consts": consts, "undefined": undefined,
-            "unreachable": unreachable, "dead_under": dead, "recursive": recursive,
+            "unreachable": unreachable, "dead_under": dead, "recursive": recursive, "rules": len(allrules),
+            "entity_symbols": sorted(s for s in used if entsym(s)),
             "combinations": "infinite" if combos == math.inf else ("over 1e6" if combos > 1e6 else int(combos)),
             "unique_share": uniq, "top_repeats": sorted(freq.items(), key=lambda kv: -kv[1])[:5],
             "alternatives": alts, "flags": flags or ["CLEAN"]}
@@ -1072,7 +1145,7 @@ def grammar(t, root="r_name", samples=500, seed=1, consts=None):
 
 def cmd_grammar(a):
     consts = dict(kv.split("=", 1) for kv in a.const or [])
-    r = grammar(load_json(a.table), a.root, a.samples, a.seed, consts)
+    r = grammar(load_json(a.table), a.root, a.samples, a.seed, consts, os.path.dirname(os.path.abspath(a.table)))
     if a.json:
         print(json.dumps(r, indent=1))
     else:
@@ -1080,7 +1153,9 @@ def cmd_grammar(a):
         for k in ("undefined", "unreachable", "dead_under", "recursive"):
             if r[k]:
                 print(f"  {k.replace('_', ' ')}: {', '.join(r[k])}")
-        print(f"  combinations {r['combinations']} · unique share {r['unique_share']:.1%}")
+        print(f"  rules {r['rules']} · combinations {r['combinations']} · unique share {r['unique_share']:.1%}")
+        if r["entity_symbols"]:
+            print("  entity symbols: " + ", ".join(r["entity_symbols"]))
         for alt in r["alternatives"]:
             print(f"  {alt['expected']:.1%} expected, {alt['observed']:.1%} seen: {alt['rhs']}")
         print("  most repeated: " + " · ".join(f"{o} x{n}" for o, n in r["top_repeats"]))
@@ -1857,7 +1932,8 @@ def main(argv=None):
     g.add_argument("--seed", type=int, default=1); g.add_argument("--json", action="store_true"); g.set_defaults(fn=cmd_director)
     md = sp.add_parser("mood", help="mood meter: stacked effects with caps, seek rates, threshold and bands")
     md.add_argument("table"); md.add_argument("--hours", type=int, default=720); md.add_argument("--runs", type=int, default=200)
-    md.add_argument("--seed", type=int, default=1); md.add_argument("--json", action="store_true"); md.set_defaults(fn=cmd_mood)
+    md.add_argument("--seed", type=int, default=1); md.add_argument("--trait", action="append", help="active trait, repeatable")
+    md.add_argument("--json", action="store_true"); md.set_defaults(fn=cmd_mood)
     gr = sp.add_parser("grammar", help="text grammar check: weights, conditions, priority, variety")
     gr.add_argument("table"); gr.add_argument("--root", default="r_name"); gr.add_argument("--samples", type=int, default=500)
     gr.add_argument("--seed", type=int, default=1); gr.add_argument("--const", action="append", help="KEY=VAL, repeatable")
