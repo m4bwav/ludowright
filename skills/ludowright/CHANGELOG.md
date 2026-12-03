@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261202-4 · 2026-12-02 · mood, grammar and director get their deferred halves (0.1.81)
+- because: harvest leftover lo-rimworld-halves (the three RimWorld tools shipped in 0.1.49 without these parts)
+- files: scripts/ldw.py (mood, grammar, director), tests/test_ldw.py, kb/balance-and-economy.md 35, kb/levels-and-space.md 24, kb/procgen.md 24
+- `ldw.py mood`: `sources` plus `per_source_limit`, `nullified_by` plus `--trait`. `ldw.py grammar`: `include` (paths relative to the pack) and `entities` prefixes as caller-supplied symbols. `ldw.py director`: a `population` block (intent curve, fade days, kill chance) gates comps with `joins`, reports size by month, flags `POP-UNCAPPED`. Held-out tables: mood p50 9.5 to 44, grammar UNDEFINED cleared with 4 combinations, population p90 at day 120 10 (joiners were 7.5 per 30 days unchecked).
+
 ### C-20261202-3 · 2026-12-02 · procgen: ordered gapped steps and declared scatter rules (0.1.80)
 - because: technique harvest leftovers (RimWorld local studies, ideas only; deferred as not edited in the first run)
 - files: kb/procgen.md (after the room-graph worked example)
