@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261202-2 · 2026-12-02 · `ldw.py inherit`: parent and child tuning rows (0.1.79)
+- because: technique harvest leftovers (kb line 39 landed in the RimWorld pass, the lint it names was never built)
+- files: scripts/ldw.py (inherit, cmd_inherit), tests/test_ldw.py (InheritTest), kb/balance-and-economy.md (line 39 names the command)
+- Resolves rows with `id`, `parent`, `abstract` and an optional `used` list; flags MISSING-PARENT, CYCLE, ABSTRACT-USED, UNKNOWN-USED (exit 1) and OVERRIDE-SAME-AS-PARENT. Held-out: all 948 RimWorld Core ThingDefs (scalar fields) resolved with no missing parent or cycle and 517 redundant overrides; Gun_Revolver and Apparel_BowlerHat matched an independent hand trace of the XML. Triggers unchanged, so evals were not re-run.
+
 ### C-20261202-1 · 2026-12-02 · RimWorld kb pass: colony worker AI, hazards, event contracts, factor model, object-borne story, R-88 (0.1.78)
 - because: technique harvest leftovers (rimworld-source-ai, -things, -world local studies; ideas only, kept in notes for a kb pass that never ran)
 - files: kb/game-ai-for-designers.md (Colony and worker AI section, two failure patterns), kb/systems-and-loops.md (Worked example: object variety and hazards), kb/balance-and-economy.md (Multiplicative factors and budgets), kb/narrative-design.md (Object-borne story), kb/review-rubric-more.md (R-88), kb/INDEX.md, tests/test_ldw.py (range)
