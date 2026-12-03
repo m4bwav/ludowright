@@ -406,6 +406,17 @@ class Director(unittest.TestCase):
         t = dict(self.WINDOWED, grace=20)
         self.assertIn("EARLY-THREAT", ldw.director(t, days=60, runs=50, seed=1)["flags"])
 
+    def test_population_intent_caps_joiners(self):
+        t = {"threats": ["raid"], "population": {"start": 3, "intent": [[0, 8], [4, 1], [11, 0], [20, -1]], "fade_days": 8},
+             "comps": [{"kind": "mtb", "category": "joiner", "mtb_days": 4, "joins": 1}]}
+        r = ldw.director(t, days=120, runs=200, seed=1)
+        self.assertLessEqual(r["population"][120]["p90"], 11)
+        self.assertNotIn("POP-UNCAPPED", r["flags"])
+        t["population"]["intent"] = [[0, 2], [20, 1]]
+        r = ldw.director(t, days=120, runs=100, seed=1)
+        self.assertIn("POP-UNCAPPED", r["flags"])
+        self.assertGreater(r["population"][120]["p50"], 20)
+
 
 class Mood(unittest.TestCase):
     def table(self, **ev):
@@ -430,6 +441,18 @@ class Mood(unittest.TestCase):
         t = self.table(stack_limit=1)
         t.update(rise_per_hour=40, fall_per_hour=40)
         self.assertIn("SPIKE", ldw.mood(t, hours=48, runs=5, seed=1)["flags"])
+
+    def test_per_source_limit_caps_copies(self):
+        r = ldw.mood(self.table(sources=2, per_source_limit=1), hours=720, runs=50, seed=1)
+        self.assertNotIn("UNCAPPED", r["flags"])
+        self.assertAlmostEqual(r["p50"], 50 - 3 * 2, delta=0.5)
+
+    def test_nullified_by_trait(self):
+        t = self.table(nullified_by=["ascetic"])
+        self.assertIn("ALWAYS-BREAKS", ldw.mood(t, hours=240, runs=20, seed=1)["flags"])
+        r = ldw.mood(t, hours=240, runs=20, seed=1, traits=["ascetic"])
+        self.assertEqual(r["nullified"], ["nuisance"])
+        self.assertEqual(r["p50"], 50)
 
 
 class Grammar(unittest.TestCase):
@@ -460,6 +483,19 @@ class Grammar(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             code = ldw.main(["grammar", os.path.join(FIXTURES, "grammar-fixture.json"), "--samples", "100"])
         self.assertEqual(code, 1)
+
+    def test_include_and_entity_symbols(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "util.json"), "w", encoding="utf-8") as f:
+                json.dump({"lists": {"adj": ["grim", "old"]}, "rules": [{"lhs": "r_adj", "rhs": "[adj]"}]}, f)
+            main = {"include": ["util.json"], "entities": {"PAWN": ["nameFull"]},
+                    "rules": [{"lhs": "r_name", "rhs": "[PAWN_nameFull] on the [r_adj] road"},
+                              {"lhs": "r_name", "rhs": "[PAWN_age] years"}]}
+            r = ldw.grammar(main, samples=50, seed=1, consts={"PAWN_nameFull": "Ann"}, base=d)
+        self.assertEqual(r["undefined"], ["PAWN_age"])
+        self.assertEqual(r["entity_symbols"], ["PAWN_nameFull"])
+        self.assertEqual(r["rules"], 3)
+        self.assertIn("Ann on the grim road", dict(r["top_repeats"]))
 
 
 class RimHarvestKb(unittest.TestCase):
