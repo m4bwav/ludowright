@@ -69,6 +69,7 @@ Abduction pass: when a generated result is odd, ask what would make it ordinary 
 - Wave rule chosen without checking snowball, stalling or fatigue. [Short ch. 14]
 - Procedural claims that outpace the core loop. [Short ch. 1]
 - LLM-made level accepted with no solver pass. [AI playtesting note]
+- Runtime model asked for prose or free-form layouts. At runtime, ask the model to pick from enumerated options (width 2/3/5, gap 0-2, row 4-9) in one batched call, let code place the pieces, and budget latency and cost per request against the time the player needs before the slice is reached (one public demo: about 320-375 ms and a fraction of a cent per slice with a choice-only model). The choice menu is the constraint set, so every pick is valid by construction. [Sprite Fusion blog, 2026-09-18, real-time level generation with a structured-choice model]
 - Consumables spent on generator repair: the layout can need a bomb, key or tool just to reach the exit. Guarantee a critical path that needs no consumable; a softlock test proves it. [Yu Part I]
 - Random contents rolled on open (chests, crates) instead of at generation, so a fixed seed does not fix the run and daily or shared seeds break. [Yu Part III]
 - One random stream shared by every subsystem, or a reject loop with no retry cap or fallback: seeds stop replaying after play diverges, or generation hangs on rare parameters. [Millington ch. 8]
