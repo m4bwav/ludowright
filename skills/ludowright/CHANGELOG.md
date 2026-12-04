@@ -9,6 +9,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261204-1 · 2026-12-04 · Blog harvest: runtime choice-model generation, learnable per-round randomness
+- because: user request (harvestwright blog harvest of the Sprite Fusion blog)
+- files: kb/procgen.md (anti-patterns), kb/uncertainty.md (anti-patterns)
+- procgen gains a rule for runtime model generation (enumerated choices, code builds, latency and cost budget per slice); uncertainty gains the learnable-conditions rule (hold wind-like forces fixed within a round, vary between rounds). Knowledge only; no version bump.
+
 ### C-20261203-1 · 2026-12-03 · Study-game play-test lessons: no refights, session budget (0.1.83)
 - because: user request (harvest of the study RPG's 2026-12-02 play test, items sq-no-refights and sq-session-budget)
 - files: kb/learning-games.md (Question-driven play), SKILL.md metadata.version (was 0.1.76)
