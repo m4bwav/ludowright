@@ -98,6 +98,7 @@ Idea from spookery by legend-of-alan (GitHub; idea only, no code): roll every di
 - Mismatch of audience and source. [Costikyan ch. 5]
 
 - Slot-machine variety: content shuffles over shallow systems. Randomness pays only when the systems under it are worth learning. [Yu Part III]
+- Unlearnable aim conditions: a random force (wind, drift, recoil) rerolled every shot, so the last attempt teaches nothing. Hold it fixed within a round so players correct from the previous shot, and change it between rounds; show it on screen. [Sprite Fusion blog, 2026-09-07, artillery duel build]
 - Unlimited looting with no time or space pressure, so collecting holds no dilemmas; a soft, telegraphed timer turns it into decisions. [Yu Part II]
 
 ## Where the books disagree
