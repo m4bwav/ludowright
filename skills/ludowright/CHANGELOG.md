@@ -7,6 +7,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
+### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.1.85)
+- because: user request (yellow size rows came from scripts and content that never enter the model's context)
+- files: scripts/budget.py
+- The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 425, yellow 700, 325 KB today). Raw installed size, tracked repository size and the largest file under skills/ are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
+
 ### C-20261205-1 · 2026-12-05 · balance-and-economy.md split under its green line (0.1.84)
 - because: size budget review (largest kb file 6,603 tokens against 5,500 green)
 - files: kb/balance-and-economy.md (rules 42 to 62 moved), kb/rewards-and-loot.md (new), kb/INDEX.md, references/balance.md
