@@ -1,6 +1,6 @@
 # Balance: answer a numbers question by counting
 
-Load [../kb/balance-and-economy.md](../kb/balance-and-economy.md) for the principles and [../kb/balance-tables.md](../kb/balance-tables.md) for the table shapes.
+Load [../kb/balance-and-economy.md](../kb/balance-and-economy.md) for the principles (and [../kb/rewards-and-loot.md](../kb/rewards-and-loot.md) for rewards, loot and crafting) and [../kb/balance-tables.md](../kb/balance-tables.md) for the table shapes.
 
 ## Steps
 

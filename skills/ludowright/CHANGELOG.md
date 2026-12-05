@@ -7,6 +7,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
+### C-20261205-1 · 2026-12-05 · balance-and-economy.md split under its green line (0.1.84)
+- because: size budget review (largest kb file 6,603 tokens against 5,500 green)
+- files: kb/balance-and-economy.md (rules 42 to 62 moved), kb/rewards-and-loot.md (new), kb/INDEX.md, references/balance.md
+- Rules 42 to 62 (reward tiers, quotas, renewable stock, loot, experience, crafting, selling, logistics) moved to kb/rewards-and-loot.md with their numbers kept, so rubric citations still match; balance-and-economy.md now 5,264 tokens. The installed folder (440 KB) stays yellow: it is the kb itself.
+
 ### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
 ### C-20261204-1 · 2026-12-04 · Blog harvest: runtime choice-model generation, learnable per-round randomness

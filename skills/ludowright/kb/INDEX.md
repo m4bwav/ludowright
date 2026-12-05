@@ -6,6 +6,7 @@ Open only what the task needs. Each file paraphrases the design canon with book 
 - [core-loops-and-goals.md](core-loops-and-goals.md): core loop as a verb, shaping verbs scored against a visible target, experience goals, player promises, what makes a pitch specific; read for design and for broken-promise findings
 - [systems-and-loops.md](systems-and-loops.md): feedback loops, emergence, meaningful decisions, economy patterns; read for degenerate loops and dead choices
 - [balance-and-economy.md](balance-and-economy.md): cost curves, transitivity, sources and sinks, progression curves, dominant strategies, which `ldw.py` command answers which question
+- [rewards-and-loot.md](rewards-and-loot.md): balance rules 42 to 62: reward tiers with costs, quotas and countdowns, renewable stock, co-op loot, experience awards, loot tables, crafting, gathering limits, selling, logistics
 - [balance-tables.md](balance-tables.md): how to declare a table for `ldw.py ev`, `curve`, `economy`, `sim`, `ramp` (difficulty ramps), `stop` (when to settle under attrition), `director` (event schedules), `mood` (stacked modifiers and a break line) and `grammar` (text and name grammars)
 - [uncertainty.md](uncertainty.md): the sources of uncertainty, luck and skill, hidden information, kingmaking and catch-up
 - [levels-and-space.md](levels-and-space.md): level and encounter design, pacing graphs, teaching through space
