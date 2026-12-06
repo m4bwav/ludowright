@@ -33,7 +33,7 @@ claude plugin install ludowright@ludowright
 
 **Other agents:** copy `skills/ludowright` into your agent's skills folder (for Copilot in VS Code, `.github/skills/` or `~/.copilot/skills/`).
 
-Python 3.9 or newer runs the tool; nothing else is needed.
+New to this? Start with [Getting started](https://github.com/m4bwav/ludowright/wiki/Getting-started). [Python 3.9 or newer](https://github.com/m4bwav/ludowright/wiki/Install-Python) runs the tool; nothing else is needed.
 
 ## Quick start
 
