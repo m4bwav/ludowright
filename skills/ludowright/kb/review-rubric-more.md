@@ -1,6 +1,6 @@
 # Review rubric, part 2
 
-Items R-53 to R-87 of [review-rubric.md](review-rubric.md), split out for size. Same use, same rules, same category slugs: walk every item after R-52. Item IDs are stable: never renumber, only append here.
+Items R-53 to R-90 of [review-rubric.md](review-rubric.md), split out for size. Same use, same rules, same category slugs: walk every item after R-52. Item IDs are stable: never renumber, only append here.
 
 ### R-53 Authored, not built
 - Look for: Cards, rewards, win paths or systems that the design doc or data tables define but no code applies (grep the code for each data id or effect key). Settle the stage first: in a prototype this is the to-do list, in a shipped game it is a broken promise.
@@ -255,3 +255,19 @@ Items R-53 to R-87 of [review-rubric.md](review-rubric.md), split out for size. 
 - Severity hint: minor; major when the event can end a run. Fix: show the factor breakdown; give each event a precondition, budget, shape, floor, cap and counterplay. Category: clarity
 - Tool: by hand
 - Sources: balance-and-economy.md, systems-and-loops.md, game-ai-for-designers.md (RimWorld source study, 2026-12-02)
+
+### R-89 Party held or moved without a say
+<!-- harvestwright: five-keeps https://fivekeeps.com/ tier A 2026-12-08 -->
+- Look for: in a co-op or party game, a countdown that starts the match or leaves the results screen without every player; a start only the host can press; a restart, replay or skip one player can force on all; a ready gate that does not name who it waits for, or has no answer for a player who never readies.
+- Breaks: The party starts, ends and restarts together
+- Severity hint: major when a player can be left out of a match or lose a run to someone else's click; minor when only the wait is unexplained. Fix: start on all ready with the waited-for names shown, votes for changes that hit everyone, a stated timeout for a silent player. Category: other
+- Tool: by hand (list each session edge and who can trigger it)
+- Sources: coop-sessions.md 2 to 4; Five Keeps public version history (read 2026-12-08, one game, not played)
+
+### R-90 Downed with one way back or no readout
+<!-- harvestwright: five-keeps https://fivekeeps.com/ tier A 2026-12-08 -->
+- Look for: a co-op downed or knocked-out state whose only way back is a teammate's revive (ask what happens solo, or with the party spread out); no countdown shown to the downed player; no marker teammates can see at range; no progress shown to the reviver; ally bots that walk into the crowd to revive.
+- Breaks: A downed player knows when and how they return
+- Severity hint: major when a solo or last-standing player can be out for the rest of a level; minor when only a readout is missing. Fix: a second way back on a visible timer, a marker seen from far away, a short hold with a progress bar. Category: clarity
+- Tool: by hand
+- Sources: coop-sessions.md 8 to 10; Five Keeps public version history (read 2026-12-08, one game, not played)
