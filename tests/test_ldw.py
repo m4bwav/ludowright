@@ -528,6 +528,32 @@ class RimHarvestKb(unittest.TestCase):
         self.assertIn("ldw.py mood", (kb / "balance-and-economy.md").read_text(encoding="utf-8"))
 
 
+class TabletopHarvestKb(unittest.TestCase):
+    # harvestwright: 1ydy11g https://www.reddit.com/r/aigamedev/comments/1ydy11g/im_a_pathfinder_tabletop_game_master_not_a/ tier - 2026-12-08
+    def test_file_links_and_added_items(self):
+        import pathlib, re
+        kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
+        page = (kb / "tabletop-to-digital.md").read_text(encoding="utf-8")
+        self.assertIn("harvestwright: 1ydy11g", "\n".join(page.splitlines()[:40]))
+        for h in ("## Principles", "## How to apply", "## Failure patterns", "Not known from these posts"):
+            self.assertIn(h, page)
+        for n in range(1, 9):
+            self.assertTrue(any(l.startswith(f"{n}. ") for l in page.splitlines()), n)
+        links = re.findall(r"\]\(([^)#]+\.md)\)", page)
+        self.assertGreaterEqual(len(links), 6)
+        for target in links:
+            self.assertTrue((kb / target).is_file(), target)
+        self.assertNotIn("—", page)
+        self.assertIn("(tabletop-to-digital.md)", (kb / "INDEX.md").read_text(encoding="utf-8"))
+        builder = (kb / "ai-as-design-tool.md").read_text(encoding="utf-8").split("## Directing an AI builder")[1].split("\n## ")[0]
+        self.assertIn("(tabletop-to-digital.md)", builder)
+        for n in range(1, 14):
+            self.assertEqual(sum(l.startswith(f"{n}. ") for l in builder.splitlines()), 1, n)
+        ai = (kb / "game-ai-for-designers.md").read_text(encoding="utf-8")
+        self.assertEqual(sum(l.startswith("42. ") for l in ai.splitlines()), 1)
+        self.assertIn("(procgen.md)", [l for l in ai.splitlines() if l.startswith("42. ")][0])
+
+
 class GrowthTest(unittest.TestCase):
     # Invented bands: 10 cards at start, +5 per stage, end in 25-30, ceiling 40; level-ups add cards each stage.
     BAND = {"per_stage": 5, "end_low": 25, "end_high": 30, "ceiling": 40}

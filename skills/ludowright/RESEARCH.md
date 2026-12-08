@@ -65,6 +65,13 @@ Best sources (primary first): GDC talks and the State of the Industry survey; ar
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20261208-2 · 2026-12-08 · Practice: a tabletop game master directs agents to a rules-heavy tactics game
+- Summary: two posts by one maker and their comments. The maker runs Pathfinder 2e games for a living, does not program, and reports about 930 hours over seven months on an unreleased turn-based tactics game built by coding agents. Read, not played; no measured result. New to the kb: the ruleset's public archive as the spec (the entry is read before a rule is built or asked about, and checked before it ships), the table-experienced maker as the second check, questions before the build asked as pictures at in-game size, the agent opening every picture before showing it, taste and dialogue kept by the designer, and viewer requests for what a screen should take over from the table. A second maker's comment gives the model-picks-from-a-ranked-legal-list pattern for an AI game master. Recorded as kb/tabletop-to-digital.md, ai-as-design-tool.md (Directing an AI builder, 9 to 13) and game-ai-for-designers.md 42. Already held and left alone: toy first, decision log, stop-and-play points. Open: the licence terms the ruleset is used under, and whether any of this holds once players have the game.
+- Track: practice
+- Sources: https://www.reddit.com/r/aigamedev/comments/1ydy11g/im_a_pathfinder_tabletop_game_master_not_a/ and https://www.reddit.com/r/ClaudeCode/comments/1xd0fxy/ (both read 2026-12-08 through a public archive of Reddit; the posts' videos and the store page were not opened)
+- Magnitude: minor (one new topic file, six added items; no existing rule changed)
+- Applied: C-20261208-2
+
 Entries R-20261029-1 to R-20261029-6 (the creation pass) are in [ai-docs/research-archive.md](../../ai-docs/research-archive.md), moved out to keep the installed folder small.
 
 ### R-20261208-1 · 2026-12-08 · Subject: session rules of a live co-op browser game, from its public version history
