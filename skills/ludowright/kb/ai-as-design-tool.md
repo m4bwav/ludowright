@@ -1,5 +1,6 @@
 # AI as a design tool
 <!-- harvestwright: post-1y8ftyn https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/what_ive_learned_making_games_with_ai_coding/ tier - 2026-11-29 (Directing an AI builder) -->
+<!-- harvestwright: 1ydy11g https://www.reddit.com/r/aigamedev/comments/1ydy11g/im_a_pathfinder_tabletop_game_master_not_a/ tier - 2026-12-08 (Directing an AI builder, items 9 to 13) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -38,6 +39,14 @@ When an agent writes the game and the designer only plays it, the design risks c
 6. Turn genre complaints from reviews and forums into rules no stage may break ("loot depends on the place, never the player's level"; "every survival meter can be switched off").
 7. Name early which "only one" will not stay one (one level, one player, one currency); code written for the single case keeps assuming it.
 8. State the priority order (features, looks, performance, balance) so tuning does not burn stages before numbers settle.
+
+A second account agrees with 3 and 5 and adds the items below: a tabletop game master who does not program, seven months of directing agents on a rules-heavy tactics game (r/aigamedev post 1ydy11g, 2026-12, and the same maker's r/ClaudeCode post 1xd0fxy, 2026-10; field report, unverified, game unreleased). Rules taken from a published ruleset: [tabletop-to-digital.md](tabletop-to-digital.md).
+
+9. Questions come before the build. The agent first reads the code, the design notes and the rules entry involved, and says what those already settle. It asks only what is left and would change the build or the play, then builds nothing until answered. The maker traces most bad builds to the agent guessing.
+10. Ask a look question with pictures. Each option gets a small drawing, mock-up, screenshot or short animation, side by side, at the size it has in the game: an enlarged option is judged as a different thing. Mark one suggested pick, offer "neither" and room for a note, and copy the picks word for word into the task record (3).
+11. The agent looks before it shows. It opens every picture or page itself first, and shows the look before building it. The maker enforces this with an automatic block, because the written rule alone was not kept.
+12. Build in chunks that can be played in one sitting. The agent reports "built, try it" and never "fixed" until the designer has played (5).
+13. Taste stays with the designer: looks, feel, and every line a character says. The agent may start a map and the designer revises it. A commenter's agent-made test stages used every feature and still played flat.
 
 ## When reinforcement learning is worth it
 
