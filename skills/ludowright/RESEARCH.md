@@ -66,3 +66,10 @@ Best sources (primary first): GDC talks and the State of the Industry survey; ar
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
 Entries R-20261029-1 to R-20261029-6 (the creation pass) are in [ai-docs/research-archive.md](../../ai-docs/research-archive.md), moved out to keep the installed folder small.
+
+### R-20261208-1 · 2026-12-08 · Subject: session rules of a live co-op browser game, from its public version history
+- Summary: Five Keeps (one to four players, wave defence) publishes what each of its 25 releases changed. Read, not played. The changes that replaced an earlier design: countdown and host start gave way to start on all ready with the waited-for player named; the queue pick became a preference with a fallback after about ten seconds; the downed state gained a large countdown, a far-visible marker and a reviver's progress bar in separate releases. Recorded as kb/coop-sessions.md and rubric items R-89 and R-90. One game and the maker's account: no measured outcome. Open: what a ready gate should do with a player who never readies; the source does not say.
+- Track: subject
+- Sources: https://fivekeeps.com/versions and the menu text of https://fivekeeps.com/ (read 2026-12-08; page scripts and styles not read)
+- Magnitude: minor (new topic file, two rubric items; no existing rule changed)
+- Applied: C-20261208-1

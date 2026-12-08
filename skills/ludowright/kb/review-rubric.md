@@ -14,7 +14,7 @@ Use: the review skill walks every item below against the game's docs, data and c
 8. Anything only a playtest can settle is marked needs-playtest with confidence low.
 9. Report outliers as questions, not errors; a deliberate break of a curve is allowed.
 10. Use only these category slugs, which are the contract's. Severity hints are starting points; adjust and say why.
-11. Then walk R-53 to R-88 in [review-rubric-more.md](review-rubric-more.md). They are part of this rubric, kept in a second file for size.
+11. Then walk R-53 to R-90 in [review-rubric-more.md](review-rubric-more.md). They are part of this rubric, kept in a second file for size.
 
 ## dominant-strategy
 

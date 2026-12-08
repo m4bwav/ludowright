@@ -233,7 +233,7 @@ class KbSectionsTest(unittest.TestCase):
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         for rid in ("R-83 Round trip", "R-84 Rounding", "R-85 Shared resource", "R-86 Disasters"):
             self.assertIn("### " + rid, more)
-        self.assertIn("R-01 to R-88", (kb / "INDEX.md").read_text(encoding="utf-8"))
+        self.assertIn("R-01 to R-90", (kb / "INDEX.md").read_text(encoding="utf-8"))
 
     def test_explorer_and_campos_lines_present(self):
         import pathlib
@@ -251,9 +251,28 @@ class KbSectionsTest(unittest.TestCase):
         kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         last = max(int(n) for n in re.findall(r"^### R-([0-9]+)", more, re.M))
-        self.assertEqual(last, 88)
+        self.assertEqual(last, 90)
         for f in ("INDEX.md", "review-rubric.md"):
             self.assertIn(f"R-53 to R-{last}" if f != "INDEX.md" else f"R-01 to R-{last}", (kb / f).read_text(encoding="utf-8"))
+
+    def test_coop_sessions_kb_and_checks_present(self):
+        import pathlib, re
+        kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
+        coop = (kb / "coop-sessions.md").read_text(encoding="utf-8")
+        self.assertTrue(any("harvestwright: five-keeps" in line for line in coop.splitlines()[:40]))
+        numbered = [int(n) for n in re.findall(r"^([0-9]+)\. ", coop.split("## How to apply")[0], re.M)]
+        self.assertEqual(numbered, list(range(1, 17)))
+        for head in ("## Principles", "## How to apply", "## Failure patterns"):
+            self.assertIn(head, coop)
+        self.assertIn("[coop-sessions.md](coop-sessions.md)", (kb / "INDEX.md").read_text(encoding="utf-8"))
+        more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
+        self.assertIn("Items R-53 to R-90", more)
+        for rid, cat in (("R-89 Party held or moved without a say", "other"), ("R-90 Downed with one way back or no readout", "clarity")):
+            block = more.split("### " + rid)[1].split("### R-")[0]
+            self.assertIn("Category: " + cat, block)
+            self.assertIn("coop-sessions.md", block)
+        for link in re.findall(r"\]\(([a-z-]+\.md)\)", coop):
+            self.assertTrue((kb / link).exists(), link)
 
 
 class DrawOdds(unittest.TestCase):
