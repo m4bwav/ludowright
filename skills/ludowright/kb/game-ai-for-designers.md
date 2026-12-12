@@ -68,6 +68,8 @@ Answers: how should an opponent or NPC behave, how hard should it be, and which 
 - Omniscient AI. Symptom: code reading hidden player state with no sense or delay. [Buckland; Millington ch. 6]
 - Instant reactions. Symptom: zero reaction delay, perfect aim, frame-perfect parry. [Millington ch. 14; Rabin ch. 1]
 - No memory. Symptom: enemy drops all knowledge once the player leaves sight. [Buckland]
+- Stacked horde. Symptom: a group spawned in one spot shares one position, or agents stand on each other; it reads as one clump and the player cannot count threats. Spread spawns, and give agents a separation push or let them pass through each other. [Pixel Horde playtest 2026-12-12]
+- Stuck state. Symptom: a spawn, hurt or attack state that ends only on an observed event (an animation frame wrapping, a sound ending), so an agent the engine updates rarely stays in it. Give every transient state a time limit too. [Pixel Horde playtest 2026-12-12]
 - Hard-coded skill. Symptom: accuracy and reaction values inline rather than per-type data. [Buckland]
 - Unreadable telegraph. Symptom: attacks without windup or with inconsistent responses. [Millington ch. 14]
 - Damage spike from crowds. Symptom: no cap on simultaneous attackers. [Rabin ch. 33]
