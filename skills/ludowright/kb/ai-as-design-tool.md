@@ -1,6 +1,7 @@
 # AI as a design tool
 <!-- harvestwright: post-1y8ftyn https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/what_ive_learned_making_games_with_ai_coding/ tier - 2026-11-29 (Directing an AI builder) -->
 <!-- harvestwright: 1ydy11g https://www.reddit.com/r/aigamedev/comments/1ydy11g/im_a_pathfinder_tabletop_game_master_not_a/ tier - 2026-12-08 (Directing an AI builder, items 9 to 13) -->
+<!-- harvestwright: rd-ugly-ui https://www.reddit.com/comments/1yis0jr/ tier - 2026-12-12 (Directing an AI builder, item 14) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -47,6 +48,8 @@ A second account agrees with 3 and 5 and adds the items below: a tabletop game m
 11. The agent looks before it shows. It opens every picture or page itself first, and shows the look before building it. The maker enforces this with an automatic block, because the written rule alone was not kept.
 12. Build in chunks that can be played in one sitting. The agent reports "built, try it" and never "fixed" until the designer has played (5).
 13. Taste stays with the designer: looks, feel, and every line a character says. The agent may start a map and the designer revises it. A commenter's agent-made test stages used every feature and still played flat.
+
+14. Review an agent-built UI for web-app idioms before it ships: a logo header top left, a settings gear (games use an Esc menu), save and trash icons, search filters, dark glass panels, popups for goals and construction, walls of numbers. Prefer showing resources in the world (stockpiles, a filling granary), sidebar build menus, and few on-screen numbers; design the UI from the gameplay out, and pull reference screenshots from a game-UI library before prompting. Opinion with screenshots from one r/aigamedev post (1yis0jr, 2026-12); unverified.
 
 ## When reinforcement learning is worth it
 
