@@ -7,6 +7,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
+### C-20261212-2 · 2026-12-12 · Horde failure patterns (0.1.87)
+- because: user request (Pixel Horde play test: zombies clumped, hung in the air, and stayed in their spawn animation until the player came close)
+- files: kb/game-ai-for-designers.md (Failure patterns)
+- Two failure patterns, stacked horde and stuck state, with the fix for each; text only.
+
 ### C-20261212-1 · 2026-12-12 · Web-app idioms in AI-built game UI (0.1.86)
 - because: harvest rd-ugly-ui (r/aigamedev post 1yis0jr; opinion, verdict note)
 - files: kb/ai-as-design-tool.md (Directing an AI builder, item 14)
