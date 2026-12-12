@@ -7,6 +7,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
+### C-20261212-1 · 2026-12-12 · Web-app idioms in AI-built game UI (0.1.86)
+- because: harvest rd-ugly-ui (r/aigamedev post 1yis0jr; opinion, verdict note)
+- files: kb/ai-as-design-tool.md (Directing an AI builder, item 14)
+- One review item: reject web-app idioms in agent-built game UI and prefer in-world resource display; text only.
+
 ### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.1.85)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
 - files: scripts/budget.py
