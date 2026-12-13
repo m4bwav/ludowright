@@ -55,6 +55,9 @@ Crafted items can carry a real event from the run: a sculpture describes the rai
 - Fake choice. Symptom: a choice node with no visible consequence anywhere downstream. [ch. 5]
 - Branch sprawl. Symptom: permanent branches added before the linear core works; scope grows faster than the story improves. [ch. 5]
 - Optional-content dependency. Symptom: the critical path assumes a fact only taught in a side quest. [ch. 9]
+- Obstacle chain. Symptom: a quest line of equal-weight standalone tasks where nothing learned carries forward; each quest should change the shared problem. [Cron, Story Genius ch. 8]
+- One-quest hook. Symptom: the central problem is solved by a single quest. Test the main hook: it can escalate, ignoring it costs something concrete, and it has a deadline. [Cron ch. 8]
+- Quest card gaps. Symptom: a quest whose card cannot name its job on the critical path, what changes in the world, what the player learns or decides, and the next concrete lead. For an NPC action that feels off, ask in order: does the plot need it, could it happen, does it fit the NPC's agenda; give each major NPC an agenda. [Cron ch. 9, 13, 14]
 - Railroaded player. Symptom: testers report they never felt free to decide, or characters act against motive to push the plot. [ch. 9]
 
 Related: [worldbuilding-and-lore](worldbuilding-and-lore.md) (lore and canon), [playtesting](playtesting.md) (session scripts), [levels-and-space](levels-and-space.md) (environmental storytelling and pacing).
