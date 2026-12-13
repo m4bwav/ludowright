@@ -7,6 +7,10 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
+### C-20261213-1 · 2026-12-13 · Levels: ambient vehicles, dwell and platform safety, principle 59 (0.1.89)
+- because: user request (lessons from the moving trains in gm_penn_modern 0.7.0)
+- files: kb/levels-and-space.md (Principles)
+
 ### C-20261212-3 · 2026-12-12 · Narrative failure patterns from Story Genius (0.1.88)
 - because: book harvest (Lisa Cron, Story Genius, ch. 8, 9, 13, 14)
 - files: kb/narrative-design.md (Failure patterns)
