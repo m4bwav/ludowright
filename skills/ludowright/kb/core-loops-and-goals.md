@@ -26,6 +26,7 @@ Answers: what is this game's core loop, what experience and promises does it mak
 20. Keep the in-game goal apart from the outcome the game is for (what players can do after play). If the game is not fun, check that its goal is a challenge to overcome, not a task to finish. [Boller and Kapp ch. 5]
 21. Choose campaign or endless on purpose: skill training and habit building want a campaign with an end the player can reach and leave; a known outcome wants a scripted path, an unknown one an emergent play space. [Burke, Gamify, ch. 7; book rule, unverified]
 22. Pay income only for what survived the threat: after each attack or night, buildings and units still standing pay out, so defence and economy are one decision and a loss shrinks the next turn's budget. Keep the payout readable before the threat starts, so the player can see what is at stake. [harvest: Thronefall, 2026-11-23]
+23. A system the player drives can also run itself: an auto mode (auto-steer, autopilot, demo walk) lets the player watch the system work hands-off before taking control, and gives a lean-back player a way to enjoy the toy. Put it beside the few essential controls, off by default, and let any input take control back. [The Wandering House by blendi, patch.gg, Patch licence, read 2026-12-13; one game, design read only] <!-- harvestwright: patch-wandering-house https://patch.gg/blendi/the-wandering-house tier B 2026-12-13 -->
 
 ## How to apply
 
