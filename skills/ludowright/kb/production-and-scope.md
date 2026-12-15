@@ -66,7 +66,7 @@ Answers: is this plan buildable by the people and time available, and what shoul
 - Moving date. Symptom: schedule extended with no scope cut; "one more week" in the handoff log. [Lemarchand ch. 15; Schreier Uncharted 4 ch. 2]
 - Faked demo. Symptom: trailer or pitch material not produced by the build. [Schreier Dragon Age: Inquisition ch. 6; Star Wars 1313 ch. 10]
 - Tool mismatch. Symptom: genre-critical systems (dialogue, inventory, quests) not yet prototyped in the chosen engine. [Schreier Dragon Age: Inquisition ch. 6]
-- Unbounded solo scope. Symptom: solo project with no outside deadline, no feature freeze, a stream of new features. [Schreier Stardew Valley ch. 3; Hackett ch. 2]
+- Unbounded solo scope. Symptom: solo project with no outside deadline, no feature freeze, a stream of new features. [Schreier Stardew Valley ch. 3; Hackett ch. 2] With an AI builder, adding costs one prompt: cap open decisions and freeze features until the next playtest ([ai-as-design-tool.md](ai-as-design-tool.md), Directing an AI builder 17).
 - Parallel project drain. Symptom: shared staff across projects with no staffing table. [Schreier Halo Wars ch. 5]
 - Fiction coupled to mechanics. Symptom: a licence or setting swap would discard mechanics work. [Schreier Halo Wars ch. 5]
 - Approval chain risk. Symptom: an external owner can veto direction late. [Schreier Star Wars 1313 ch. 10]

@@ -3,6 +3,7 @@
 <!-- harvestwright: 1ydy11g https://www.reddit.com/r/aigamedev/comments/1ydy11g/im_a_pathfinder_tabletop_game_master_not_a/ tier - 2026-12-08 (Directing an AI builder, items 9 to 13) -->
 <!-- harvestwright: rd-ugly-ui https://www.reddit.com/comments/1yis0jr/ tier - 2026-12-12 (Directing an AI builder, item 14) -->
 <!-- harvestwright: 1yj8lh0 https://www.reddit.com/r/ClaudeGameDev/comments/1yj8lh0/how_im_building_my_game_with_claude_code_and_my/ tier - 2026-12-14 (Directing an AI builder, item 15) -->
+<!-- harvestwright: 1yg4ovc https://www.reddit.com/r/aigamedev/comments/1yg4ovc/i_built_a_coastal_sandbox_game_with_claude_code/ tier - 2026-12-14 (Directing an AI builder, items 16 to 18) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -52,6 +53,12 @@ A second account agrees with 3 and 5 and adds the items below: a tabletop game m
 
 14. Review an agent-built UI for web-app idioms before it ships: a logo header top left, a settings gear (games use an Esc menu), save and trash icons, search filters, dark glass panels, popups for goals and construction, walls of numbers. Prefer showing resources in the world (stockpiles, a filling granary), sidebar build menus, and few on-screen numbers; design the UI from the gameplay out, and pull reference screenshots from a game-UI library before prompting. Opinion with screenshots from one r/aigamedev post (1yis0jr, 2026-12); unverified.
 15. Turn the designer's hand fixes into written rules. When the designer reworks what the agent made (a sprite, a level, a line of dialogue), the agent compares the two versions, asks why for the biggest changes, and writes each agreed reason as a rule in the project's own style or rules file, which every later request of that kind reads first. The rules then come from real corrections, not guesses. For sprites, pixelwright's `pxw.py touchup` lists what the edit changed. One solo maker's account of a pixel-art game built with an agent (r/ClaudeGameDev post 1yj8lh0, 2026-12); unverified.
+
+A domain expert's account adds 16 to 18: a hydrographer who does not program built a coastal simulation sandbox with an agent over 13 weeks, judging the physics himself (r/aigamedev post 1yg4ovc, 2026-12, and its comments; field report, unverified).
+
+16. Judge a simulated system by direction and size, not exact numbers. For each behaviour the expert names the way it must move and its rough size (a storm cuts the beach back, by about this much; water runs downhill; sand builds on the inside of a river bend), and checks each build against that list by playing. A result that moves the wrong way blocks the build; one within an order of magnitude passes. The agent was often confidently wrong about its own tests, rarely about the subject itself, so the expert's list is the check and the agent's own claims are not.
+17. Cap open work when adding costs one prompt: at most three open design decisions at a time, and no new feature until the next playtest. Write the cap where the agent reads it, so it flags a fourth decision or a new feature before building. The maker broke his own cap several times (1 and 5).
+18. Give each asset or effect a fixed number of fix rounds, then accept it or cut it. The maker signed off each model from a sheet of renders by feel and found the polish loop eats credits and time; a commenter caps effects at two fix rounds. Put the cap in the task, not in the designer's patience.
 
 ## When reinforcement learning is worth it
 
