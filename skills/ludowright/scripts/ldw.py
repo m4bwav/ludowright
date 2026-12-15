@@ -34,6 +34,7 @@ Tables are JSON or CSV. Shapes are in kb/balance-tables.md. Standard library onl
 # harvestwright: kevintngo-procedural-rpg https://github.com/kevintngo/procedural-rpg tier - 2026-11-28
 # harvestwright: xp-budget-closure local:design/classes.json tier A 2026-11-28
 # harvestwright: hour-of-play-beat-map local:design/quests.json tier A 2026-11-28
+# harvestwright: sjrussell-longevitygame https://github.com/SJRussell/LongevityGame tier - 2026-12-15
 from __future__ import annotations
 
 import argparse
