@@ -233,7 +233,7 @@ class KbSectionsTest(unittest.TestCase):
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         for rid in ("R-83 Round trip", "R-84 Rounding", "R-85 Shared resource", "R-86 Disasters"):
             self.assertIn("### " + rid, more)
-        self.assertIn("R-01 to R-90", (kb / "INDEX.md").read_text(encoding="utf-8"))
+        self.assertIn("R-01 to R-91", (kb / "INDEX.md").read_text(encoding="utf-8"))
 
     def test_explorer_and_campos_lines_present(self):
         import pathlib
@@ -251,7 +251,7 @@ class KbSectionsTest(unittest.TestCase):
         kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
         last = max(int(n) for n in re.findall(r"^### R-([0-9]+)", more, re.M))
-        self.assertEqual(last, 90)
+        self.assertEqual(last, 91)
         for f in ("INDEX.md", "review-rubric.md"):
             self.assertIn(f"R-53 to R-{last}" if f != "INDEX.md" else f"R-01 to R-{last}", (kb / f).read_text(encoding="utf-8"))
 
@@ -266,7 +266,7 @@ class KbSectionsTest(unittest.TestCase):
             self.assertIn(head, coop)
         self.assertIn("[coop-sessions.md](coop-sessions.md)", (kb / "INDEX.md").read_text(encoding="utf-8"))
         more = (kb / "review-rubric-more.md").read_text(encoding="utf-8")
-        self.assertIn("Items R-53 to R-90", more)
+        self.assertIn("Items R-53 to R-91", more)
         for rid, cat in (("R-89 Party held or moved without a say", "other"), ("R-90 Downed with one way back or no readout", "clarity")):
             block = more.split("### " + rid)[1].split("### R-")[0]
             self.assertIn("Category: " + cat, block)
@@ -435,6 +435,60 @@ class Director(unittest.TestCase):
         r = ldw.director(t, days=120, runs=100, seed=1)
         self.assertIn("POP-UNCAPPED", r["flags"])
         self.assertGreater(r["population"][120]["p50"], 20)
+
+
+class BacklogTest(unittest.TestCase):
+    # harvestwright: sjrussell-longevitygame https://github.com/SJRussell/LongevityGame tier - 2026-12-15
+    # Invented schedule: gap 8 - 0.25n (floor 3) plus 0..2, events of 4 or 6, durations +2% a step.
+    RAMPED = {"steps": 30, "step_length": 10, "jitter": 2,
+              "interval": {"base": 8, "add": -0.25, "floor": 3},
+              "duration_scale": {"base": 1, "add": 0.02},
+              "events": [{"name": "short", "duration": 4}, {"name": "long", "duration": 6}]}
+
+    def test_saturates_where_duration_overtakes_gap(self):
+        # 5 x 1.22 / (8 - 2.75 + 1) = 0.976 at step 11; 5 x 1.24 / (8 - 3 + 1) = 1.033 at step 12.
+        r = ldw.backlog(self.RAMPED, runs=200, seed=1)
+        self.assertEqual(r["saturated_at"], 12)
+        rows = {x["step"]: x for x in r["rows"]}
+        self.assertAlmostEqual(rows[0]["utilization"], 5 / 9)
+        self.assertAlmostEqual(rows[12]["utilization"], 6.2 / 6)
+        self.assertIn("SATURATED@12", r["flags"])
+        self.assertIsNotNone(r["no_calm_at"])
+        self.assertGreaterEqual(r["no_calm_at"], 12)
+        self.assertGreater(rows[30]["queue"], 3 * rows[12]["queue"] + 1)  # the line only grows past saturation
+        self.assertGreater(rows[30]["wait"], rows[12]["wait"])
+
+    def test_steady_line_is_paced_with_busy_share_near_utilization(self):
+        t = {"steps": 50, "step_length": 20, "first": 0, "interval": 10,
+             "events": [{"name": "short", "duration": 4}, {"name": "long", "duration": 6}]}
+        r = ldw.backlog(t, runs=100, seed=1)
+        self.assertEqual(r["flags"], ["PACED"])
+        busy = [x["busy_share"] for x in r["rows"] if x["step"] >= 1]
+        self.assertAlmostEqual(sum(busy) / len(busy), 0.5, delta=0.03)
+        self.assertTrue(all(x["queue"] == 0 for x in r["rows"]))
+
+    def test_queue_cap_drops_and_bounds_the_line(self):
+        t = dict(self.RAMPED, queue_cap=2)
+        r = ldw.backlog(t, runs=100, seed=1)
+        self.assertIn("DROPS", r["flags"])
+        self.assertGreater(r["dropped_share"], 0)
+        self.assertTrue(all(x["queue"] <= 2 for x in r["rows"]))
+
+    def test_ramp_rows_tables_and_constants(self):
+        self.assertEqual(ldw._ramp_at({"values": {"0": 1, "10": 2}}, 9), 1)
+        self.assertEqual(ldw._ramp_at({"values": {"0": 1, "10": 2}}, 10), 2)
+        self.assertEqual(ldw._ramp_at(3, 7), 3.0)
+        self.assertEqual(ldw._ramp_at(None, 7), 1.0)
+        self.assertEqual(ldw._ramp_at({"base": 20, "factor": 0.5, "floor": 6}, 3), 6)
+
+    def test_cli_and_kb(self):
+        code, out = run_cli(["backlog", "--runs", "50"], self.RAMPED)
+        self.assertEqual(code, 0)
+        self.assertIn("SATURATED@12", out)
+        import pathlib
+        kb = pathlib.Path(__file__).resolve().parent.parent / "skills" / "ludowright" / "kb"
+        self.assertIn("## backlog: events that play one at a time", (kb / "balance-tables.md").read_text(encoding="utf-8"))
+        self.assertIn("### R-91 Events pile up faster than they end", (kb / "review-rubric-more.md").read_text(encoding="utf-8"))
 
 
 class Mood(unittest.TestCase):

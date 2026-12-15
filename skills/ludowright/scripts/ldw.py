@@ -12,6 +12,7 @@
   ramp TABLE [--steps N]        difficulty ramp check: UNCAPPED, FLOOR@n / CAP@n, FLAT-EARLY
   stop TABLE                    stop-or-continue check: best settle threshold, FIRST-IS-BEST / NEVER-STOP / FLAT
   director TABLE --days N       event schedule from comps: gaps, clumps, first threat, budget; NO-BREATHER / CLUMP / RUNAWAY
+  backlog TABLE                 events that last and play one at a time: utilization per step; SATURATED@n / NO-CALM@n / DROPS
   mood TABLE --hours N          stacked-modifier meter seeking a target: hours below threshold; UNCAPPED / SPIKE / OSCILLATES
   grammar TABLE --root SYM      text grammar check: UNDEFINED, UNREACHABLE, DEAD-UNDER, RECURSIVE, LOW-VARIETY
   growth TABLE                  deck size per stage against a target band: BLOAT, OFF-BAND, NO-THIN; resource STARVED / FLOODED / WASTED
@@ -934,6 +935,122 @@ def cmd_director(a):
     print("  budget: " + " · ".join(f"day {d} p10 {fmt(b['p10'])} p50 {fmt(b['p50'])} p90 {fmt(b['p90'])}" for d, b in r["budget"].items()))
     if "population" in r:
         print("  population: " + " · ".join(f"day {d} p10 {fmt(b['p10'])} p50 {fmt(b['p50'])} p90 {fmt(b['p90'])}" for d, b in r["population"].items()))
+    return 0
+
+
+# ---------------------------------------------------------------- event backlog
+# harvestwright: sjrussell-longevitygame https://github.com/SJRussell/LongevityGame tier - 2026-12-15
+
+def _ramp_at(row, n, default=1.0):
+    """A ramp row's clamped value at step n: a formula (base with factor or add, floor, cap) or a step table
+    (the value of the last listed step at or before n). A bare number is a constant; None gives `default`."""
+    if row is None:
+        return default
+    if isinstance(row, (int, float)):
+        return float(row)
+    spec = ramp_spec(row)
+    if "table" in spec:
+        v = spec["table"][0][1]
+        for s, x in spec["table"]:
+            if s <= n:
+                v = x
+        return v
+    floor = float(row["floor"]) if row.get("floor") is not None else None
+    cap = float(row["cap"]) if row.get("cap") is not None else None
+    return ramp_value(spec, n, floor, cap)[1]
+
+
+def backlog(t, steps=None, runs=200, seed=1):
+    """Events that last a while and play one at a time, first in first out (stressors, raids, cutscene barks).
+    Table: steps, step_length (time per step, default 1), interval (ramp row: gap to the next arrival, read at the
+    arrival's step), jitter (uniform extra gap 0..jitter), events [{name, duration, weight}], duration_scale (ramp
+    row, default 1, read at the event's start), optional first (time of the first arrival) and queue_cap (an event
+    that arrives with this many waiting is dropped). Utilization per step = mean duration / mean gap.
+    Flags: SATURATED@n (utilization reaches 1: from there the line only grows), NO-CALM@n (from step n to the end
+    every step is busy 95% of the time or more), DROPS (queue_cap dropped events), else PACED."""
+    steps = int(steps if steps is not None else t.get("steps", 100))
+    length = float(t.get("step_length", 1))
+    jitter = float(t.get("jitter", 0))
+    evs = t.get("events") or t.get("rows") or []
+    if not evs or "interval" not in t:
+        fail("backlog: give `interval` (a ramp row) and `events` (name, duration, weight)")
+    durs = [float(e["duration"]) for e in evs]
+    ws = [float(e.get("weight", 1)) for e in evs]
+    mean_d = sum(d * w for d, w in zip(durs, ws)) / sum(ws)
+    gap = lambda n: max(1e-9, _ramp_at(t["interval"], n))
+    scale = lambda n: _ramp_at(t.get("duration_scale"), n)
+    util = [mean_d * scale(n) / (gap(n) + jitter / 2) for n in range(steps + 1)]
+    sat_at = next((n for n, u in enumerate(util) if u >= 1), None)
+    cap_q = t.get("queue_cap")
+    cap_q = int(cap_q) if cap_q is not None else None
+    end = (steps + 1) * length
+    rng = random.Random(seed)
+    busy = [0.0] * (steps + 1)
+    queue_end = [0.0] * (steps + 1)
+    waits = [[] for _ in range(steps + 1)]
+    dropped = arrived = 0
+    for _ in range(runs):
+        a = float(t.get("first", gap(0)))
+        free, starts = 0.0, []  # start times of accepted events not yet begun at the latest arrival
+        accepted = []
+        while a < end:
+            arrived += 1
+            starts = [s for s in starts if s > a]
+            if cap_q is not None and len(starts) >= cap_q:
+                dropped += 1
+            else:
+                s = max(a, free)
+                n0 = min(steps, int(s // length))
+                d = rng.choices(durs, ws)[0] * scale(n0)
+                free = s + d
+                starts.append(s)
+                accepted.append((a, s, free))
+                if s < end:
+                    waits[n0].append(s - a)
+            a += gap(min(steps, int(a // length))) + rng.random() * jitter
+        for a0, s, e in accepted:
+            k = int(s // length)
+            while k <= steps and k * length < e:
+                lo, hi = max(s, k * length), min(e, (k + 1) * length)
+                if hi > lo:
+                    busy[k] += hi - lo
+                k += 1
+        for n in range(steps + 1):
+            te = (n + 1) * length
+            queue_end[n] += sum(1 for a0, s, e in accepted if a0 <= te < s)
+    share = [b / (runs * length) for b in busy]
+    calm_at = None  # the first step from which every later step is busy 95% of the time or more
+    for n in range(steps, -1, -1):
+        if share[n] < 0.95:
+            break
+        calm_at = n
+    checks = sorted({c for c in RAMP_CHECKS if c <= steps} | {steps} | {x for x in (sat_at, calm_at) if x is not None})
+    rows = [{"step": n, "time": n * length, "gap": gap(n) + jitter / 2, "duration": mean_d * scale(n),
+             "utilization": util[n], "busy_share": share[n], "queue": queue_end[n] / runs,
+             "wait": statistics.fmean(waits[n]) if waits[n] else None} for n in checks]
+    flags = []
+    if sat_at is not None:
+        flags.append(f"SATURATED@{sat_at}")
+    if calm_at is not None:
+        flags.append(f"NO-CALM@{calm_at}")
+    if dropped:
+        flags.append("DROPS")
+    return {"steps": steps, "step_length": length, "runs": runs, "seed": seed, "mean_duration": mean_d,
+            "saturated_at": sat_at, "no_calm_at": calm_at, "dropped_share": dropped / arrived if arrived else 0.0,
+            "rows": rows, "flags": flags or ["PACED"]}
+
+
+def cmd_backlog(a):
+    r = backlog(load_json(a.table), a.steps, a.runs, a.seed)
+    if a.json:
+        print(json.dumps(r, indent=1))
+        return 0
+    drop = f" · dropped {r['dropped_share']:.1%}" if "DROPS" in r["flags"] else ""
+    print(f"backlog · {r['runs']} runs x {r['steps']} steps of {fmt(r['step_length'])} · seed {r['seed']}{drop}  {' '.join(r['flags'])}")
+    for x in r["rows"]:
+        w = f"{x['wait']:.3g}" if x["wait"] is not None else "-"
+        print(f"  step {x['step']}: gap {x['gap']:.3g} · duration {x['duration']:.3g} · utilization {x['utilization']:.2f}"
+              f" · busy {x['busy_share']:.0%} · waiting {x['queue']:.2f} · wait {w}")
     return 0
 
 
@@ -1974,6 +2091,9 @@ def main(argv=None):
     g = sp.add_parser("director", help="event director: on/off windows, MTB, spacing, grace, adapt counter")
     g.add_argument("table"); g.add_argument("--days", type=int, default=120); g.add_argument("--runs", type=int, default=2000)
     g.add_argument("--seed", type=int, default=1); g.add_argument("--json", action="store_true"); g.set_defaults(fn=cmd_director)
+    bl = sp.add_parser("backlog", help="events that last and play one at a time: utilization, busy share, queue; SATURATED, NO-CALM")
+    bl.add_argument("table"); bl.add_argument("--steps", type=int); bl.add_argument("--runs", type=int, default=200)
+    bl.add_argument("--seed", type=int, default=1); bl.add_argument("--json", action="store_true"); bl.set_defaults(fn=cmd_backlog)
     md = sp.add_parser("mood", help="mood meter: stacked effects with caps, seek rates, threshold and bands")
     md.add_argument("table"); md.add_argument("--hours", type=int, default=720); md.add_argument("--runs", type=int, default=200)
     md.add_argument("--seed", type=int, default=1); md.add_argument("--trait", action="append", help="active trait, repeatable")

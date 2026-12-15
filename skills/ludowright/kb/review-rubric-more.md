@@ -1,6 +1,6 @@
 # Review rubric, part 2
 
-Items R-53 to R-90 of [review-rubric.md](review-rubric.md), split out for size. Same use, same rules, same category slugs: walk every item after R-52. Item IDs are stable: never renumber, only append here.
+Items R-53 to R-91 of [review-rubric.md](review-rubric.md), split out for size. Same use, same rules, same category slugs: walk every item after R-52. Item IDs are stable: never renumber, only append here.
 
 ### R-53 Authored, not built
 - Look for: Cards, rewards, win paths or systems that the design doc or data tables define but no code applies (grep the code for each data id or effect key). Settle the stage first: in a prototype this is the to-do list, in a shipped game it is a broken promise.
@@ -271,3 +271,11 @@ Items R-53 to R-90 of [review-rubric.md](review-rubric.md), split out for size. 
 - Severity hint: major when a solo or last-standing player can be out for the rest of a level; minor when only a readout is missing. Fix: a second way back on a visible timer, a marker seen from far away, a short hold with a progress bar. Category: clarity
 - Tool: by hand
 - Sources: coop-sessions.md 8 to 10; Five Keeps public version history (read 2026-12-08, one game, not played)
+
+### R-91 Events pile up faster than they end
+<!-- harvestwright: sjrussell-longevitygame https://github.com/SJRussell/LongevityGame tier - 2026-12-15 -->
+- Look for: events that last a while and play one at a time (shakes, storms, stressors, scripted barks) while the gap between them shrinks or their length grows; a list of incoming events that keeps getting longer; a late game with no quiet second.
+- Breaks: Pacing leaves room to recover
+- Severity hint: major when it starts before the advertised goal; minor past it. Fix: keep the gap's floor above the late mean duration, stop the duration growing, cap the line and say what was dropped, or let events overlap. Category: pacing
+- Tool: `ldw.py backlog`
+- Sources: balance-tables.md (backlog); a three.js survival minigame (read 2026-12-15, one game, method only)

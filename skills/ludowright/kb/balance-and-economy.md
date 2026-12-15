@@ -60,6 +60,7 @@ Declare a table, run the matching `ldw.py` command, then judge. Shapes are in [b
 | Turns to goal, loot spread, card exposure | `ldw.py sim TABLE --steps N` | model draw, walk (with target) or deck (cards with count, hand size, value) |
 | Odds of drawing at least k copies | `ldw.py draw --deck N --copies K --drawn n` | none |
 | Difficulty ramp: uncapped, where it floors or caps, flat early | `ldw.py ramp TABLE` | formula ramps (base, factor or add, floor, cap) or step -> value tables |
+| Events that last and play one at a time: utilization, busy share, waiting line | `ldw.py backlog TABLE` | gap ramp, jitter, events with duration and weight, duration scale |
 | Growth ratio, pack price monotonicity, dead damage step | `curve` or by hand | cost or threshold per level or tier |
 | Dominated option | `curve` residuals plus a manual column comparison | all columns of the like objects |
 | Crafting economy: uncapped stacking, gather cadence, stock with no sink | `ldw.py craft TABLE` | multipliers (factor, max_stacks), gather (per_session), stock (sinks) |
