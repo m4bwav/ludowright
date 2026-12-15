@@ -65,6 +65,13 @@ Best sources (primary first): GDC talks and the State of the Industry survey; ar
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20261214-1 · 2026-12-14 · Practice: the designer's hand fixes become the agent's written rules
+- Summary: one solo maker's post on a Unity pixel-art game built with Claude Code, and its 13 comments. Read, not played; no measured result. The maker keeps a lore file and a pixel-art rules file that every art request reads, finishes each sprite by hand, then has the agent study the changes, talks through why, and has the agent write the lesson into the rules file. New to the kb: that loop, as Directing an AI builder 15. The maker also credits a clean architecture laid down first for a small monthly plan lasting the week (unmeasured, not recorded). The comparison step for sprites was built in pixelwright as `pxw.py touchup`.
+- Track: practice
+- Sources: https://www.reddit.com/r/ClaudeGameDev/comments/1yj8lh0/how_im_building_my_game_with_claude_code_and_my/ (read 2026-12-14 through a public archive of Reddit; the trailer video and the store page were not opened)
+- Magnitude: minor (one added item; no existing rule changed)
+- Applied: C-20261214-1
+
 ### R-20261208-2 · 2026-12-08 · Practice: a tabletop game master directs agents to a rules-heavy tactics game
 - Summary: two posts by one maker and their comments. The maker runs Pathfinder 2e games for a living, does not program, and reports about 930 hours over seven months on an unreleased turn-based tactics game built by coding agents. Read, not played; no measured result. New to the kb: the ruleset's public archive as the spec (the entry is read before a rule is built or asked about, and checked before it ships), the table-experienced maker as the second check, questions before the build asked as pictures at in-game size, the agent opening every picture before showing it, taste and dialogue kept by the designer, and viewer requests for what a screen should take over from the table. A second maker's comment gives the model-picks-from-a-ranked-legal-list pattern for an AI game master. Recorded as kb/tabletop-to-digital.md, ai-as-design-tool.md (Directing an AI builder, 9 to 13) and game-ai-for-designers.md 42. Already held and left alone: toy first, decision log, stop-and-play points. Open: the licence terms the ruleset is used under, and whether any of this holds once players have the game.
 - Track: practice
