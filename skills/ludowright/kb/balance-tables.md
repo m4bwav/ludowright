@@ -103,6 +103,20 @@ For a game that throws events at the player over time (raids, storms, visitors).
 
 It prints events per category per 30 days, first threat (min and p50), the closest pair of threats, the longest gap and longest run of threat days (p50), clumps per run, and the budget at days 30, 60 and the end (p10, p50, p90). Flags: `NO-BREATHER`, `CLUMP` (one or more pairs inside the window per run), `EARLY-THREAT`, `RUNAWAY` (end budget over 3x start with no adapt ceiling), else `PACED`.
 
+## backlog: events that play one at a time
+
+<!-- harvestwright: sjrussell-longevitygame https://github.com/SJRussell/LongevityGame tier - 2026-12-15 -->
+For events that last a while and play one after another (a quake, a storm, a stressor, a scripted bark) while the gap between arrivals shrinks or the events grow longer. `interval` is a ramp row as in `ramp`: the gap to the next arrival, read at the step it arrives in. `jitter` adds 0 to `jitter` to each gap. `events` are `name`, `duration` and `weight`; `duration_scale` is a ramp row (default 1) read when an event starts. `step_length` is the time one step lasts (default 1), `steps` the steps checked, `first` the time of the first arrival, and `queue_cap` drops an event that arrives with that many already waiting.
+
+```json
+{"steps": 60, "step_length": 1, "first": 2, "jitter": 1,
+ "interval": {"base": 6, "factor": 0.97, "floor": 2},
+ "duration_scale": {"base": 1, "add": 0.01},
+ "events": [{"name": "tremor", "duration": 2}, {"name": "quake", "duration": 5, "weight": 0.5}]}
+```
+
+Per step it prints the mean gap, the mean duration, utilization (mean duration over mean gap) and, over seeded runs, the busy share, the events waiting at the end of the step and the mean wait before an event starts. Flags: `SATURATED@n` (utilization reaches 1: from that step the line only grows, the player never gets a quiet moment, and a shown list of incoming events turns into a backlog of old news), `NO-CALM@n` (from step n to the end every step is busy 95% of the time or more), `DROPS` (the cap dropped events), else `PACED`. Each ramp alone passes `ramp`; the fault is where they cross. Fixes: keep the gap's floor above the late mean duration, stop the duration growing, cap the line and show what was dropped, or let events overlap and add their force. In one small browser game utilization crossed 1 at step 22 of the 100 its win needs; from step 27 the shaking never stopped, and by step 80 about 9 events waited, the newest about 19 s behind. [harvest: a three.js survival minigame, 2026-12-15; one game, read for method]
+
 ## mood: stacked modifiers and a break line
 
 `base`, `rise_per_hour`, `fall_per_hour`, `threshold`, optional `range` (default [0, 100]), `start`, `bands` (name to offset below the threshold) and `oscillate_per_day` (default 1). `events`: `name`, `effect`, `duration_h`, `rate_per_day`, `stack_limit` (omit for none), `stack_mult` (default 1).
