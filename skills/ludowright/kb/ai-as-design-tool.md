@@ -4,6 +4,7 @@
 <!-- harvestwright: rd-ugly-ui https://www.reddit.com/comments/1yis0jr/ tier - 2026-12-12 (Directing an AI builder, item 14) -->
 <!-- harvestwright: 1yj8lh0 https://www.reddit.com/r/ClaudeGameDev/comments/1yj8lh0/how_im_building_my_game_with_claude_code_and_my/ tier - 2026-12-14 (Directing an AI builder, item 15) -->
 <!-- harvestwright: 1yg4ovc https://www.reddit.com/r/aigamedev/comments/1yg4ovc/i_built_a_coastal_sandbox_game_with_claude_code/ tier - 2026-12-14 (Directing an AI builder, items 16 to 18) -->
+<!-- harvestwright: xikhar-papercraft https://github.com/xikhar/papercraft tier A 2026-12-15 (Directing an AI builder, item 19) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -59,6 +60,10 @@ A domain expert's account adds 16 to 18: a hydrographer who does not program bui
 16. Judge a simulated system by direction and size, not exact numbers. For each behaviour the expert names the way it must move and its rough size (a storm cuts the beach back, by about this much; water runs downhill; sand builds on the inside of a river bend), and checks each build against that list by playing. A result that moves the wrong way blocks the build; one within an order of magnitude passes. The agent was often confidently wrong about its own tests, rarely about the subject itself, so the expert's list is the check and the agent's own claims are not.
 17. Cap open work when adding costs one prompt: at most three open design decisions at a time, and no new feature until the next playtest. Write the cap where the agent reads it, so it flags a fourth decision or a new feature before building. The maker broke his own cap several times (1 and 5).
 18. Give each asset or effect a fixed number of fix rounds, then accept it or cut it. The maker signed off each model from a sheet of renders by feel and found the polish loop eats credits and time; a commenter caps effects at two fix rounds. Put the cap in the task, not in the designer's patience.
+
+A style skill distilled from a shipped browser pop-up game adds 19 (xikhar/papercraft, MIT, its SKILL.md gotchas and motion notes, 2026-12; the owner's account, unverified).
+
+19. Critics and metric gates push toward more: more idle bob, more sound, more detail. Discount a critic's "add more" until the designer has felt it. In that game the owner kept asking for calmer, quieter, subtler, and cut critic-requested bob to a third or a half; yet the same owner rejected a film for being small, sparse and slow. Write the level the work wants (calm or busy) in the brief, read a critic's request against it, and when in doubt take something away.
 
 ## When reinforcement learning is worth it
 
