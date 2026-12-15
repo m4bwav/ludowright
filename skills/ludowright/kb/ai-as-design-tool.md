@@ -2,6 +2,7 @@
 <!-- harvestwright: post-1y8ftyn https://www.reddit.com/r/ClaudeGameDev/comments/1y8ftyn/what_ive_learned_making_games_with_ai_coding/ tier - 2026-11-29 (Directing an AI builder) -->
 <!-- harvestwright: 1ydy11g https://www.reddit.com/r/aigamedev/comments/1ydy11g/im_a_pathfinder_tabletop_game_master_not_a/ tier - 2026-12-08 (Directing an AI builder, items 9 to 13) -->
 <!-- harvestwright: rd-ugly-ui https://www.reddit.com/comments/1yis0jr/ tier - 2026-12-12 (Directing an AI builder, item 14) -->
+<!-- harvestwright: 1yj8lh0 https://www.reddit.com/r/ClaudeGameDev/comments/1yj8lh0/how_im_building_my_game_with_claude_code_and_my/ tier - 2026-12-14 (Directing an AI builder, item 15) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -50,6 +51,7 @@ A second account agrees with 3 and 5 and adds the items below: a tabletop game m
 13. Taste stays with the designer: looks, feel, and every line a character says. The agent may start a map and the designer revises it. A commenter's agent-made test stages used every feature and still played flat.
 
 14. Review an agent-built UI for web-app idioms before it ships: a logo header top left, a settings gear (games use an Esc menu), save and trash icons, search filters, dark glass panels, popups for goals and construction, walls of numbers. Prefer showing resources in the world (stockpiles, a filling granary), sidebar build menus, and few on-screen numbers; design the UI from the gameplay out, and pull reference screenshots from a game-UI library before prompting. Opinion with screenshots from one r/aigamedev post (1yis0jr, 2026-12); unverified.
+15. Turn the designer's hand fixes into written rules. When the designer reworks what the agent made (a sprite, a level, a line of dialogue), the agent compares the two versions, asks why for the biggest changes, and writes each agreed reason as a rule in the project's own style or rules file, which every later request of that kind reads first. The rules then come from real corrections, not guesses. For sprites, pixelwright's `pxw.py touchup` lists what the edit changed. One solo maker's account of a pixel-art game built with an agent (r/ClaudeGameDev post 1yj8lh0, 2026-12); unverified.
 
 ## When reinforcement learning is worth it
 
