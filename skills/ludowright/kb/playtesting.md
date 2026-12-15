@@ -30,6 +30,8 @@ Answers: how to plan, run and read playtests, and what a playtest, a simulation 
 24. A tabletop-style player feedback form works as a playtest survey: one short sheet per session, with balanced and fun asked as separate items so a fair but dull part shows up. [Campaign Planner collection p. 106]
 25. Idle-player check: when players or units split, log how long each person had nothing to decide. Long idle stretches for one player mean the split or the turn order needs work. [Panshin p. 156-161]
 26. Test the most dangerous cards or options first: rank them by rules complexity and by how far one play can swing the game, and put the top of that list in front of testers before the rest. [Selinker, Kobold Guide to Board Game Design p. 94]
+27. Show the build where testers look: the version and a short commit on the title screen and the loading screen, beside a link to that build's dated release notes. A screenshot or a bug report then names its build without a question, which principle 21's replay needs. Write the values in at build time so they cannot drift. [Bellroot, a browser RPG playtest: landing page and release notes read 2026-12-15, not played; one game] <!-- harvestwright: bellroot https://www.bellroot.fun/ tier A 2026-12-15 -->
+28. Keep a playtest build's saves apart from the live game's, and say so on the entry screen in one line (the source: progress stays on this browser and is separate from the live game). A broken save then points at one build. The reason is ours, unverified. [Bellroot, as 27]
 
 ## What a playtest cannot show
 
@@ -37,6 +39,7 @@ Answers: how to plan, run and read playtests, and what a playtest, a simulation 
 - Feel from a paper design. Findings that depend on feel are `needs-playtest` or go to game-juice. [Ink Splotch case in the ideation note]
 - Long-term retention from a one-hour session.
 - Balance from a simulation: a simulated or LLM player probes bugs and difficulty, not human fun. A balance claim names its player policy and agent pool, because balance found with one agent pool can break with another. Report the spread (p05, p50, p95), not an average. [Yannakakis; Short; AI playtesting note, RuleSmith and Machinations findings]
+- A finished campaign from fixture checks. Checks that start from saved fixtures or jump between checkpoints can pass by the hundred and still say nothing about a continuous run at normal speed, balance across every class, or play on real devices. Put the pass counts next to that list, and give readiness as a range marked as a planning estimate. [Bellroot release notes, 2026-12-13: both endings passed 59 fixture checks each and a polish pass 225 region-gate checks, with exactly that list named as not covered and readiness given as ranges such as 65 to 75 percent; one maker's account]
 
 ## How to apply
 
