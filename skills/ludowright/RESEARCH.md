@@ -65,6 +65,13 @@ Best sources (primary first): GDC talks and the State of the Industry survey; ar
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20261214-2 · 2026-12-14 · Practice: a domain expert directs an agent to a simulation sandbox
+- Summary: a hydrographer's post on a coastal sandbox game (a GPU shallow-water solver, tides, waves, sediment, erosion) built with Claude Code in 13 weeks, and its 90 comments. Read, not played; the numbers in the post are the maker's own. New to the kb as Directing an AI builder 16 to 18: judge a simulated system by direction and order of magnitude against a list the expert writes; cap open design decisions at three and freeze features until the next playtest; cap fix rounds per asset (a commenter uses two). Already covered: a design doc and plan before each feature (3, 9), stop-and-play points (5), taste stays with the designer (13). The measurement lesson (compare two builds in alternating runs, distrust gaps under the run-to-run noise) went to threewright as `tw perf --ab`. Not recorded: the engine workflow (the agent drives Unity from the command line, runs a test suite inside the built game, type-checks scripts against the engine's compiled assemblies), which belongs to the engine plugins.
+- Track: practice
+- Sources: https://www.reddit.com/r/aigamedev/comments/1yg4ovc/i_built_a_coastal_sandbox_game_with_claude_code/ (read 2026-12-14 through a public archive of Reddit; the video and the store page were not opened)
+- Magnitude: minor (three added items; no existing rule changed)
+- Applied: C-20261214-2
+
 ### R-20261214-1 · 2026-12-14 · Practice: the designer's hand fixes become the agent's written rules
 - Summary: one solo maker's post on a Unity pixel-art game built with Claude Code, and its 13 comments. Read, not played; no measured result. The maker keeps a lore file and a pixel-art rules file that every art request reads, finishes each sprite by hand, then has the agent study the changes, talks through why, and has the agent write the lesson into the rules file. New to the kb: that loop, as Directing an AI builder 15. The maker also credits a clean architecture laid down first for a small monthly plan lasting the week (unmeasured, not recorded). The comparison step for sprites was built in pixelwright as `pxw.py touchup`.
 - Track: practice
