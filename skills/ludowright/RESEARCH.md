@@ -108,3 +108,17 @@ Entries R-20261029-1 to R-20261029-6 (the creation pass) are in [ai-docs/researc
 - Sources: https://fivekeeps.com/versions and the menu text of https://fivekeeps.com/ (read 2026-12-08; page scripts and styles not read)
 - Magnitude: minor (new topic file, two rubric items; no existing rule changed)
 - Applied: C-20261208-1
+
+### R-20261217-1 · 2026-12-17 · Procedural Content Metageneration via Program Search and Continual Abstraction Discovery
+- Summary: LLM-evolved Python level generators (Sokoban, Zelda, Lode Runner) improve when reusable primitives are pulled from high-fitness programs into a helper module (CAD); the learned libraries keep rediscovering validation and reachability helpers. For a generator a game ships: give the LLM a helper module of checks (reachability, solvability) and evolve generators, not levels.
+- Track: subject
+- Sources: https://doi.org/10.1109/cog67430.2026.11778816
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
+
+### R-20261217-2 · 2026-12-17 · Mortar: Evolving Mechanics for Automatic Game Design (and RuleSweeper, doi 10.1109/cog67430.2026.11778650)
+- Summary: Mortar scores an evolved mechanic by whether games built with it keep a skill ordering (stronger players reliably beat weaker ones). RuleSweeper adapts it to Minesweeper and shows a fixed solver fails once rules change, so the evaluating agent must adapt too. Usable as a flaw-review check: does a proposed mechanic preserve skill ordering in simulated play with bots of graded strength?
+- Track: subject
+- Sources: https://doi.org/10.1145/3795095.3805100
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
