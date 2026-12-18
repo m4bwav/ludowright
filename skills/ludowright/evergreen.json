@@ -13,9 +13,9 @@
   "source": null,
   "topic": "game design craft: core loops, systems, balance and economy, levels, UX and onboarding, playtesting, uncertainty, procedural generation, game AI design, and AI-assisted design and critique",
   "tier": "moderate",
-  "interval_days": 30,
-  "last_checked": "2026-10-29",
-  "next_due": "2026-11-28",
+  "interval_days": 20.0,
+  "last_checked": "2026-12-18",
+  "next_due": "2027-01-08",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -32,12 +32,18 @@
       "m": null,
       "interval_after": 30,
       "note": "created"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.3,
+      "interval_after": 20.0,
+      "note": "persistent-loss rolls in review.md; PlayBench noted; beat leads: 2 used of 11 read (game-design); cost: searches 0 · fetches 2 · tool calls 6"
     }
   ],
   "counts": {
     "learnings": 0,
     "changes": 0,
-    "research": 0,
+    "research": 1,
     "tests": 7
   },
   "consolidate_every": 25,

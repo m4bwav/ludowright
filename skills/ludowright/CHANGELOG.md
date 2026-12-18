@@ -7,6 +7,11 @@ Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to 
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
+### C-20261218-1 · 2026-12-18 · Review: persistent-loss rolls
+- because: R-20261218-1
+- files: references/review.md (Steps, "Every gamble")
+- The gamble check now flags a single high-stakes roll whose loss carries over (campaign units, permadeath, persistent economy) and suggests many low-impact rolls.
+
 ### C-20261213-2 · 2026-12-13 · Moving walkable vehicles, auto mode (0.1.90)
 - because: user request (technique harvest patch-wandering-house; design lessons only)
 - files: kb/levels-and-space.md (principle 60), kb/core-loops-and-goals.md (principle 23)

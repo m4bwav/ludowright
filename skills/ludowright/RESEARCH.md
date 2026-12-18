@@ -65,6 +65,16 @@ Best sources (primary first): GDC talks and the State of the Industry survey; ar
 
 Newest first. One entry per material finding; a quiet refresh gets one entry saying so. `Track` is subject, tooling, practice, or testing.
 
+### R-20261218-2 · 2026-12-18 · Testing: score self-improving playtest agents on frozen runs, not on gain (RSIGames-PlayBench)
+- Summary: PlayBench (arXiv 2612.17023, 2026-12-10) recomputed 324 episode scores of learner-revised rules on Super Mario Bros.; a 39.8% mean gain mostly came from swapping the executor, not the revised rules, and the learner-level interval was wide (p=0.0625). Recommends ranking by frozen scores. Supports the existing contract rule that agent playtest numbers need a control and a sample size; no edit. Via beat game-design.
+- Track: testing. Sources: https://arxiv.org/abs/2612.17023
+- magnitude 0.15 · applied: none (note)
+
+### R-20261218-1 · 2026-12-18 · Subject: law of large numbers fails where losses persist (campaign carry-over)
+- Summary: in a campaign whose surviving units carry over, a short run of bad luck that kills a levelled unit hurts for the rest of the campaign while the AI gets fresh units; the law of large numbers stops protecting the player. Fix: keep each roll low-impact and roughly equal; adding randomness to a few high-stakes objectives does not help. Via beat game-design (Wesnoth campaign designer, 2026-12-09). Tooling and practice: the 2026-12-14/17 harvest entries already cover this period; nothing further new.
+- Track: subject. Sources: https://blog.kobold-cave.eu/the-trap-of-the-law-of-the-big-numbers
+- magnitude 0.3 · applied: C-20261218-1
+
 ### R-20261214-4 · 2026-12-14 · Subject: how often a talking mascot may speak, from a game's web page
 - Summary: the Realms Underfoot web page has two talking goblins that comment on what the visitor does (scrolling, idling, hovering, typing, poking them). Its code was read for method only (no licence file); not played as a game. Its line scheduler adds time limits on top of pools, no-repeat and priority: a silence after each line that depends on the next line's rank (about 9 s, 3.2 s and 0.5 s), at most 3 passing remarks in 90 s, a cooldown per trigger, and a busy gate (while the visitor types, only lines about typing). A simulation written for this harvest (300 s sessions, five seeds each) compared pools and priorities alone with the limits added: a visitor trace went from 36 to 20 percent talk time and 4.3 to 1.3 passing remarks a minute; a held-out action-game trace from 61 to 31 percent talk time, 17 to 3 lines cut off and a longest run of talk from 24 s to 5 s, with answers to the player 1.5 to 1.3 a minute. New to the kb: game-ai-for-designers 43 and the Chatty AI failure pattern. Already covered: pools, no-repeat and priority (game-juice P-28), and the Silent AI pattern. Its idle states (bored after about 24 s, asleep after about 70 s, a startle on return) were not recorded: one page, no measured effect. The audio-driven jaw went to threewright as a kb recipe.
 - Track: subject
