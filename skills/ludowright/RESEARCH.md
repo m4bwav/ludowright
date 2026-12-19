@@ -132,3 +132,10 @@ Entries R-20261029-1 to R-20261029-6 (the creation pass) are in [ai-docs/researc
 - Sources: https://doi.org/10.1145/3795095.3805100
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-keepers.json)
+
+### R-20261219-1 · 2026-12-19 · LLMs are the Ideal Candidate for Mixed-Initiative Game Design Pillar Workflows
+- Summary: Formal definition of game design pillars and a prototype (SPINE) for LLM-assisted writing and checking of pillars. For ludowright: a structure for pillar statements and checking features against them.
+- Track: subject
+- Sources: https://doi.org/10.1145/3815598.3815653
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
