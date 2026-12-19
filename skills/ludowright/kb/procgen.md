@@ -83,4 +83,4 @@ Abduction pass: when a generated result is odd, ask what would make it ordinary 
 - Player-adaptive content: Shaker covers it, Rogers is more cautious (offered, not forced). Ludowright requires a stated player model, a visibility policy and an off switch for comparison.
 - The books predate language-model generators. Ludowright borrows their tests but adds the repair and reachability pass from newer work.
 
-Related: [levels-and-space](levels-and-space.md), [ux-and-the-brain](ux-and-the-brain.md), [playtesting](playtesting.md). Feel goes to game-juice (juice-scan, juice-principles). Engine implementation goes to unity-agent, roblox-agent, madnesswright; the Level Up! level references live there.
+Related: [levels-and-space](levels-and-space.md), [ux-and-the-brain](ux-and-the-brain.md), [playtesting](playtesting.md). Feel goes to game-juice (juice-scan, juice-principles). Generator technique and proof (seeded RNG, noise, WFC, caves and dungeons, determinism tests, expressive range over seeds) goes to procwright. Engine implementation goes to unity-agent, roblox-agent, madnesswright; the Level Up! level references live there.
