@@ -139,3 +139,10 @@ Entries R-20261029-1 to R-20261029-6 (the creation pass) are in [ai-docs/researc
 - Sources: https://doi.org/10.1145/3815598.3815653
 - Magnitude: minor
 - Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b2-keepers.json)
+
+### R-20261220-1 · 2026-12-20 · A2Z GameSpec-Bench: How Faithfully Can Coding Agents Generate Games from Game Design Specifications?
+- Summary: Benchmark of long game design documents with interdependent requirements across logic, rendering and input, scoring how faithfully coding agents build the game. For ludowright: how to write a GDD an agent can build from, and which requirements agents drop.
+- Track: subject
+- Sources: https://arxiv.org/abs/2609.39564
+- Magnitude: minor
+- Applied: none (note from the institutions backfill, technique-harvest candidates/inst-2026-backfill-b3-keepers.json)
