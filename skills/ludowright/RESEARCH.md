@@ -80,14 +80,14 @@ Newest first. One entry per material finding; a quiet refresh gets one entry say
 - Track: subject
 - Sources: https://github.com/SJRussell/realms-underfoot (read 2026-12-14, code for method only); harvest notes realms-underfoot-goblin
 - Magnitude: minor (one principle and one failure pattern added; no existing rule changed)
-- Applied: proposed C-20261214-4 (changelog entry in the pull request; set at merge)
+- Applied: C-20261214-4
 
 ### R-20261214-3 · 2026-12-14 · Subject: entry screen and playtest hygiene of a browser RPG playtest, from its public pages
 - Summary: Bellroot, a storybook fantasy RPG with a free browser playtest, read from its landing page markup and its release notes (release candidate v2026.12.13-rc.1). Not played; page scripts and styles not read. New to the kb: playtesting 27 (version and short commit on the title and loading screens, linked to that build's release notes) and 28 (a playtest build's saves kept apart from the live game's, said on the entry screen); a bullet under What a playtest cannot show (fixture checks that pass by the hundred, 59 per ending and 225 region gates in the source, do not show a continuous normal-speed run, class balance or real devices; readiness as a range marked an estimate); ux principle 31 (play first, account later: name only, rule shown while typing, a name suggestion, a Welcome back card with a separate New character button, an emailed sign-in link as a way to keep the hero). Already covered: replayable input logs (playtesting 21), a guard on destructive actions (ux 9), return after a break (ux 9). Its chapter outline (a hub town, a mentor, a calling chosen in chapter one, a choice-aware ending with a return to exploration) is the maker's description only and was not recorded. One game, the maker's account; no measured outcome.
 - Track: subject
 - Sources: https://www.bellroot.fun/ and https://www.bellroot.fun/release-notes.html (read 2026-12-15); harvest notes bellroot
 - Magnitude: minor (three added items and one bullet; no existing rule changed)
-- Applied: proposed C-20261214-3 (changelog entry in the pull request; set at merge)
+- Applied: C-20261214-3
 
 ### R-20261214-2 · 2026-12-14 · Practice: a domain expert directs an agent to a simulation sandbox
 - Summary: a hydrographer's post on a coastal sandbox game (a GPU shallow-water solver, tides, waves, sediment, erosion) built with Claude Code in 13 weeks, and its 90 comments. Read, not played; the numbers in the post are the maker's own. New to the kb as Directing an AI builder 16 to 18: judge a simulated system by direction and order of magnitude against a list the expert writes; cap open design decisions at three and freeze features until the next playtest; cap fix rounds per asset (a commenter uses two). Already covered: a design doc and plan before each feature (3, 9), stop-and-play points (5), taste stays with the designer (13). The measurement lesson (compare two builds in alternating runs, distrust gaps under the run-to-run noise) went to threewright as `tw perf --ab`. Not recorded: the engine workflow (the agent drives Unity from the command line, runs a test suite inside the built game, type-checks scripts against the engine's compiled assemblies), which belongs to the engine plugins.

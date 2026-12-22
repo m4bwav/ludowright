@@ -2,19 +2,45 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Entry shape: `### C-20261221-1 · 2026-12-21 · Simulated players need checking against real play (0.1.91)
+Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
+
+### C-20261221-1 · 2026-12-21 · Simulated players need checking against real play (0.1.91)
 - because: a maker's account of simulated players that were too strong (https://news.ycombinator.com/item?id=50946057)
 - files: kb/ai-as-design-tool.md (principle 22), version fields
-
-### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to the repo root, changelog archived, Actions pinned (0.1.71)
-- because: user request (installed folder 412 KB against a 300 KB green line)
-- files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
-- Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
 ### C-20261218-1 · 2026-12-18 · Review: persistent-loss rolls
 - because: R-20261218-1
 - files: references/review.md (Steps, "Every gamble")
 - The gamble check now flags a single high-stakes roll whose loss carries over (campaign units, permadeath, persistent economy) and suggests many low-impact rolls.
+
+### C-20261215-1 · 2026-12-15 · Critics push toward more (item 19) (0.1.91)
+- because: technique harvest xikhar-papercraft (design lesson only)
+- files: kb/ai-as-design-tool.md (Directing an AI builder, item 19)
+- A critic's or a metric gate's "add more" is read against the level the brief sets. Triggers unchanged, so evals were not re-run.
+
+### C-20261214-5 · 2026-12-14 · Event backlog check, rubric R-91 (0.1.91)
+- because: technique harvest sjrussell-longevitygame (a three.js survival minigame; method only, no licence)
+- files: scripts/ldw.py (backlog), kb/balance-tables.md (backlog), kb/review-rubric-more.md (R-91), kb/review-rubric.md, kb/INDEX.md, kb/balance-and-economy.md, references/balance.md
+- `ldw.py backlog` checks events that play one at a time against a shrinking gap and a growing duration: utilization per step, busy share, waiting line, SATURATED@n, NO-CALM@n, DROPS. Triggers unchanged, so evals were not re-run.
+
+### C-20261214-4 · 2026-12-14 · Barks rationed by time; Chatty AI failure pattern (0.1.91)
+- because: R-20261214-4 (technique harvest realms-underfoot-goblin, method only)
+- files: kb/game-ai-for-designers.md (principle 43, Failure patterns), RESEARCH.md
+- A silence after each line by rank, a cap on passing remarks, a cooldown per trigger and a busy gate, with simulated numbers. Rubric and SKILL.md unchanged, so evals were not re-run.
+
+### C-20261214-3 · 2026-12-14 · Build identity and separate saves for testers, fixture checks, play first and account later (0.1.91)
+- because: R-20261214-3 (technique harvest bellroot)
+- files: kb/playtesting.md (principles 27 and 28; What a playtest cannot show), kb/ux-and-the-brain.md (principle 31), kb/INDEX.md
+- Three items and one bullet from one browser RPG playtest's public landing page and release notes, read and not played. No existing rule changed. Minor.
+
+### C-20261214-2 · 2026-12-14 · A domain expert directs an AI builder: Directing an AI builder 16 to 18 (0.1.91)
+- because: R-20261214-2 (harvest 1yg4ovc, r/aigamedev post on a coastal simulation sandbox)
+- files: kb/ai-as-design-tool.md (Directing an AI builder 16 to 18), kb/production-and-scope.md (Failure patterns, Unbounded solo scope), RESEARCH.md
+- Judge simulated behaviour by direction and order of magnitude against the expert's list; cap open decisions at three with a feature freeze until the next playtest; a fixed number of fix rounds per asset. Text only.
+
+### C-20261214-1 · 2026-12-14 · Directing an AI builder 15: the designer's hand fixes become written rules (0.1.91)
+- because: R-20261214-1 (r/ClaudeGameDev 1yj8lh0: a maker has the agent study his final edits to its sprites, talks through why, and has the agent write the lesson into the art rules file that every art request reads).
+- files: kb/ai-as-design-tool.md (item 15, provenance line), RESEARCH.md (R-20261214-1).
 
 ### C-20261213-2 · 2026-12-13 · Moving walkable vehicles, auto mode (0.1.90)
 - because: user request (technique harvest patch-wandering-house; design lessons only)
@@ -40,6 +66,16 @@ Entry shape: `### C-20261221-1 · 2026-12-21 · Simulated players need checking 
 - files: kb/ai-as-design-tool.md (Directing an AI builder, item 14)
 - One review item: reject web-app idioms in agent-built game UI and prefer in-world resource display; text only.
 
+### C-20261208-2 · 2026-12-08 · Tabletop rules on a screen, and five more items for directing an AI builder (0.1.87)
+- because: R-20261208-2 (harvestwright Reddit thread harvest, item 1ydy11g)
+- files: kb/tabletop-to-digital.md (new), kb/ai-as-design-tool.md (Directing an AI builder, 9 to 13), kb/game-ai-for-designers.md (42), kb/INDEX.md, RESEARCH.md (Findings log), tests/test_ldw.py
+- A topic file for adapting a published tabletop ruleset to a video game (rules reference as the spec, a table-experienced tester, level-band scope, what the screen takes over), five items on directing an AI builder (questions before the build, pictures at in-game size, look before showing, small playable chunks, taste stays with the designer) and one on a language model that chooses from a ranked legal list. One maker's field report, unverified. Knowledge only; evals not re-run.
+
+### C-20261208-1 · 2026-12-08 · Co-op sessions: a topic file and two review checks (0.1.87)
+- because: R-20261208-1 (harvestwright web game harvest, item five-keeps)
+- files: kb/coop-sessions.md (new), kb/review-rubric-more.md (R-89, R-90), kb/INDEX.md, kb/review-rubric.md (How to run, item 11), RESEARCH.md (Findings log), tests/test_ldw.py
+- A topic file for co-op session flow (lobby, ready-up, queue fallback, bots in seats, rejoin, downed and revive, party votes, party-size scaling, shared purse) from one live game's public version history, read and not played. Two checks: R-89 for a party started, ended or restarted without every player's say, R-90 for a downed state with one way back or no readout. Knowledge only; evals not re-run.
+
 ### C-20261205-2 · 2026-12-05 · Budget counts only read text (0.1.85)
 - because: user request (yellow size rows came from scripts and content that never enter the model's context)
 - files: scripts/budget.py
@@ -49,8 +85,6 @@ Entry shape: `### C-20261221-1 · 2026-12-21 · Simulated players need checking 
 - because: size budget review (largest kb file 6,603 tokens against 5,500 green)
 - files: kb/balance-and-economy.md (rules 42 to 62 moved), kb/rewards-and-loot.md (new), kb/INDEX.md, references/balance.md
 - Rules 42 to 62 (reward tiers, quotas, renewable stock, loot, experience, crafting, selling, logistics) moved to kb/rewards-and-loot.md with their numbers kept, so rubric citations still match; balance-and-economy.md now 5,264 tokens. The installed folder (440 KB) stays yellow: it is the kb itself.
-
-### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
 ### C-20261204-1 · 2026-12-04 · Blog harvest: runtime choice-model generation, learnable per-round randomness
 - because: user request (harvestwright blog harvest of the Sprite Fusion blog)
@@ -114,5 +148,10 @@ Entry shape: `### C-20261221-1 · 2026-12-21 · Simulated players need checking 
 - because: harvest: three MIT open-source games by kevintngo read on 2026-11-28, methods only, written fresh: Cinderwatch (https://github.com/kevintngo/cinderwatch), Lumenwake (https://github.com/kevintngo/lumenwake), Brushwild (https://github.com/kevintngo/procedural-rpg)
 - files: scripts/ldw.py (new `counters`, `ladder`, `telegraph` commands), tests/test_ldw.py, kb/balance-tables.md (three table shapes), kb/balance-and-economy.md (tool table), kb/game-ai-for-designers.md (Principles 40-41, How to apply step 5), kb/ux-and-the-brain.md (30), kb/levels-and-space.md (55-56), kb/review-rubric-more.md (R-78 tool, new R-87), kb/INDEX.md and kb/review-rubric.md (range)
 - `counters` fills the payoff-matrix row that had no command: answers per threat, cheapest answer by cost times seconds, `UNCOUNTERED`, `SINGLE-ANSWER`, `DOMINANT`, `DEAD-OPTION`. `ladder` gives break-even survival per step and the exact best stop for a growing haul with partial loss on a bust, which `stop` cannot model. `telegraph` turns the R-78 telegraph check into arithmetic. Held-out runs: a 4 by 20 counter table matched the hand count except one option the hand table called dead that is within 13 percent on one threat; a doubling ladder gave `NEVER-STOP` at 0.6 survival and stop after step 3 at 0.45, as worked by hand. Entries 0.1.68 to 0.1.70 moved to the archive for size. Triggers unchanged, so evals were not re-run.
+
+### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to the repo root, changelog archived, Actions pinned (0.1.71)
+- because: user request (installed folder 412 KB against a 300 KB green line)
+- files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
+- Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
 
 Older entries (0.1.70 and earlier): [ai-docs/changelog-archive.md](../../ai-docs/changelog-archive.md).
