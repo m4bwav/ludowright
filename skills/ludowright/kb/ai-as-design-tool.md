@@ -5,6 +5,7 @@
 <!-- harvestwright: 1yj8lh0 https://www.reddit.com/r/ClaudeGameDev/comments/1yj8lh0/how_im_building_my_game_with_claude_code_and_my/ tier - 2026-12-14 (Directing an AI builder, item 15) -->
 <!-- harvestwright: 1yg4ovc https://www.reddit.com/r/aigamedev/comments/1yg4ovc/i_built_a_coastal_sandbox_game_with_claude_code/ tier - 2026-12-14 (Directing an AI builder, items 16 to 18) -->
 <!-- harvestwright: xikhar-papercraft https://github.com/xikhar/papercraft tier A 2026-12-15 (Directing an AI builder, item 19) -->
+<!-- harvestwright: hn-cateno-bots https://news.ycombinator.com/item?id=50946057 tier - 2026-12-21 (Principles, item 22) -->
 
 Answers: where AI (procedural generation, player models, simulated playtests, automated balance, LLM ideation and critique) helps a designer, where it fails, and which guards ludowright applies. Load before using any of these in a one-pager, review, balance claim or playtest plan.
 
@@ -31,6 +32,7 @@ Answers: where AI (procedural generation, player models, simulated playtests, au
 19. LLMs help most at ideation and first drafts of text-like content. They are weak at spatial planning and guaranteed correctness: treat output as input to a checker. [Yannakakis ch. 5; research 2026-10-29 ideation note]
 20. Player modelling for adaptation or monetisation raises consent and data-ownership issues. Flag them; do not design them without a privacy note. [Yannakakis ch. 15]
 21. A generative world model (a learned simulator or interactive video model, such as Google DeepMind's Genie line) can stand in as a quick prototype or playtest world. Agents and players will find exploits of the model's hallucinated dream that the real game does not have, so verify every finding in the real build. Access is perishable: as of 2026-01-30 Genie 3 was open only as Project Genie, a Google Labs prototype for US AI Ultra subscribers with 60-second sessions (Google DeepMind launch coverage, techbriefly.com, 2026-01-30). [Foster ch. 12]
+22. Simulated players built from the maker's own play are too strong. The maker of the puzzle game Cateno balanced 15 levels on the win rates of simulated casual, regular and expert players, and then got stuck on level 9 of their own game. Describe each simulated player by numbers you can check: how often it finds the best move, how many moves it looks ahead, how often it blunders. Then compare those numbers and the win rate with a few real sessions before trusting a curve. Cateno's settings (best move 20, 35, 50 or 65% of the time; casual players blunder about 2%) are its maker's guesses, not measurements. [maker's account, https://news.ycombinator.com/item?id=50946057]
 
 ## Directing an AI builder
 When an agent writes the game and the designer only plays it, the design risks change. A designer's account of years of such projects (r/ClaudeGameDev post 1y8ftyn, 2026-11) gives these rules; field report, unverified.
