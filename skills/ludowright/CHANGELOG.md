@@ -2,7 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason. Reasons cite findings in [RESEARCH.md](RESEARCH.md) (`R-`), lessons in [LEARNINGS.md](LEARNINGS.md) (`L-`), and test runs in [TESTS.md](TESTS.md) (`T-`). State in `evergreen.json`. Protocol: MAINTENANCE.md.
 
-Entry shape: `### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to the repo root, changelog archived, Actions pinned (0.1.71)
+Entry shape: `### C-20261221-1 · 2026-12-21 · Simulated players need checking against real play (0.1.91)
+- because: a maker's account of simulated players that were too strong (https://news.ycombinator.com/item?id=50946057)
+- files: kb/ai-as-design-tool.md (principle 22), version fields
+
+### C-20261126-15 · 2026-11-26 · Slimmer install: eval cases to the repo root, changelog archived, Actions pinned (0.1.71)
 - because: user request (installed folder 412 KB against a 300 KB green line)
 - files: evals/cases (moved from skills/ludowright/evals/cases), CHANGELOG.md (0.1.67 and older to ai-docs/changelog-archive.md), .github/workflows/tests.yml
 - Eval case folders now sit at the plugin root, where `claude plugin eval` expects them (it refuses an eval directory inside skills/); fixture.sh paths shortened. evals.json stays canonical beside SKILL.md. Workflow actions pinned to commit SHAs. Installed folder 412 KB to 377 KB; no kb text moved or cut. Triggers unchanged, so evals were not re-run.
