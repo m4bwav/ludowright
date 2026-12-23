@@ -118,7 +118,7 @@ Entries from 2026-10-29 to 2026-11-26 (0.1.70 and older), moved out of the insta
 - Character's note beside its target, a tour that runs on whichever targets exist with seen-state and replay, and a once-a-day hidden find with an in-fiction refusal. Changelog 0.1.46 archived first. Triggers unchanged, so evals were not re-run.
 
 ### C-20261121-1 · 2026-11-21 · OSRS harvest lessons: rubric R-83 to R-86, three economy failure patterns (0.1.47)
-- because: user request (general lessons from the Arvum Electrum OSRS harvest, 2026-11-20; each measured in that game's simulations)
+- because: user request (general lessons from an OSRS harvest for a private game, 2026-11-20; each measured in that game's simulations)
 - files: kb/review-rubric-more.md (R-83 to R-86), kb/review-rubric.md (How to run 11, Related), kb/balance-and-economy.md (Failure patterns), kb/INDEX.md, tests/test_ldw.py (KbSectionsTest)
 - R-83 round trip that prints money, R-84 rounding eats small bonuses, R-85 shared resource with no claim, R-86 disasters with no spacing; failure patterns add the round trip, the remainder and a morale floor. Triggers unchanged, so evals were not re-run.
 
