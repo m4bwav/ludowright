@@ -6,16 +6,6 @@ Write an entry the moment a real signal happens: a user correction, the same err
 
 ## Active
 
-<!-- Example (delete once you have a real entry):
-### L-001 · 2026-10-29 · One-line lesson in plain words
-- Trigger: what happened, with dates or counts
-- Hypothesis: why
-- Rule: the shortest instruction that prevents the trigger
-- Evidence: C-20261029-1, T-20261029-1, confirmed 2026-10-29
-- Scope: skill | repo:<slug> | env:<name> | global
-- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-29
--->
-
 ### L-20261120-1 `ramp-floor-step-depends-on-rounding` · 2026-11-20 · active
 - Trigger: a harvested web game's spawn interval (3 s x 0.94 per point, floor 0.6 s) floors at point 26 in play, but the exact maths says 27 (raw 0.6003 at 26). The game rounds to whole milliseconds.
 - Hypothesis: a ramp's floor or cap step read from play and one computed from the formula can differ by a step when the game rounds; neither is wrong.
