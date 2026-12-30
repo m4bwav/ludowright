@@ -27,6 +27,8 @@ claude plugin marketplace add m4bwav/ludowright
 claude plugin install ludowright@ludowright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/ludowright`.
+
 **GitHub Copilot CLI:** `copilot plugin marketplace add m4bwav/ludowright`, then `copilot plugin install ludowright@ludowright`. With `gh` 2.90 or newer: `gh skill install m4bwav/ludowright ludowright`.
 
 **Claude Desktop and claude.ai:** download `ludowright.zip` from the [latest release](https://github.com/m4bwav/ludowright/releases/latest), then Customize > Skills > Upload skill.
