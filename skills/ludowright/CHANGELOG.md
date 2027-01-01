@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-1 · 2027-01-01 · What calls the player back, one row each; part-filled meters (0.1.92)
+- because: Eyal, Hooked (2014), ch. 1 to 5, read as a list of pulls to detect, and Pink, When (2018), ch. 4; the stamp-card rates come from the paper itself (Nunes and Dreze, 2006)
+- files: kb/ux-and-the-brain.md (principle 32, How to apply step 6, Dark patterns), version fields
+- Step 6 said to classify retention mechanisms and not how to find them. Three patterns were missing. No trial with an agent was run. Not taken: scarcity, varying rewards for learners, and the two-question test of the maker's own belief.
+
 ### C-20261221-1 · 2026-12-21 · Simulated players need checking against real play (0.1.91)
 - because: a maker's account of simulated players that were too strong (https://news.ycombinator.com/item?id=50946057)
 - files: kb/ai-as-design-tool.md (principle 22), version fields

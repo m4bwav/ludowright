@@ -36,6 +36,7 @@ Answers: will a player see, understand, remember and want to continue, and is an
 29. A game played for hours should rest its music: schedule a song, then a few minutes of world sound, so a short soundtrack repeats less. In one test a 2-5 minute rest cut repeats of a looping track by 45% while music still filled over half the hour. [harvest: a colony sim, 2026-11-22]
 30. Self-play as onboarding: a rule-based player runs the game from the first frame, the first real input takes over at once with no prompt, and one key or plate hands control back. Mark the bot's actions as the bot's and brighten the affordances once the player is in charge. Limit seen: watching teaches the loop, not the counters, so those still need their own teaching. [Cinderwatch, open-source tower defence, observed 2026-11-28, one game] <!-- harvestwright: 1y66rh1-play https://github.com/kevintngo/cinderwatch tier - 2026-11-28 -->
 31. Play first, account later. The entry screen asks only for a character name, shows the name rule while the player types and offers a button that suggests one, keeps progress on the device, greets a returning player by the saved character's name with a separate New character button, and offers an emailed sign-in link as a way to keep that hero, not as a gate before play. Review checks (ours): a sign-in before the first minute of play; a returning player who must type their name again; a New character button that drops a save without the guard of principle 9. [Bellroot, a browser RPG playtest: landing page markup read 2026-12-15, not played; one game] <!-- harvestwright: bellroot https://www.bellroot.fun/ tier A 2026-12-15 -->
+32. A goal meter that starts part full is finished more often. In a field test a wash card with two of ten stamps was completed by 34 percent and an empty card of eight by 19 (150 cards each, 2004, no registered repeat, not a game). The head start there was a gift with a reason given; in a game credit what the player did already (the tutorial, the first win), never invented progress. [Nunes and Dreze 2006; Eyal, Hooked ch. 3] Long goals: whether "3 done" early and "2 to go" near the end beats one wording throughout, and whether players drop out in the middle, are questions for your own logs. [Pink, When ch. 4; book rule, unverified]
 
 ## How to apply
 
@@ -44,7 +45,7 @@ Answers: will a player see, understand, remember and want to continue, and is an
 3. For each tutorial item note the type: doing in context, reading, or watching. Flag reading and watching items that teach a high-priority hard mechanic.
 4. List every piece of information the player must remember across screens or sessions that could be shown instead.
 5. For every irreversible action find the guard. For every currency, check the true price is computable at a glance.
-6. Classify any retention or monetisation mechanism against the dark-pattern list below. Say what the mechanism does for the player and what it costs them.
+6. List everything that calls the player back (login reward, notice, timer, streak, invite, debt to a guild), one row each: what cues it, what the player does, gets and leaves behind, whether they switched it on, and what one missed day costs. Classify each row, and each money request, against the dark-pattern list below. [rows after Eyal, Hooked ch. 2-5, turned into a check; unverified]
 7. Findings that need real players (does the icon read, is the tutorial clear) become playtest questions; see [playtesting](playtesting.md).
 
 ## Dark patterns to avoid
@@ -57,6 +58,9 @@ Sort each pressure mechanism four ways: dark pattern, nudge, bad UX or good UX. 
 - Exploitable reward: a behaviour that pays but harms other players or the game. [Hodent ch. 12.2.1]
 - Fake urgency or a hidden odds table in a purchase path. [Hodent ch. 12, 17]
 - Disguised currency, insidious pay-to-win, predatory ads. [Hodent 2e ch. 17]
+- Switched on in silence: the game shows a player's activity to others, or messages their contacts, before they said yes. [Eyal ch. 2, 4]
+- Priced by attachment: the first request for money waits until the player is hooked, not until they have seen what they buy. [Eyal ch. 1, where it is advice]
+- Lock-in: stored things (rank, collection, guild debt) whose only effect is that leaving hurts. Stored value should make play better. [our reading of Eyal ch. 5]
 - Confusion on purpose: a layout or flow made disorienting so the player must ask for help or pay for a guide. [Norman ch. 3; book rule, unverified]
 
 ## Failure patterns
