@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-3 · 2027-01-01 · How bad a playtest issue is, and what 4 of 6 says (0.1.94)
+- because: Barnum, Usability Testing Essentials (2011), ch. 5, 7 and 8. Three local models graded 20 invented issues twice each: with the new text they called "the player believed it worked" critical 11 times of 12, with the bare words 7 of 12. They agreed with each other no more often than before (0.69 of all grades, 0.72 before)
+- files: kb/playtesting.md (How to apply steps 3 and 7, What a playtest cannot show), version fields, `VERSION` in ldw.py (it had stayed at 0.1.91)
+- Step 7 named the grades critical, medium and low, which the findings file refuses; it now uses the grades of that file. New: what makes an issue critical, looking for its twins on other screens, counts in place of percentages, and help in steps for a tester who is stuck.
+
 ### C-20270101-2 · 2027-01-01 · What five testers can show, and a build real enough to react to (0.1.93)
 - because: Knapp, Sprint (2016), ch. 12 to 17, held against Faulkner (2003, https://doi.org/10.3758/BF03195514), results section: the 85 percent for five testers is an average, single groups found 55 to nearly 100
 - files: kb/playtesting.md (principles 29 and 30, What a playtest cannot show, How to apply step 7), version fields
