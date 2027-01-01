@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-2 · 2027-01-01 · What five testers can show, and a build real enough to react to (0.1.93)
+- because: Knapp, Sprint (2016), ch. 12 to 17, held against Faulkner (2003, https://doi.org/10.3758/BF03195514), results section: the 85 percent for five testers is an average, single groups found 55 to nearly 100
+- files: kb/playtesting.md (principles 29 and 30, What a playtest cannot show, How to apply step 7), version fields
+- The file said "several testers" without a number and did not say what five will miss. No trial with an agent was run. Not taken: two competing prototypes, the book's line that the interviewer claims not to have made the design, and its talk of willpower that runs out.
+
 ### C-20270101-1 · 2027-01-01 · What calls the player back, one row each; part-filled meters (0.1.92)
 - because: Eyal, Hooked (2014), ch. 1 to 5, read as a list of pulls to detect, and Pink, When (2018), ch. 4; the stamp-card rates come from the paper itself (Nunes and Dreze, 2006)
 - files: kb/ux-and-the-brain.md (principle 32, How to apply step 6, Dark patterns), version fields
