@@ -11,10 +11,11 @@ It is one agent skill plus a small standard-library Python tool. It works in Cla
 | Ask | You get |
 |---|---|
 | "Design a game about...", "jam ideas for this theme" | `design-<slug>.md`: hook, experience goal, core loop as a verb, mechanics, progression, scope, risks with the cheapest test for each, and two or three contrasting alternatives |
-| "Review my game's design", "what's wrong with my game" | `review-<game>-<date>.json` and `.md`: findings from a 79-item rubric, each with a location, evidence and the broken principle |
+| "Review my game's design", "what's wrong with my game" | `review-<game>-<date>.json` and `.md`: findings from a 91-item rubric, each with a location, evidence and the broken principle |
 | "How do I make my game better" | `improve-<game>-<date>.json` and `.md`: suggestions ranked by impact and effort |
-| "Is this card overpowered", "does my economy leak", "how many turns to afford X" | a counted answer from `ldw.py` (expected value, cost curve, sources and sinks, Monte Carlo, draw odds, difficulty ramps) and the table it counted |
-| Levels, onboarding, playtest questionnaires, randomness, procedural generation, enemy AI | an answer from the matching kb file, with sources |
+| "Is this card overpowered", "does my economy leak", "how many turns to afford X" | a counted answer from `ldw.py` (expected value, cost curve, sources and sinks, Monte Carlo, draw odds, difficulty ramps) and the table it counted. [All 25 counting commands](https://github.com/m4bwav/ludowright/wiki/Commands), each with an example |
+| "Do my raids clump", "can the player dodge this", "what happens in the first hour" | the same, for event schedules, dodge windows, countdowns, experience and a beat table |
+| Levels, onboarding, playtest questionnaires, randomness, procedural generation, enemy AI, co-op sessions, quests and lore, learning games, a tabletop ruleset on a screen, directing an AI builder | an answer from the matching kb file, with sources |
 
 It reads the game's docs, data and code and never edits them. Feel (juice, screen shake, hit-stop) goes to [game-juice](https://github.com/m4bwav/game-juice); engine code goes to the engine plugins.
 
@@ -99,7 +100,7 @@ Other plugins and agents can ask ludowright to evaluate a design or a game and r
 
 ## How it was built
 
-The reading notes (27 books, read in sections with [readwright](https://github.com/m4bwav/readwright), paraphrased with citations) were merged into twelve topic files and the review rubric. Two web research passes on how designers use AI shaped the rules: designs must be specific, critique must restate intent and cite rules text, and balance claims must name the player policy they assume. The plugin is an evergreen unit: it re-researches itself on a schedule, and an everscout beat watches the design community between refreshes.
+The reading notes (27 books, read in sections with [readwright](https://github.com/m4bwav/readwright), paraphrased with citations) were merged into the topic files in `skills/ludowright/kb/` and the review rubric. Two web research passes on how designers use AI shaped the rules: designs must be specific, critique must restate intent and cite rules text, and balance claims must name the player policy they assume. The plugin is an evergreen unit: it re-researches itself on a schedule, and an everscout beat watches the design community between refreshes.
 
 ## Works with
 
