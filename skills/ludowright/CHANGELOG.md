@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-4 · 2027-01-01 · The random grid is rolled by a program, and drills are for a stuck design (0.1.95)
+- because: R-20270101-1
+- files: kb/design-drills.md (drill 2, note at the end), version fields
+- Drill 2 asked for a roll with a stated seed and named no command, so a model rolled in its head, and rolled the same few cells. It now has the command. The claim that the grid breaks the first-idea habit is marked as not shown. A note says what four idea procedures did for the alternatives of design.md step 4: no better best one with either model, a worse one with the second. Triggers unchanged, so evals were not re-run.
+
 ### C-20270101-3 · 2027-01-01 · How bad a playtest issue is, and what 4 of 6 says (0.1.94)
 - because: Barnum, Usability Testing Essentials (2011), ch. 5, 7 and 8. Three local models graded 20 invented issues twice each: with the new text they called "the player believed it worked" critical 11 times of 12, with the bare words 7 of 12. They agreed with each other no more often than before (0.69 of all grades, 0.72 before)
 - files: kb/playtesting.md (How to apply steps 3 and 7, What a playtest cannot show), version fields, `VERSION` in ldw.py (it had stayed at 0.1.91)
