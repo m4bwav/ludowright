@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20270101-5 · 2027-01-01 · Why the hand goes wrong, before a confirmation (0.1.96)
+- because: R-20270101-2
+- files: kb/review-rubric.md (R-39), kb/ux-and-the-brain.md (principle 9), version fields
+- R-39 knew one repair, a confirmation, and no cause. It now names four causes (a costly neighbour, something that moves or appears under the pointer, one press with two meanings, a control where nobody expects one) and the repair of each; undo or a confirmation comes after that. With the old text half of the first repairs two local models proposed for such slips were confirmations, with the new one 1 in 16 and 5 in 30. Triggers unchanged, so evals were not re-run.
+
 ### C-20270101-4 · 2027-01-01 · The random grid is rolled by a program, and drills are for a stuck design (0.1.95)
 - because: R-20270101-1
 - files: kb/design-drills.md (drill 2, note at the end), version fields
