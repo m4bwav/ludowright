@@ -7,7 +7,7 @@ Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (ID
 ### C-20270102-1 · 2027-01-02 · Leaderboards: who stands beside the player, and boards where nobody competes (0.1.97)
 - because: R-20270102-1
 - files: kb/balance-and-economy.md (rule 29), version fields
-- Rule 29 asked for near neighbours and had nothing behind it. An experiment on a film recommender says which neighbours help: lower on average and further apart. For activities that are no contest the rule now names labels and thanks first, as a book rule. Triggers unchanged, so evals were not re-run.
+- Rule 29 asked for near neighbours and had nothing behind it. Two experiments on one film recommender show that the neighbours matter and disagree on whether better or weaker ones help, so the rule asks for a test on the game's own players. For activities that are no contest the rule now names labels and thanks first, as a book rule. Triggers unchanged, so evals were not re-run.
 
 ### C-20270101-5 · 2027-01-01 · Why the hand goes wrong, before a confirmation (0.1.96)
 - because: R-20270101-2
