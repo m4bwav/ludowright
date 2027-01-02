@@ -314,12 +314,12 @@ Players cannot read state, cause or cost.
 - Severity hint: major; critical for paid paths
 - Tool: economy
 - Sources: ux-and-the-brain.md; balance-and-economy.md; Hodent ch. 12, 17; Clark ch. 13
-### R-39 Unguarded destructive or irreversible action
-- Look for: Delete, sell, discard or overwrite with no confirm or undo; two inputs the player cannot tell apart; any choice that cannot be taken back (a route node, an event option, a reward pick) committed on a single click.
+### R-39 Unguarded destructive or irreversible action, or a layout that invites the slip
+- Look for: Delete, sell, discard or overwrite with no confirm or undo; any choice that cannot be taken back (a route node, an event option, a reward pick) committed on a single click. Then why the hand goes wrong: the costly control beside the common one, or looking like it; something that moves or appears under the pointer (a result screen, shop or prompt where the last button was, a list that reorders); one press with two meanings (drag or tap, scroll or tap, a click outside that closes); a control that reacts where nobody expects one (the screen edge, a whole row, an empty background).
 - Breaks: Error prevention
-- Severity hint: major if it loses progress; minor otherwise. Fix with select, then confirm or back out; it costs one click, so keep it for choices that cannot be undone
+- Severity hint: major if it loses progress; minor otherwise. Fix the cause first: move the costly control away; keep buttons where they were and ignore input for about half a second when a screen change brings a costly button; give each press one meaning and each control a visible edge. Then a way back: undo, else select and confirm with the thing named, only for choices that cannot be undone
 - Tool: by hand (read the handler)
-- Sources: ux-and-the-brain.md; Hodent 11.2.6; Swink
+- Sources: ux-and-the-brain.md; Hodent 11.2.6; Swink; Norman, The Design of Everyday Things ch. 5; RESEARCH R-20270101-2
 
 
 ## uncertainty
